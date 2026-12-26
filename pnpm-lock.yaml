@@ -44,8 +44,8 @@ importers:
         version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@markcom/web-config':
-        specifier: ^0.3.0
-        version: 0.3.0(@playwright/test@1.66.1)(@storybook/addon-vitest@11.0.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2))(@testing-library/dom@10.4.2)(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vitest/browser-playwright@5.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(playwright-core@1.66.1)(prettier@3.10.3)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
+        specifier: ^0.3.1
+        version: 0.3.1(@playwright/test@1.66.1)(@storybook/addon-vitest@11.0.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2))(@testing-library/dom@10.4.2)(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vitest/browser-playwright@5.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(playwright-core@1.66.1)(prettier@3.10.3)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
       '@playwright/test':
         specifier: ^1.65.0
         version: 1.66.1
@@ -742,8 +742,8 @@ packages:
       vite:
         optional: true
 
-  '@markcom/web-config@0.3.0':
-    resolution: {integrity: sha512-YOuVUp4fTgUvBkInsViDyXg08juCEMIct27vIuw09kqpV3quB6g3k4kfgKpp7DNkqouJ2st2eaPZMeQtKZahsg==}
+  '@markcom/web-config@0.3.1':
+    resolution: {integrity: sha512-ukdee6xltaOGLx4T74upYbQJbPMyhDmlSyNftW4i7JuhKF4MFwIJPl6EvsGI7rL49gKmVeosaN4sJJ31Vsg40w==}
     engines: {node: '>=24', pnpm: '>=10.16'}
     peerDependencies:
       '@playwright/test': ^1.65.0
@@ -3861,7 +3861,7 @@ snapshots:
       - ts-jest
       - vue
 
-  '@markcom/web-config@0.3.0(@playwright/test@1.66.1)(@storybook/addon-vitest@11.0.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2))(@testing-library/dom@10.4.2)(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vitest/browser-playwright@5.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(playwright-core@1.66.1)(prettier@3.10.3)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)':
+  '@markcom/web-config@0.3.1(@playwright/test@1.66.1)(@storybook/addon-vitest@11.0.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2))(@testing-library/dom@10.4.2)(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vitest/browser-playwright@5.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(playwright-core@1.66.1)(prettier@3.10.3)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)':
     dependencies:
       '@axe-core/playwright': 4.14.1(playwright-core@1.66.1)
       '@eslint-react/eslint-plugin': 5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)

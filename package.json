@@ -37,7 +37,7 @@
     "react-router": "^8.5.1"
   },
   "devDependencies": {
-    "@markcom/web-config": "^0.3.0",
+    "@markcom/web-config": "^0.3.1",
     "@playwright/test": "^1.65.0",
     "@storybook/addon-a11y": "^11.0.0",
     "@storybook/addon-vitest": "^11.0.0",
