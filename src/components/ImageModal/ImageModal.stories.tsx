@@ -1,48 +1,20 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { ImageModal } from './ImageModal';
-import { defaultLocale } from '../../i18n/localeConfig';
 
-export default { component: ImageModal } satisfies Meta<typeof ImageModal>;
-type Story = StoryObj<typeof ImageModal>;
+const meta: Meta<typeof ImageModal> = {
+  component: ImageModal,
+  args: { imageUrl: '/NASA1.jpg', altText: 'NASA', onClose: fn(), onPrevious: null, onNext: null },
+};
+export default meta;
 
-const baseArgs = {
-  imageUrl: 'NASA1.jpg',
-  altText: 'NASA Space Apps Challenge screenshot',
+export const SingleImage: StoryObj<typeof ImageModal> = {};
+
+export const MiddleImage: StoryObj<typeof ImageModal> = {
+  args: { onPrevious: fn(), onNext: fn() },
 };
 
-export const FirstImage: Story = {
-  args: { ...baseArgs, hasPrevious: false, hasNext: true },
-};
-
-export const MiddleImage: Story = {
-  args: { ...baseArgs, hasPrevious: true, hasNext: true },
-};
-
-export const LastImage: Story = {
-  args: { ...baseArgs, hasPrevious: true, hasNext: false },
-};
-
-export const SingleImage: Story = {
-  args: { ...baseArgs, hasPrevious: false, hasNext: false },
-};
-
-export const HoverClose: Story = {
-  args: { ...baseArgs, hasPrevious: true, hasNext: true },
-  parameters: {
-    pseudo: { hover: `[aria-label="${defaultLocale.imageModal.ariaLabels.close}"]` },
-  },
-};
-
-export const HoverNext: Story = {
-  args: { ...baseArgs, hasPrevious: true, hasNext: true },
-  parameters: {
-    pseudo: { hover: `[aria-label="${defaultLocale.imageModal.ariaLabels.next}"]` },
-  },
-};
-
-export const HoverPrevious: Story = {
-  args: { ...baseArgs, hasPrevious: true, hasNext: true },
-  parameters: {
-    pseudo: { hover: `[aria-label="${defaultLocale.imageModal.ariaLabels.previous}"]` },
-  },
+export const ButtonsHovered: StoryObj<typeof ImageModal> = {
+  ...MiddleImage,
+  parameters: { pseudo: { hover: 'button', rootSelector: 'body' } },
 };

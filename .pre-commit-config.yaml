@@ -1,0 +1,92 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: fix-byte-order-marker
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: check-shebang-scripts-are-executable
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+
+  - repo: local
+    hooks:
+      - id: block-env-files
+        name: Block .env files from commits
+        entry: .env files hold secrets and must never be committed
+        language: fail
+        files: (^|/)\.env(\..+)?$
+        exclude: (^|/)\.env\.example$
+
+      - id: lint
+        name: Lint
+        entry: pnpm lint
+        language: system
+        pass_filenames: false
+
+      - id: format
+        name: Format check
+        entry: pnpm format:check
+        language: system
+        pass_filenames: false
+
+      - id: types
+        name: Strict type check / compile
+        entry: pnpm typecheck
+        language: system
+        pass_filenames: false
+
+      - id: typescript-only
+        name: TypeScript only
+        entry: pnpm check:typescript-only
+        language: system
+        pass_filenames: false
+
+      - id: unused
+        name: Unused files, exports and dependencies
+        entry: pnpm check:unused
+        language: system
+        pass_filenames: false
+
+      - id: semgrep
+        name: Semgrep
+        entry: semgrep scan --config p/default --config p/secrets --config p/owasp-top-ten --error --quiet --metrics=off
+        language: system
+        pass_filenames: false
+
+      - id: audit
+        name: Dependency audit
+        entry: pnpm run audit
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: unit-tests
+        name: Unit tests with coverage gate
+        entry: pnpm test
+        language: system
+        pass_filenames: false
+        always_run: true

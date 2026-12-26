@@ -1,36 +1,24 @@
-import type { Preview } from '@storybook/react';
-import { ThemeProvider } from 'styled-components';
-import { I18nextProvider, initReactI18next } from 'react-i18next';
-import i18n from 'i18next';
-import { theme } from '../src/styles/theme';
-import { GlobalStyles } from '../src/styles/Global.styles';
-import { DEFAULT_LANG, defaultLocale } from '../src/i18n/localeConfig';
-import { STORYBOOK_A11Y_TEST_MODE, STORYBOOK_BACKGROUND_DARK_NAME } from '../src/config';
+import '../src/styles/global.css';
+import type { Decorator, Preview } from '@storybook/react-vite';
+import type { i18n as I18next } from 'i18next';
+import type { ReactElement } from 'react';
+import { I18nextProvider } from 'react-i18next';
+import { createI18n } from '@markcom/i18n/i18next';
+import { locales } from '../src/i18n/locales';
 
-void i18n.use(initReactI18next).init({
-  resources: { [DEFAULT_LANG]: { translation: defaultLocale } },
-  lng: DEFAULT_LANG,
-});
+/** Stories render real en.json text, so accessibility and visual checks see what users see. */
+const i18n: I18next = await createI18n(locales);
 
 export default {
   decorators: [
-    (Story) => (
-      <ThemeProvider theme={theme}>
-        <GlobalStyles />
+    (Story: Parameters<Decorator>[0]): ReactElement => (
+      <I18nextProvider i18n={i18n}>
         <Story />
-      </ThemeProvider>
+      </I18nextProvider>
     ),
-    (Story) => <I18nextProvider i18n={i18n}><Story /></I18nextProvider>,
   ],
   parameters: {
-    a11y: {
-      test: STORYBOOK_A11Y_TEST_MODE,
-    },
-    backgrounds: {
-      values: [{ name: STORYBOOK_BACKGROUND_DARK_NAME, value: theme.colors.pageBackground }],
-    },
-  },
-  initialGlobals: {
-    backgrounds: { value: theme.colors.pageBackground },
+    a11y: { test: 'error' },
+    layout: 'padded',
   },
 } satisfies Preview;

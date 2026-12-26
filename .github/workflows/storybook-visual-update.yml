@@ -1,55 +1,16 @@
-name: Update Visual Baselines
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'src/**'
-      - '.storybook/**'
-      - 'storybook-tests/**'
-      - 'public/**'
-      - 'package.json'
-      - 'package-lock.json'
-
+# by hand after an intended visual change; markcom's shared workflow does the rest
+name: Update visual baselines
+on: workflow_dispatch
 permissions:
   contents: write
-
+  actions: write
 jobs:
-  update-baselines:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: 26
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
-
-      - name: Build Storybook
-        run: npm run build-storybook
-
-      - name: Generate baseline snapshots
-        run: |
-          npm run serve-storybook &
-          npx wait-on http://localhost:6006
-          npm run test:storybook-visual:update
-
-      - name: Commit updated snapshots
-        run: |
-          git config merge.ours.driver true
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add storybook-tests/__snapshots__/
-          git diff --staged --quiet || git commit -m "chore: update visual regression baselines [skip ci]"
-          git push
+  update:
+    # one run per branch at a time: never two racing to push
+    concurrency:
+      group: visual-baselines-${{ github.ref }}
+      cancel-in-progress: false
+    uses: MarkIsMyNames/markcom/.github/workflows/visual-baselines.yml@67578455503ff387687bd9da55a2bd4acd1766d1
+    with:
+      node-version: '26'
+      workflows: ci.yml

@@ -1,218 +1,113 @@
-import { screen, fireEvent } from '@testing-library/react';
-import { Projects, getModalImageUrl } from './Projects';
-import {
-  AriaRole,
-  ErrorMessage,
-  TestErrorMessage,
-  HtmlAttr,
-  HtmlTag,
-  KeyboardKey,
-  KeyCode,
-} from '../../types';
-import { defaultLocale } from '../../i18n/localeConfig';
-import {
-  DISPLAY_INDEX_OFFSET,
-  FIRST_INDEX,
-  IMAGE_INDEX_FIRST,
-  IMAGE_INDEX_SECOND,
-  SINGLE_ITEM_COUNT,
-} from '../../config';
-import { renderWithTheme } from '../../utils/test-utils';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import type { WorkEntry } from '../../content';
+import { Projects } from './Projects';
 
-const firstMockProject = defaultLocale.projectsData.find(
-  (p) => p.images.length === SINGLE_ITEM_COUNT,
-);
-if (!firstMockProject) {
-  throw new Error(TestErrorMessage.NoSingleImageProject);
+const entry: WorkEntry = {
+  title: 'work.kepler.title',
+  role: 'work.kepler.role',
+  description: 'work.kepler.description',
+  highlights: [],
+  tags: ['tags.python'],
+  images: ['/first.jpg', '/second.jpg', '/last.jpg'],
+};
+
+const dialog = () => screen.getByRole('dialog', { name: 'imageModal.ariaLabels.modal' });
+const shownImage = () =>
+  screen.getByRole('img', { name: 'imageModal.ariaLabels.image' }).getAttribute('src');
+const button = (name: 'close' | 'next' | 'previous') =>
+  screen.queryByRole('button', { name: `imageModal.ariaLabels.${name}` });
+
+async function openImage(index: number, images: readonly string[] = entry.images) {
+  const user = userEvent.setup();
+  render(<Projects entries={[{ ...entry, images }]} />);
+  const image = screen.getAllByRole('button', { name: 'projects.ariaLabels.viewImage' }).at(index);
+  assert(image);
+  await user.click(image);
+  await waitFor(() => {
+    expect(button('close')).toHaveFocus();
+  });
+  return user;
 }
 
-const secondMockProject = defaultLocale.projectsData.find(
-  (p) => p.images.length > SINGLE_ITEM_COUNT,
-);
-if (!secondMockProject) {
-  throw new Error(TestErrorMessage.NoMultiImageProject);
+function swipe(fromX: number, toX: number) {
+  fireEvent.pointerDown(dialog(), { clientX: fromX });
+  fireEvent.pointerUp(dialog(), { clientX: toX });
 }
 
-const mockProjects = [firstMockProject, secondMockProject];
-
-const screenshotAlt = (title: string, index: number, total: number): string =>
-  defaultLocale.projects.ariaLabels.screenshotAlt
-    .replace('{{title}}', title)
-    .replace('{{index}}', String(index))
-    .replace('{{total}}', String(total));
-
-describe('getModalImageUrl', () => {
-  it('returns the image url at the given index', () => {
-    const image = firstMockProject.images[FIRST_INDEX];
-    if (!image) {
-      throw new Error(ErrorMessage.NoImageAtIndex);
-    }
-    expect(getModalImageUrl({ images: [image], index: FIRST_INDEX })).toBe(image);
-  });
-});
-
-describe('Projects Component', () => {
-  it('renders section title', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    screen.getByText(defaultLocale.projects.sectionTitle);
+describe('Projects', () => {
+  it('shows the text and tags of an entry', () => {
+    render(<Projects entries={[entry]} />);
+    expect(screen.getByRole('heading', { name: 'work.kepler.title' })).toBeVisible();
+    expect(screen.getByText('work.kepler.role')).toBeVisible();
+    expect(screen.getByText('work.kepler.description')).toBeVisible();
+    expect(screen.getByText('tags.python')).toBeVisible();
   });
 
-  it('renders all project titles from props', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    screen.getByText(firstMockProject.title);
-    screen.getByText(secondMockProject.title);
+  it('opens the clicked image', async () => {
+    await openImage(1);
+    expect(shownImage()).toBe('/second.jpg');
   });
 
-  it('renders project roles from props', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    screen.getByText(firstMockProject.role);
-    screen.getByText(secondMockProject.role);
+  it('steps through the images with the buttons', async () => {
+    const user = await openImage(0);
+    const next = button('next');
+    assert(next);
+    await user.click(next);
+    expect(shownImage()).toBe('/second.jpg');
+    const previous = button('previous');
+    assert(previous);
+    await user.click(previous);
+    expect(shownImage()).toBe('/first.jpg');
   });
 
-  it('renders project descriptions from props', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    screen.getByText(firstMockProject.description);
-    screen.getByText(secondMockProject.description);
-  });
-
-  it('renders project highlights from props', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    [...firstMockProject.highlights, ...secondMockProject.highlights].forEach((highlight) => {
-      screen.getByText(highlight);
-    });
-  });
-
-  it('renders project tags from props', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    [...firstMockProject.tags, ...secondMockProject.tags].forEach((tag) => {
-      expect(screen.getAllByText(tag)[FIRST_INDEX]).toBeInTheDocument();
-    });
-  });
-
-  it('renders project images with translated screenshot alt text', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    screen.getByAltText(
-      screenshotAlt(firstMockProject.title, DISPLAY_INDEX_OFFSET, firstMockProject.images.length),
-    );
-    screen.getByAltText(
-      screenshotAlt(secondMockProject.title, DISPLAY_INDEX_OFFSET, secondMockProject.images.length),
-    );
-  });
-
-  it('renders empty project list', () => {
-    renderWithTheme(<Projects projects={[]} />);
-    screen.getByText(defaultLocale.projects.sectionTitle);
-  });
-
-  it('renders section with correct aria-label', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    screen.getByLabelText(
-      defaultLocale.common.ariaLabels.section.replace(
-        '{{title}}',
-        defaultLocale.navigation.sections.projects,
-      ),
-    );
-  });
-
-  it('renders project cards with translated aria-labels', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    screen.getByLabelText(
-      defaultLocale.projects.ariaLabels.card.replace('{{title}}', firstMockProject.title),
-    );
-  });
-
-  it('handles project with no highlights', () => {
-    renderWithTheme(<Projects projects={[{ ...firstMockProject, highlights: [] }]} />);
-    screen.getByText(firstMockProject.title);
-  });
-
-  it('handles project with no tags', () => {
-    renderWithTheme(<Projects projects={[{ ...firstMockProject, tags: [] }]} />);
-    screen.getByText(firstMockProject.title);
+  it('steps through the images with the arrow keys and stops at both ends', async () => {
+    const user = await openImage(1);
+    await user.keyboard('{ArrowRight}{ArrowRight}');
+    expect(shownImage()).toBe('/last.jpg');
+    await user.keyboard('{ArrowLeft}{ArrowLeft}{ArrowLeft}');
+    expect(shownImage()).toBe('/first.jpg');
   });
 
   it.each([
-    [KeyboardKey.Enter, KeyCode.Enter],
-    [KeyboardKey.Space, KeyCode.Space],
-  ])('opens modal when pressing %s on a project image', (key, code) => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    fireEvent.keyDown(
-      screen.getByAltText(
-        screenshotAlt(firstMockProject.title, DISPLAY_INDEX_OFFSET, firstMockProject.images.length),
-      ),
-      { key, code },
-    );
-    expect(screen.getByRole(AriaRole.Dialog)).toBeVisible();
+    ['left', 300, 250, '/last.jpg'],
+    ['right', 250, 300, '/first.jpg'],
+    ['too little', 300, 251, '/second.jpg'],
+  ])('handles a swipe %s', async (_direction, fromX, toX, expected) => {
+    await openImage(1);
+    swipe(fromX, toX);
+    expect(shownImage()).toBe(expected);
   });
 
-  it('opens modal when clicking a project image', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    fireEvent.click(
-      screen.getByAltText(
-        screenshotAlt(firstMockProject.title, DISPLAY_INDEX_OFFSET, firstMockProject.images.length),
-      ),
-    );
-    expect(screen.getByRole(AriaRole.Dialog)).toBeVisible();
+  it('offers no other image where there is none', async () => {
+    await openImage(0, ['/only.jpg']);
+    expect(button('next')).toBeNull();
+    expect(button('previous')).toBeNull();
   });
 
-  it('does not open modal when pressing other keys', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    fireEvent.keyDown(
-      screen.getByAltText(
-        screenshotAlt(firstMockProject.title, DISPLAY_INDEX_OFFSET, firstMockProject.images.length),
-      ),
-      { key: KeyboardKey.A, code: KeyCode.KeyA },
-    );
-    expect(screen.queryByRole(AriaRole.Dialog)).not.toBeInTheDocument();
+  it.each([
+    [
+      'the close button',
+      () => {
+        const close = button('close');
+        assert(close);
+        return close;
+      },
+    ],
+    ['the background', dialog],
+  ])('closes on clicking %s', async (_name, target) => {
+    const user = await openImage(0);
+    await user.click(target());
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
   });
 
-  it('navigates to next image in modal', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    fireEvent.click(
-      screen.getByAltText(
-        screenshotAlt(
-          secondMockProject.title,
-          DISPLAY_INDEX_OFFSET,
-          secondMockProject.images.length,
-        ),
-      ),
-    );
-    fireEvent.click(screen.getByLabelText(defaultLocale.imageModal.ariaLabels.next));
-    screen.getByAltText(
-      defaultLocale.imageModal.ariaLabels.image.replace('{{index}}', IMAGE_INDEX_SECOND),
-    );
-  });
-
-  it('navigates to previous image in modal', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    fireEvent.click(
-      screen.getByAltText(
-        screenshotAlt(
-          secondMockProject.title,
-          DISPLAY_INDEX_OFFSET + SINGLE_ITEM_COUNT,
-          secondMockProject.images.length,
-        ),
-      ),
-    );
-    fireEvent.click(screen.getByLabelText(defaultLocale.imageModal.ariaLabels.previous));
-    const img = screen.getByRole(AriaRole.Dialog).querySelector(HtmlTag.Img);
-    if (!img) {
-      throw new Error(ErrorMessage.NoImageAtIndex);
-    }
-    expect(img).toHaveAttribute(
-      HtmlAttr.Alt,
-      defaultLocale.imageModal.ariaLabels.image.replace('{{index}}', IMAGE_INDEX_FIRST),
-    );
-  });
-
-  it('closes modal when close button is clicked', () => {
-    renderWithTheme(<Projects projects={mockProjects} />);
-    fireEvent.click(
-      screen.getByAltText(
-        screenshotAlt(firstMockProject.title, DISPLAY_INDEX_OFFSET, firstMockProject.images.length),
-      ),
-    );
-    fireEvent.click(screen.getByLabelText(defaultLocale.imageModal.ariaLabels.close));
-    expect(screen.queryByRole(AriaRole.Dialog)).not.toBeInTheDocument();
+  it('closes on Escape', async () => {
+    const user = await openImage(0);
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
   });
 });

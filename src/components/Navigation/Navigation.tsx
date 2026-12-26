@@ -1,125 +1,62 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import {
-  Nav,
-  NavContainer,
-  NavBrandContainer,
-  NavProfileImage,
-  NavBrand,
-  NavLinks,
-  NavLink,
-} from './Navigation.styles';
-import { AriaRole, DomEvent, ScrollBehavior, SectionId } from '../../types';
+import type { ParseKeys, TFunction } from 'i18next';
+import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  NAV_SCROLL_TOP_THRESHOLD,
-  NAV_CLICK_SCROLL_LOCK_MS,
-  FIRST_INDEX,
-  SCROLL_TOP_ZERO,
-} from '../../config';
+import { PAGE_TOP_HREF, SectionId } from '../../config';
+import { PROFILE_IMAGE } from '../../content';
+import * as styles from './Navigation.css';
+import { useHideOnScroll } from './useHideOnScroll';
 
-export function Navigation() {
-  const { t } = useTranslation();
-  const profile = t('profile', { returnObjects: true });
-  const [isVisible, setIsVisible] = useState(true);
-  const lastScrollYRef = useRef(FIRST_INDEX);
-  const isNavClickScrollRef = useRef(false);
+type NavLink = Readonly<{ href: string; section: ParseKeys }>;
 
-  const handleScroll = useCallback((): void => {
-    if (isNavClickScrollRef.current) {
-      return;
-    }
+const LINKS: readonly NavLink[] = [
+  { href: PAGE_TOP_HREF, section: 'navigation.sections.about' },
+  { href: `#${SectionId.Skills}`, section: 'navigation.sections.skills' },
+  { href: `#${SectionId.Projects}`, section: 'navigation.sections.projects' },
+  { href: `#${SectionId.Contact}`, section: 'navigation.sections.contact' },
+];
 
-    const currentScrollY = window.scrollY;
-    setIsVisible(
-      currentScrollY < NAV_SCROLL_TOP_THRESHOLD || currentScrollY <= lastScrollYRef.current,
-    );
-    lastScrollYRef.current = currentScrollY;
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener(DomEvent.Scroll, handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener(DomEvent.Scroll, handleScroll);
-    };
-  }, [handleScroll]);
-
-  const scrollTo = (sectionId?: SectionId): void => {
-    const element = sectionId ? document.getElementById(sectionId) : null;
-    if (sectionId && !element) {
-      return;
-    }
-
-    isNavClickScrollRef.current = true;
-    window.scrollTo({
-      top: element ? element.getBoundingClientRect().top + window.scrollY : SCROLL_TOP_ZERO,
-      behavior: ScrollBehavior.Smooth,
-    });
-    setTimeout(() => {
-      isNavClickScrollRef.current = false;
-      lastScrollYRef.current = window.scrollY;
-    }, NAV_CLICK_SCROLL_LOCK_MS);
-  };
+export function Navigation(): ReactElement {
+  const { t }: { t: TFunction } = useTranslation();
+  const { hidden, pause }: ReturnType<typeof useHideOnScroll> = useHideOnScroll();
 
   return (
-    <Nav
-      $isVisible={isVisible}
-      role={AriaRole.Navigation}
+    <nav
+      className={styles.nav}
+      data-hidden={hidden || undefined}
       aria-label={t('navigation.ariaLabels.nav')}
     >
-      <NavContainer>
-        <NavBrandContainer
-          onClick={() => scrollTo()}
-          role={AriaRole.Button}
+      <div className={styles.container}>
+        <a
+          className={styles.brand}
+          href={PAGE_TOP_HREF}
           aria-label={t('navigation.ariaLabels.brand', {
-            name: profile.name,
+            name: t('profile.name'),
             section: t('navigation.sections.about'),
           })}
+          onClick={pause}
         >
-          <NavProfileImage
-            src={profile.image}
-            alt={t('navigation.ariaLabels.profileImage', { name: profile.name })}
+          <img
+            className={styles.brandPhoto}
+            src={PROFILE_IMAGE}
+            alt={t('navigation.ariaLabels.profileImage', { name: t('profile.name') })}
           />
-          <NavBrand>{profile.name}</NavBrand>
-        </NavBrandContainer>
-        <NavLinks role={AriaRole.Menu}>
-          <NavLink
-            onClick={() => scrollTo()}
-            role={AriaRole.MenuItem}
-            aria-label={t('navigation.ariaLabels.link', {
-              section: t('navigation.sections.about'),
-            })}
-          >
-            {t('navigation.sections.about')}
-          </NavLink>
-          <NavLink
-            onClick={() => scrollTo(SectionId.Skills)}
-            role={AriaRole.MenuItem}
-            aria-label={t('navigation.ariaLabels.link', {
-              section: t('navigation.sections.skills'),
-            })}
-          >
-            {t('navigation.sections.skills')}
-          </NavLink>
-          <NavLink
-            onClick={() => scrollTo(SectionId.Projects)}
-            role={AriaRole.MenuItem}
-            aria-label={t('navigation.ariaLabels.link', {
-              section: t('navigation.sections.projects'),
-            })}
-          >
-            {t('navigation.sections.projects')}
-          </NavLink>
-          <NavLink
-            onClick={() => scrollTo(SectionId.Contact)}
-            role={AriaRole.MenuItem}
-            aria-label={t('navigation.ariaLabels.link', {
-              section: t('navigation.sections.contact'),
-            })}
-          >
-            {t('navigation.sections.contact')}
-          </NavLink>
-        </NavLinks>
-      </NavContainer>
-    </Nav>
+          <span className={styles.brandName}>{t('profile.name')}</span>
+        </a>
+        <ul className={styles.links}>
+          {LINKS.map(({ href, section }: NavLink): ReactElement => (
+            <li key={section}>
+              <a
+                className={styles.link}
+                href={href}
+                aria-label={t('navigation.ariaLabels.link', { section: t(section) })}
+                onClick={pause}
+              >
+                {t(section)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   );
 }

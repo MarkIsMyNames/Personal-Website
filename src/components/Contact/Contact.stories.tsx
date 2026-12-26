@@ -1,41 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Contact } from './Contact';
-import { defaultLocale } from '../../i18n/localeConfig';
 
-const defaultProfile = defaultLocale.profile;
+const meta: Meta<typeof Contact> = { component: Contact };
+export default meta;
 
-const emailLabel = defaultLocale.contact.ariaLabels.email.replace(
-  '{{email}}',
-  defaultLocale.profile.email,
-);
-const githubLabel = defaultLocale.contact.ariaLabels.github.replace(
-  '{{username}}',
-  defaultLocale.profile.github,
-);
+export const Default: StoryObj<typeof Contact> = {};
 
-export default { component: Contact } satisfies Meta<typeof Contact>;
-type Story = StoryObj<typeof Contact>;
-
-export const Default: Story = {
-  args: {
-    profile: defaultProfile,
-  },
-};
-
-export const HoverEmail: Story = {
-  args: {
-    profile: defaultProfile,
-  },
-  parameters: {
-    pseudo: { hover: `[aria-label="${emailLabel}"]` },
-  },
-};
-
-export const HoverGithub: Story = {
-  args: {
-    profile: defaultProfile,
-  },
-  parameters: {
-    pseudo: { hover: `[aria-label="${githubLabel}"]` },
-  },
-};
+export const LinksHovered: StoryObj<typeof Contact> = { parameters: { pseudo: { hover: 'a' } } };

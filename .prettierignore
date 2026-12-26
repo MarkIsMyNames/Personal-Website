@@ -1,5 +1,0 @@
-node_modules
-build
-coverage
-*.min.css
-package-lock.json

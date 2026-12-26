@@ -1,51 +1,54 @@
-import { LinkRel, LinkTarget, type Profile } from '../../types';
-import { Icon } from '../../utils/iconMapper';
-import { SectionTitle } from '../../styles/Shared.styles';
-import { ContactSection, ContactLinks, ContactItem, ContactLink } from './Contact.styles';
+import type { TFunction } from 'i18next';
+import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from 'styled-components';
-import { GITHUB_BASE_URL, MAILTO_PREFIX, ICON_EMAIL, ICON_GITHUB } from '../../config';
+import { FaEnvelope, FaGithub } from 'react-icons/fa';
+import { SectionId } from '../../config';
+import { contact } from '../../content';
+import { sectionTitle } from '../../styles/shared.css';
+import * as styles from './Contact.css';
 
-type ContactProps = {
-  profile: Profile;
-};
-
-export function Contact({ profile }: ContactProps) {
-  const { t } = useTranslation();
-  const theme = useTheme();
+export function Contact(): ReactElement {
+  const { t }: { t: TFunction } = useTranslation();
   return (
-    <ContactSection
+    <section
+      id={SectionId.Contact}
+      className={styles.section}
       aria-label={t('common.ariaLabels.section', { title: t('navigation.sections.contact') })}
     >
-      <SectionTitle>{t('contact.sectionTitle')}</SectionTitle>
-      <ContactLinks aria-label={t('contact.ariaLabels.list')}>
-        <ContactItem>
-          <ContactLink
-            href={`${MAILTO_PREFIX}${profile.email}`}
-            aria-label={t('contact.ariaLabels.email', { email: profile.email })}
+      <h2 className={sectionTitle}>{t('contact.sectionTitle')}</h2>
+      <ul
+        className={styles.links}
+        aria-label={t('contact.ariaLabels.list')}
+      >
+        <li className={styles.item}>
+          <a
+            className={styles.link}
+            href={`mailto:${contact.email}`}
+            aria-label={t('contact.ariaLabels.email', { email: contact.email })}
           >
-            <Icon
-              iconName={ICON_EMAIL}
-              size={theme.sizes.contactIcon}
+            <FaEnvelope
+              className={styles.icon}
+              aria-hidden
             />
-            <span>{profile.email}</span>
-          </ContactLink>
-        </ContactItem>
-        <ContactItem>
-          <ContactLink
-            href={`${GITHUB_BASE_URL}${profile.github}`}
-            target={LinkTarget.Blank}
-            rel={LinkRel.NoopenerNoreferrer}
-            aria-label={t('contact.ariaLabels.github', { username: profile.github })}
+            <span>{contact.email}</span>
+          </a>
+        </li>
+        <li className={styles.item}>
+          <a
+            className={styles.link}
+            href={`https://github.com/${contact.github}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('contact.ariaLabels.github', { username: contact.github })}
           >
-            <Icon
-              iconName={ICON_GITHUB}
-              size={theme.sizes.contactIcon}
+            <FaGithub
+              className={styles.icon}
+              aria-hidden
             />
-            <span>{t('contact.githubUrl', { username: profile.github })}</span>
-          </ContactLink>
-        </ContactItem>
-      </ContactLinks>
-    </ContactSection>
+            <span>{t('contact.githubUrl', { username: contact.github })}</span>
+          </a>
+        </li>
+      </ul>
+    </section>
   );
 }

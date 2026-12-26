@@ -1,92 +1,54 @@
-import { defineConfig } from 'vitest/config';
-import type { Plugin } from 'vite';
+import { localeHtmlPlugin } from '@markcom/i18n/vite';
+import { coverageGate } from '@markcom/web-config/vitest';
+import { createVitestProjects } from '@markcom/web-config/vitest-projects';
+import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import react from '@vitejs/plugin-react';
-import { createHtmlPlugin } from 'vite-plugin-html';
-import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
-import { playwright } from '@vitest/browser-playwright';
-import { theme } from './src/styles/theme';
-import {
-  FAVICON_PATH,
-  ENTRY_POINT_PATH,
-  SLASH_PATH_SPLIT,
-  ROOT_ELEMENT_ID,
-  CHARSET_UTF8,
-  PRODUCTION_BASE_URL,
-  SITEMAP_FILENAME,
-  SITEMAP_PLUGIN_NAME,
-  SITEMAP_XML_DECLARATION,
-  SITEMAP_NAMESPACE,
-  XMLNS_ATTR,
-} from './src/config';
-import { FetchPriority } from './src/types';
-import { DEFAULT_LANG, defaultLocale, SUPPORTED_LANGS } from './src/i18n/localeConfig';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
+import { ROOT_ELEMENT_ID, SITE_URL } from './src/config.ts';
+import { PROFILE_IMAGE } from './src/content.ts';
+import { locales, type Lang } from './src/i18n/locales.ts';
+import { tokens } from './src/styles/tokens.ts';
 
-// Emits sitemap.xml listing every locale URL. Hreflang alternates live in LocaleApp's <head>.
+/** Lists each language's front page; the pages link to each other's languages in their head. */
 function sitemapPlugin(): Plugin {
-  const urls = SUPPORTED_LANGS.map(
-    (lang) => `<url><loc>${PRODUCTION_BASE_URL}${SLASH_PATH_SPLIT}${lang}</loc></url>`,
-  ).join('');
-  const source = `${SITEMAP_XML_DECLARATION}<urlset ${XMLNS_ATTR}="${SITEMAP_NAMESPACE}">${urls}</urlset>`;
+  const urls: string = locales.langs
+    .map((lang: Lang): string => `<url><loc>${SITE_URL}/${lang}</loc></url>`)
+    .join('');
   return {
-    name: SITEMAP_PLUGIN_NAME,
+    name: 'sitemap',
     apply: 'build',
-    generateBundle() {
-      this.emitFile({ type: 'asset', fileName: SITEMAP_FILENAME, source });
+    generateBundle(): void {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`,
+      });
     },
   };
 }
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    vanillaExtractPlugin(),
     sitemapPlugin(),
-    createHtmlPlugin({
-      inject: {
-        data: {
-          name: defaultLocale.profile.name,
-          pageBackgroundStyle: `<style>body{background-color:${theme.colors.pageBackground};color:${theme.colors.textDefault}}</style>`,
-          defaultLang: DEFAULT_LANG,
-          charset: CHARSET_UTF8,
-          faviconPath: FAVICON_PATH,
-          fetchPriority: FetchPriority.High,
-          profileImagePath: `${SLASH_PATH_SPLIT}${defaultLocale.profile.image}`,
-          rootElementId: ROOT_ELEMENT_ID,
-          entryPointPath: ENTRY_POINT_PATH,
-        },
-      },
+    localeHtmlPlugin({
+      locales,
+      values: new Map([
+        ['themeColor', tokens.color.pageBackground],
+        ['rootElementId', ROOT_ELEMENT_ID],
+        ['profileImage', PROFILE_IMAGE],
+      ]),
     }),
   ],
-  build: {
-    outDir: 'build',
-  },
+  build: { sourcemap: true },
   test: {
-    projects: [
-      {
-        extends: true,
-        test: {
-          name: 'unit',
-          globals: true,
-          environment: 'jsdom',
-          setupFiles: './src/setupTests.ts',
-          exclude: ['**/*.styles.test.{ts,tsx}', 'e2e/**', 'storybook-tests/**', 'node_modules/**'],
-        },
-      },
-      {
-        plugins: [react(), storybookTest()],
-        optimizeDeps: {
-          include: ['aria-query', 'lz-string', '@testing-library/dom'],
-        },
-        test: {
-          name: 'accessibility-tests',
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright(),
-            instances: [{ browser: 'chromium' }],
-          },
-        },
-      },
-    ],
+    coverage: coverageGate({
+      include: ['src/**/*.{ts,tsx}'],
+      // Only files with no logic to test: styles, stories, constants and the composition root.
+      exclude: ['src/**/*.css.ts', 'src/**/*.stories.tsx', 'src/styles/tokens.ts', 'src/main.tsx'],
+    }),
+    projects: createVitestProjects(),
   },
 });
