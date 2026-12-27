@@ -46,16 +46,12 @@ test('at least six projects are visible without scrolling', async ({ page }) => 
   await expect(rows(page).nth(5)).toBeInViewport({ ratio: 1 });
 });
 
-test('Back undoes each filter, and a refresh keeps them', async ({ page }) => {
+test('Back undoes a filter, and a refresh keeps it', async ({ page }) => {
   await page.goto('/en');
   await filter(page, 'Hackathons').click();
   await expect(rows(page)).toHaveCount(4);
-  await filter(page, 'Ruby').click();
-  await expect(rows(page)).toHaveCount(1);
-  await expect(page).toHaveURL(/tags=Ruby/);
+  await expect(page).toHaveURL(/group=Hackathons/);
   await page.reload();
-  await expect(rows(page)).toHaveCount(1);
-  await page.goBack();
   await expect(rows(page)).toHaveCount(4);
   await page.goBack();
   await expect(rows(page)).toHaveCount(PROJECT_IDS.length);

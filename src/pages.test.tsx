@@ -21,26 +21,21 @@ const shownTitles = () =>
 const filter = (name: string) => screen.getByRole('button', { name });
 
 describe('front page', () => {
-  it('narrows the list by search, group and tags together', async () => {
+  it('narrows the list by search and group together', async () => {
     const { user } = openPage('/en');
+    await user.type(screen.getByRole('searchbox'), 'python');
     await user.click(filter('Hackathons'));
-    await user.click(filter('Cybersecurity'));
     await vi.waitFor(() => {
-      expect(shownTitles()).toEqual(['Breaking Barriers Hackathon', 'Hack Europe']);
-    });
-    await user.type(screen.getByRole('searchbox'), 'phishing');
-    await vi.waitFor(() => {
-      expect(shownTitles()).toEqual(['Breaking Barriers Hackathon']);
+      expect(shownTitles()).toEqual([
+        'NASA Space Apps Challenge',
+        'HackJunction - Finland',
+        'Breaking Barriers Hackathon',
+      ]);
     });
   });
 
-  it('shows only projects that have every chosen tag', () => {
-    openPage('/en?tags=Ruby,Cybersecurity');
-    expect(shownTitles()).toEqual(['Hack Europe']);
-  });
-
-  it('ignores an unknown group and tag in the address', () => {
-    openPage('/en?group=bogus&tags=bogus');
+  it('ignores an unknown group in the address', () => {
+    openPage('/en?group=bogus');
     expect(shownTitles()).toHaveLength(8);
     expect(filter('work.all')).toHaveAttribute('aria-pressed', 'true');
   });

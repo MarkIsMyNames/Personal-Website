@@ -21,7 +21,6 @@
       "search": "Buscar empleos, proyectos o habilidades",
       "groups": "Filtrar por tipo",
       "all": "Todo",
-      "tags": "Filtrar por habilidad",
       "shown": "{{shown}} de {{total}} mostrados",
       "empty": "Sin resultados. Prueba con menos palabras o borra los filtros.",
       "clear": "Borrar búsqueda y filtros"

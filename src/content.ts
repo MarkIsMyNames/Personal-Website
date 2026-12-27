@@ -36,7 +36,7 @@ type Translation = Readonly<{
 type Link = Readonly<{ name: string; url: string }>;
 
 /** The id is the English name, so addresses stay the same in every language. */
-export type Term = Readonly<{ id: string; name: string }>;
+export type Group = Readonly<{ id: string; name: string }>;
 
 export type Skill = Readonly<{ name: string; Icon: IconType }>;
 
@@ -46,8 +46,8 @@ export type Project = Readonly<{
   role: string;
   description: string;
   highlights: readonly string[];
-  group: Term;
-  tags: readonly Term[];
+  group: Group;
+  tags: readonly string[];
   images: readonly string[];
   links: readonly Link[];
 }>;
@@ -61,13 +61,13 @@ function valueOf<Value>(values: Readonly<Record<string, Value>>, key: string): V
 }
 
 export function translateContent(english: EnglishContent, translation: Translation): Content {
-  function toTerm(id: string): Term {
-    return { id, name: valueOf(translation.terms, id) ?? id };
+  function toTerm(name: string): string {
+    return valueOf(translation.terms, name) ?? name;
   }
 
   return {
     skills: english.skills.map(({ name, iconName }: EnglishContent['skills'][number]): Skill => ({
-      name: toTerm(name).name,
+      name: toTerm(name),
       Icon: iconNamed(iconName),
     })),
     projects: Object.entries(english.projects).map(
@@ -83,11 +83,11 @@ export function translateContent(english: EnglishContent, translation: Translati
             text.highlights?.length === project.highlights.length ?
               text.highlights
             : project.highlights,
-          group: toTerm(project.group),
+          group: { id: project.group, name: toTerm(project.group) },
           tags: project.tags.map(toTerm),
           images: project.images,
           links: (project.links ?? []).map(({ name, url }: Link): Link => ({
-            name: toTerm(name).name,
+            name: toTerm(name),
             url,
           })),
         };

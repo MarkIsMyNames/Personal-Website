@@ -31,10 +31,7 @@ describe('translateContent', () => {
         description: 'Built a robot',
         highlights: ['Gewonnen', 'Gelernt'],
         group: { id: 'Hackathons', name: 'Hackathons' },
-        tags: [
-          { id: 'Robotics', name: 'Robotik' },
-          { id: 'Python', name: 'Python' },
-        ],
+        tags: ['Robotik', 'Python'],
         images: ['robot.jpg'],
         links: [{ name: 'Vorführung', url: 'https://example.com' }],
       },

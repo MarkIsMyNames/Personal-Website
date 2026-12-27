@@ -3,7 +3,6 @@ import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { uniqBy } from 'es-toolkit';
 import type { TFunction } from 'i18next';
 import {
-  parseAsArrayOf,
   parseAsString,
   useQueryStates,
   type SingleParserBuilder,
@@ -14,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { FaSearch } from 'react-icons/fa';
 import { Link, useLocation, type Location } from 'react-router';
 import { projectPath } from '../../config';
-import type { Content, Project, Term } from '../../content';
+import type { Content, Project, Group } from '../../content';
 import { thumbnailUrl } from '../../images';
 import { createSearch, type Search } from '../../search';
 import { button, heading } from '../../styles/shared.css';
@@ -23,30 +22,14 @@ import { usePageHead } from '../../usePageHead';
 import * as styles from './WorkList.css';
 
 type TextParser = ReturnType<SingleParserBuilder<string>['withDefault']>;
-type ListParser = ReturnType<SingleParserBuilder<string[]>['withDefault']>;
-type Filters = { q: TextParser; group: TextParser; tags: ListParser };
+type Filters = { q: TextParser; group: TextParser };
 
 const EVERY_GROUP: string = 'all';
 const FILTERS: Filters = {
   q: parseAsString.withDefault(''),
   group: parseAsString.withDefault(EVERY_GROUP),
-  tags: parseAsArrayOf(parseAsString).withDefault([]),
 };
 const TAGS_ON_A_ROW: number = 3;
-
-/** Tags that narrow the list to more than one project, the most used first. */
-function sharedTags(projects: readonly Project[]): Term[] {
-  const tags: Term[] = projects.flatMap((project: Project): readonly Term[] => project.tags);
-  const uses: (tag: Term) => number = (tag: Term): number =>
-    tags.filter(({ id }: Term): boolean => id === tag.id).length;
-  return uniqBy(tags, ({ id }: Term): string => id)
-    .filter((tag: Term): boolean => uses(tag) > 1)
-    .toSorted((first: Term, second: Term): number => uses(second) - uses(first));
-}
-
-function includesId(terms: readonly Term[], id: string): boolean {
-  return terms.some((term: Term): boolean => term.id === id);
-}
 
 export function WorkList(): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
@@ -59,18 +42,15 @@ export function WorkList(): ReactElement {
   const search: Search = useMemo((): Search => createSearch(projects), [projects]);
   usePageHead({ title: t('profile.name'), description: t('profile.bio'), path: '' });
 
-  const groups: Term[] = uniqBy(
-    projects.map((project: Project): Term => project.group),
-    ({ id }: Term): string => id,
+  const groups: Group[] = uniqBy(
+    projects.map((project: Project): Group => project.group),
+    ({ id }: Group): string => id,
   );
-  const tags: Term[] = sharedTags(projects);
-  // The address can hold anything, so a group or tag no button stands for is ignored.
-  const group: string = includesId(groups, filters.group) ? filters.group : EVERY_GROUP;
-  const chosenTags: string[] = filters.tags.filter((id: string): boolean => includesId(tags, id));
+  // The address can hold anything, so a group no button stands for is ignored.
+  const group: string =
+    groups.some(({ id }: Group): boolean => id === filters.group) ? filters.group : EVERY_GROUP;
   const shown: readonly Project[] = search(filters.q).filter(
-    (project: Project): boolean =>
-      (group === EVERY_GROUP || project.group.id === group) &&
-      chosenTags.every((id: string): boolean => includesId(project.tags, id)),
+    (project: Project): boolean => group === EVERY_GROUP || project.group.id === group,
   );
 
   return (
@@ -105,7 +85,7 @@ export function WorkList(): ReactElement {
           }}
         >
           {[{ id: EVERY_GROUP, name: t('work.all') }, ...groups].map(
-            ({ id, name }: Term): ReactElement => (
+            ({ id, name }: Group): ReactElement => (
               <Toggle
                 key={id}
                 value={id}
@@ -115,25 +95,6 @@ export function WorkList(): ReactElement {
               </Toggle>
             ),
           )}
-        </ToggleGroup>
-        <ToggleGroup
-          className={styles.tags}
-          aria-label={t('work.tags')}
-          multiple
-          value={chosenTags}
-          onValueChange={(picked: string[]): void => {
-            void setFilters({ tags: picked }, { history: 'push' });
-          }}
-        >
-          {tags.map(({ id, name }: Term): ReactElement => (
-            <Toggle
-              key={id}
-              value={id}
-              className={button}
-            >
-              {name}
-            </Toggle>
-          ))}
         </ToggleGroup>
       </search>
       <p
@@ -176,12 +137,7 @@ export function WorkList(): ReactElement {
                   <h3 className={styles.title}>{project.title}</h3>
                   <p className={styles.role}>{project.role}</p>
                 </div>
-                <p className={styles.rowTags}>
-                  {project.tags
-                    .slice(0, TAGS_ON_A_ROW)
-                    .map(({ name }: Term): string => name)
-                    .join(', ')}
-                </p>
+                <p className={styles.rowTags}>{project.tags.slice(0, TAGS_ON_A_ROW).join(', ')}</p>
               </Link>
             </li>
           ))}

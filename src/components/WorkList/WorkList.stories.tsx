@@ -20,6 +20,6 @@ export default meta;
 
 type Story = StoryObj<{ address: string }>;
 
-export const Filtered: Story = { args: { address: '?group=Hackathons&tags=Cybersecurity' } };
+export const Filtered: Story = { args: { address: '?group=Hackathons&q=security' } };
 
 export const NothingFound: Story = { args: { address: '?q=zzzzzz' } };

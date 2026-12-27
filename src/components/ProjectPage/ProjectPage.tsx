@@ -6,7 +6,7 @@ import { FaArrowLeft, FaCaretRight } from 'react-icons/fa';
 import { Link, Navigate, useLocation, useParams, type Location } from 'react-router';
 import Lightbox from 'yet-another-react-lightbox';
 import { projectPath } from '../../config';
-import type { Content, Project, Term } from '../../content';
+import type { Content, Project } from '../../content';
 import { imageUrl } from '../../images';
 import { button, heading } from '../../styles/shared.css';
 import { useContent } from '../../useContent';
@@ -89,12 +89,12 @@ function Details({ project }: Readonly<{ project: Project }>): ReactElement {
         ))}
       </ul>
       <ul className={styles.tags}>
-        {project.tags.map(({ id, name }: Term): ReactElement => (
+        {project.tags.map((tag: string): ReactElement => (
           <li
-            key={id}
+            key={tag}
             className={styles.tag}
           >
-            {name}
+            {tag}
           </li>
         ))}
       </ul>

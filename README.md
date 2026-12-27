@@ -28,7 +28,7 @@ Everything is under `content` in `src/i18n/locales/en.json`, in the order the si
 | A skill     | A line in `skills` with its name and [react-icons](https://react-icons.github.io/react-icons/) icon         |
 | A project   | A block in `projects`, with a `group` such as `Experience` or `Hackathons`; a new group gets its own button |
 | A highlight | A line in the project's `highlights`                                                                        |
-| A tag       | Its name in the project's `tags`; a tag two projects share gets its own button                              |
+| A tag       | Its name in the project's `tags`                                                                            |
 | An image    | Its file name in the project's `images`, once it is in `src/images/`; the first is the thumbnail            |
 | A link      | `"links": [{ "name": "Demo", "url": "https://…" }]` in the project                                          |
 

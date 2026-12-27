@@ -27,7 +27,7 @@ describe('createSearch', () => {
     const [cpp, cSharp] = projects.map((project, index) => ({
       ...project,
       description: '',
-      tags: [index === 0 ? 'C++' : 'C#'].map((name) => ({ id: name, name })),
+      tags: [index === 0 ? 'C++' : 'C#'],
     }));
     assert(cpp && cSharp);
     const search = createSearch([cpp, cSharp]);

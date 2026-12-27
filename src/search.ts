@@ -1,6 +1,6 @@
 import { deburr } from 'es-toolkit';
 import MiniSearch from 'minisearch';
-import type { Project, Term } from './content';
+import type { Project } from './content';
 
 /** Keeps + and #, so C, C++ and C# are different words. */
 const WORD_BREAK: RegExp = /[^\p{L}\p{M}\p{N}+#]+/u;
@@ -8,8 +8,6 @@ const LONGEST_EXACT_WORD: number = 3;
 const LONGEST_ONE_TYPO_WORD: number = 5;
 /** Two letters the wrong way round count as two typos. */
 const SWAPPED_LETTERS: number = 2;
-
-type SearchedText = Omit<Project, 'tags'> & Readonly<{ tags: readonly string[] }>;
 
 export type Search = (query: string) => readonly Project[];
 
@@ -36,12 +34,7 @@ export function createSearch(projects: readonly Project[]): Search {
       fuzzy: allowedTypos,
     },
   });
-  index.addAll(
-    projects.map((project: Project): SearchedText => ({
-      ...project,
-      tags: project.tags.map(({ name }: Term): string => name),
-    })),
-  );
+  index.addAll(projects);
 
   return (query: string): readonly Project[] => {
     if (toWords(query).length === 0) {

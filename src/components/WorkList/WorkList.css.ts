@@ -40,23 +40,6 @@ export const groups: string = style({
   gap: theme.space.small,
 });
 
-export const tags: string = style([
-  groups,
-  {
-    flexBasis: theme.size.full,
-    '@media': {
-      [media.narrow]: {
-        flexWrap: 'nowrap',
-        // Room for the focus outline, which a scrolling box would cut off.
-        margin: `calc(-1 * ${theme.space.tiny})`,
-        padding: theme.space.tiny,
-        overflowX: 'auto',
-        scrollbarWidth: 'none',
-      },
-    },
-  },
-]);
-
 export const count: string = style({
   marginBlock: theme.space.small,
   color: theme.color.textMuted,

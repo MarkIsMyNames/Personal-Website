@@ -21,7 +21,6 @@
       "search": "Rechercher un emploi, un projet ou une compétence",
       "groups": "Filtrer par type",
       "all": "Tout",
-      "tags": "Filtrer par compétence",
       "shown": "{{shown}} sur {{total}} affichés",
       "empty": "Aucun résultat. Essayez avec moins de mots ou effacez les filtres.",
       "clear": "Effacer la recherche et les filtres"

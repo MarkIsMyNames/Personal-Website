@@ -21,7 +21,6 @@
       "search": "Search jobs, projects or skills",
       "groups": "Filter by type",
       "all": "All",
-      "tags": "Filter by skill",
       "shown": "{{shown}} of {{total}} shown",
       "empty": "Nothing matches. Try fewer words or clear the filters.",
       "clear": "Clear search and filters"
