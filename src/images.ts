@@ -1,4 +1,4 @@
-type Urls = Readonly<Record<string, string>>;
+type Urls = Record<string, string>;
 
 const FOLDER: string = './images/';
 

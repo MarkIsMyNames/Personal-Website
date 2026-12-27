@@ -10,7 +10,7 @@ import { defineConfig } from 'vitest/config';
 import { mainPagePath, projectPath, ROOT_ELEMENT_ID, SITE_URL } from './src/config.ts';
 import { PROFILE_IMAGE, PROJECT_IDS } from './src/content.ts';
 import { locales, type Lang } from './src/i18n/locales.ts';
-import { tokens } from './src/styles/tokens.ts';
+import tokens from './src/styles/tokens.ts';
 
 /** Every page in every language, for the sitemap. */
 const PAGE_PATHS: string[] = locales.langs.flatMap((lang: Lang): string[] =>

@@ -1,47 +1,5 @@
 /** The only file allowed raw values; names say purpose, not appearance, so palettes can change. */
-type Scale<Name extends string> = Readonly<Record<Name, string>>;
-
-export type Tokens = Readonly<{
-  color: Scale<
-    | 'pageBackground'
-    | 'surfaceRaised'
-    | 'border'
-    | 'controlBorder'
-    | 'textDefault'
-    | 'textMuted'
-    | 'accent'
-    | 'accentText'
-    | 'accentTextMuted'
-    | 'highlight'
-  >;
-  font: Scale<'body'>;
-  fontSize: Scale<'name' | 'heading' | 'rowTitle' | 'body' | 'small' | 'tiny'>;
-  fontWeight: Scale<'strong'>;
-  lineHeight: Scale<'heading' | 'body'>;
-  space: Scale<'none' | 'tiny' | 'small' | 'medium' | 'large' | 'huge'>;
-  size: Scale<
-    | 'full'
-    | 'screenHeight'
-    | 'work'
-    | 'profile'
-    | 'article'
-    | 'readingMax'
-    | 'photo'
-    | 'photoNarrow'
-    | 'touchTarget'
-    | 'thumbnailWidth'
-    | 'thumbnailHeight'
-    | 'rowTags'
-    | 'imageColumn'
-    | 'imageHeight'
-  >;
-  radius: Scale<'standard'>;
-  border: Scale<'thin' | 'focus'>;
-  imagePosition: Scale<'faces'>;
-  zIndex: Scale<'overlay'>;
-}>;
-
-export const tokens: Tokens = {
+export default {
   // light-dark() holds a colour for each mode, so one theme covers both.
   color: {
     pageBackground: 'light-dark(#ffffff, #171b19)',
@@ -99,6 +57,6 @@ export const tokens: Tokens = {
 };
 
 /** Media queries cannot read CSS variables, so these stay outside the theme. */
-export const media: Scale<'narrow'> = {
+export const media: { narrow: string } = {
   narrow: '(max-width: 1000px)',
 };

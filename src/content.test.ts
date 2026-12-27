@@ -44,6 +44,13 @@ describe('translateContent', () => {
     expect(projects.map(({ highlights }) => highlights)).toEqual([['Won', 'Learnt']]);
   });
 
+  it('rejects an icon the site does not have', () => {
+    const skills = [{ name: 'Rust', iconName: 'FaUnknown' }];
+    expect(() => translateContent({ ...english, skills }, { projects: {}, terms: {} })).toThrow(
+      Error,
+    );
+  });
+
   it('shows a project no translation mentions', () => {
     const { projects } = translateContent(english, { projects: {}, terms: {} });
     expect(projects.map(({ title }) => title)).toEqual(['Robot']);

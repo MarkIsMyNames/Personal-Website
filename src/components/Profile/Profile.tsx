@@ -11,7 +11,7 @@ const GITHUB: string = 'GitHub';
 
 export function Profile(): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
-  const { skills }: { skills: readonly Skill[] } = useContent();
+  const { skills }: { skills: Skill[] } = useContent();
 
   return (
     <aside className={styles.column}>
