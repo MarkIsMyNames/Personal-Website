@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 import { useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaArrowLeft } from 'react-icons/fa';
-import { Link, Navigate, useLocation, useParams, type Location } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
 import Lightbox from 'yet-another-react-lightbox';
 import { projectPath } from '../../config';
 import type { Content, Project } from '../../content';
@@ -29,7 +29,6 @@ export function ProjectPage(): ReactElement {
 
 function Details({ project }: Readonly<{ project: Project }>): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
-  const { search: address }: Location = useLocation();
   const [openImage, setOpenImage]: [number | null, (index: number | null) => void] = useState<
     number | null
   >(null);
@@ -44,7 +43,7 @@ function Details({ project }: Readonly<{ project: Project }>): ReactElement {
     <article className={styles.article}>
       <Link
         className={button}
-        to={{ pathname: FRONT_PAGE, search: address }}
+        to={FRONT_PAGE}
       >
         <FaArrowLeft aria-hidden />
         {t('project.back')}

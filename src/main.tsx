@@ -1,6 +1,5 @@
 import '@fontsource-variable/schibsted-grotesk';
 import './styles/global.css';
-import { CSPProvider } from '@base-ui/react/csp-provider';
 import { createI18n } from '@markcom/i18n/i18next';
 import { languageRoutes } from '@markcom/i18n/react-router';
 import { createHead, UnheadProvider } from '@unhead/react/client';
@@ -24,22 +23,20 @@ if (rootElement === null) {
 }
 createRoot(rootElement).render(
   <StrictMode>
-    <CSPProvider disableStyleElements>
-      <UnheadProvider value={createHead()}>
-        <RouterProvider
-          router={createBrowserRouter(
-            languageRoutes({
-              locales,
-              i18n,
-              rootPath: ROOT_PATH,
-              preferredLanguages: (): readonly string[] => navigator.languages,
-              documentElement: document.documentElement,
-              layout: Layout,
-              children: pages,
-            }),
-          )}
-        />
-      </UnheadProvider>
-    </CSPProvider>
+    <UnheadProvider value={createHead()}>
+      <RouterProvider
+        router={createBrowserRouter(
+          languageRoutes({
+            locales,
+            i18n,
+            rootPath: ROOT_PATH,
+            preferredLanguages: (): readonly string[] => navigator.languages,
+            documentElement: document.documentElement,
+            layout: Layout,
+            children: pages,
+          }),
+        )}
+      />
+    </UnheadProvider>
   </StrictMode>,
 );

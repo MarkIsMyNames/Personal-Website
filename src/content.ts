@@ -14,7 +14,6 @@ type ProjectText = Readonly<{
 
 type EnglishProject = ProjectText &
   Readonly<{
-    group: string;
     tags: readonly string[];
     /** Files in `src/images/`; the first is also the thumbnail. */
     images: readonly string[];
@@ -29,14 +28,11 @@ type EnglishContent = Readonly<{
 /** Whatever a translation leaves out shows in English. */
 type Translation = Readonly<{
   projects: Readonly<Record<string, Partial<ProjectText>>>;
-  /** Skills, tags, groups and link names, by their English name. */
+  /** Skills, tags and link names, by their English name. */
   terms: Texts;
 }>;
 
 type Link = Readonly<{ name: string; url: string }>;
-
-/** The id is the English name, so addresses stay the same in every language. */
-export type Group = Readonly<{ id: string; name: string }>;
 
 export type Skill = Readonly<{ name: string; Icon: IconType }>;
 
@@ -46,7 +42,6 @@ export type Project = Readonly<{
   role: string;
   description: string;
   highlights: readonly string[];
-  group: Group;
   tags: readonly string[];
   images: readonly string[];
   links: readonly Link[];
@@ -83,7 +78,6 @@ export function translateContent(english: EnglishContent, translation: Translati
             text.highlights?.length === project.highlights.length ?
               text.highlights
             : project.highlights,
-          group: { id: project.group, name: toTerm(project.group) },
           tags: project.tags.map(toTerm),
           images: project.images,
           links: (project.links ?? []).map(({ name, url }: Link): Link => ({

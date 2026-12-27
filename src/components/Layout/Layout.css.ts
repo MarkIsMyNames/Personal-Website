@@ -17,8 +17,6 @@ export const layout: string = style({
 });
 
 export const main: string = style({
-  justifySelf: 'center',
-  width: theme.size.full,
   maxWidth: theme.size.work,
   padding: theme.space.huge,
   '@media': { [media.narrow]: { padding: theme.space.medium } },

@@ -1,5 +1,4 @@
 import type { TFunction } from 'i18next';
-import { NuqsAdapter } from 'nuqs/adapters/react-router/v8';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, ScrollRestoration, useParams } from 'react-router';
@@ -14,7 +13,7 @@ export function Layout(): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
   const { id }: { id?: string } = useParams();
   return (
-    <NuqsAdapter>
+    <>
       <div
         className={styles.layout}
         data-entry={id}
@@ -35,6 +34,6 @@ export function Layout(): ReactElement {
         </main>
       </div>
       <ScrollRestoration />
-    </NuqsAdapter>
+    </>
   );
 }

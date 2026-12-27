@@ -29,7 +29,6 @@ export type Tokens = Readonly<{
     | 'photo'
     | 'photoNarrow'
     | 'touchTarget'
-    | 'searchField'
     | 'thumbnailWidth'
     | 'thumbnailHeight'
     | 'rowTags'
@@ -80,14 +79,13 @@ export const tokens: Tokens = {
   size: {
     full: '100%',
     screenHeight: '100vh',
-    work: '1000px',
-    profile: '352px',
+    work: '1200px',
+    profile: '368px',
     article: '800px',
     readingMax: '40rem',
     photo: '120px',
     photoNarrow: '72px',
     touchTarget: '44px',
-    searchField: '16rem',
     thumbnailWidth: '120px',
     thumbnailHeight: '68px',
     rowTags: '15rem',

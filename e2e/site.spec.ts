@@ -5,12 +5,10 @@ import { locales } from '../src/i18n/locales';
 import en from '../src/i18n/locales/en.json' with { type: 'json' };
 import fr from '../src/i18n/locales/fr.json' with { type: 'json' };
 
-const { project, viewer, work } = en.text;
-const { susquehanna, nasaSpaceApps } = en.content.projects;
+const { project, viewer } = en.text;
+const { nasaSpaceApps } = en.content.projects;
 
 const rows = (page: Page) => page.getByRole('heading', { level: 3 });
-const searchField = (page: Page) => page.getByRole('searchbox', { name: work.search });
-const filter = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
 testPageAccessibility([
   ...locales.langs.map((lang) => `/${lang}`),
@@ -63,33 +61,10 @@ test('the first Tab offers a way past the profile', async ({ page }) => {
   await expect(page.getByRole('main')).toBeFocused();
 });
 
-test('at least six projects are visible without scrolling', async ({ page }) => {
+test('every project is visible without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/en');
-  await expect(rows(page).nth(5)).toBeInViewport({ ratio: 1 });
-});
-
-test('Back undoes a filter, and a refresh keeps it', async ({ page }) => {
-  await page.goto('/en');
-  await filter(page, 'Hackathons').click();
-  await expect(rows(page)).toHaveCount(4);
-  await expect(page).toHaveURL(/group=Hackathons/);
-  await page.reload();
-  await expect(rows(page)).toHaveCount(4);
-  await page.goBack();
-  await expect(rows(page)).toHaveCount(PROJECT_IDS.length);
-});
-
-test('the search is kept when a project is opened and left with Back', async ({ page }) => {
-  await page.goto('/en');
-  await searchField(page).pressSequentially('susq');
-  await expect(page).toHaveURL(/q=susq$/);
-  await expect(rows(page)).toHaveCount(1);
-  await page.getByRole('link', { name: susquehanna.title }).click();
-  await expect(page.getByRole('link', { name: project.back })).toBeVisible();
-  await page.goBack();
-  await expect(searchField(page)).toHaveValue('susq');
-  await expect(rows(page)).toHaveCount(1);
+  await expect(rows(page).last()).toBeInViewport({ ratio: 1 });
 });
 
 test('Back returns to the same place in the list', async ({ page }) => {

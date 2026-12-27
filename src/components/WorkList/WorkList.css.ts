@@ -1,60 +1,8 @@
 import { style } from '@vanilla-extract/css';
-import { button } from '../../styles/shared.css';
 import { theme } from '../../styles/theme.css';
 import { media } from '../../styles/tokens';
 
-export const tools: string = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: theme.space.small,
-  marginTop: theme.space.medium,
-});
-
-export const searchField: string = style({
-  flex: `1 1 ${theme.size.searchField}`,
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.space.small,
-  paddingInline: theme.space.medium,
-  color: theme.color.textMuted,
-  border: `${theme.border.thin} solid ${theme.color.controlBorder}`,
-  borderRadius: theme.radius.standard,
-  selectors: { '&:focus-within': { borderColor: theme.color.highlight } },
-});
-
-export const searchInput: string = style({
-  flex: 1,
-  minWidth: theme.space.none,
-  minHeight: theme.size.touchTarget,
-  color: theme.color.textDefault,
-  background: 'none',
-  border: 'none',
-  outline: 'none',
-  font: 'inherit',
-  selectors: { '&::placeholder': { color: theme.color.textMuted, opacity: 1 } },
-});
-
-export const groups: string = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-});
-
-/** Only the chosen group has a shape, so the three read as one switch. */
-export const group: string = style([button, { borderColor: 'transparent' }]);
-
-export const count: string = style({
-  marginBlock: theme.space.small,
-  color: theme.color.textMuted,
-  fontSize: theme.fontSize.small,
-  fontVariantNumeric: 'tabular-nums',
-});
-
-export const empty: string = style({
-  display: 'grid',
-  justifyItems: 'start',
-  gap: theme.space.medium,
-  paddingBlock: theme.space.large,
-});
+export const list: string = style({ marginTop: theme.space.medium });
 
 export const row: string = style({
   display: 'grid',

@@ -19,13 +19,7 @@
       "skills": "Scileanna Teicniúla"
     },
     "work": {
-      "heading": "Tionscadail & Taithí",
-      "search": "Cuardaigh poist, tionscadail nó scileanna",
-      "groups": "Scag de réir cineáil",
-      "all": "Gach rud",
-      "shown": "{{shown}} as {{total}} ar taispeáint",
-      "empty": "Níl aon toradh ann. Bain triail as níos lú focal nó glan na scagairí.",
-      "clear": "Glan an cuardach agus na scagairí"
+      "heading": "Tionscadail & Taithí"
     },
     "project": {
       "back": "An obair ar fad",
@@ -158,8 +152,7 @@
       "Object-Oriented Programming": "Ríomhchlárú Réad-Dhírithe",
       "Data Structures": "Struchtúir Sonraí",
       "Algorithmic Design": "Dearadh Algartam",
-      "Mobile Development": "Forbairt Mhóibíleach",
-      "Experience": "Taithí"
+      "Mobile Development": "Forbairt Mhóibíleach"
     }
   }
 }
