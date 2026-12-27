@@ -64,6 +64,7 @@ test('Back undoes each filter, and a refresh keeps them', async ({ page }) => {
 test('the search is kept when a project is opened and left with Back', async ({ page }) => {
   await page.goto('/en');
   await searchField(page).pressSequentially('susq');
+  await expect(page).toHaveURL(/q=susq$/);
   await expect(rows(page)).toHaveCount(1);
   await page.getByRole('link', { name: susquehanna.title }).click();
   await expect(page.getByRole('link', { name: project.back })).toBeVisible();
