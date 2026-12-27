@@ -8,8 +8,10 @@ const english = {
       role: 'Lead',
       description: 'Built a robot',
       highlights: ['Won', 'Learnt'],
+      group: 'Hackathons',
       tags: ['Robotics', 'Python'],
       images: ['robot.jpg'],
+      links: [{ name: 'Demo', url: 'https://example.com' }],
     },
   },
 };
@@ -18,7 +20,7 @@ describe('translateContent', () => {
   it('uses the translation and shows English for whatever it leaves out', () => {
     const { skills, projects } = translateContent(english, {
       projects: { robot: { title: 'Roboter', highlights: ['Gewonnen', 'Gelernt'] } },
-      terms: { Databases: 'Datenbanken', Robotics: 'Robotik' },
+      terms: { Databases: 'Datenbanken', Robotics: 'Robotik', Demo: 'Vorführung' },
     });
     expect(skills.map(({ name }) => name)).toEqual(['Datenbanken']);
     expect(projects).toEqual([
@@ -28,8 +30,13 @@ describe('translateContent', () => {
         role: 'Lead',
         description: 'Built a robot',
         highlights: ['Gewonnen', 'Gelernt'],
-        tags: ['Robotik', 'Python'],
-        images: ['/robot.jpg'],
+        group: { id: 'Hackathons', name: 'Hackathons' },
+        tags: [
+          { id: 'Robotics', name: 'Robotik' },
+          { id: 'Python', name: 'Python' },
+        ],
+        images: ['robot.jpg'],
+        links: [{ name: 'Vorführung', url: 'https://example.com' }],
       },
     ]);
   });

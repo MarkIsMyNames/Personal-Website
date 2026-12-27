@@ -12,19 +12,31 @@ type ProjectText = Readonly<{
   highlights: readonly string[];
 }>;
 
+type EnglishProject = ProjectText &
+  Readonly<{
+    group: string;
+    tags: readonly string[];
+    /** Files in `src/images/`; the first is also the thumbnail. */
+    images: readonly string[];
+    links?: readonly Link[];
+  }>;
+
 type EnglishContent = Readonly<{
   skills: readonly Readonly<{ name: string; iconName: string }>[];
-  projects: Readonly<
-    Record<string, ProjectText & Readonly<{ tags: readonly string[]; images: readonly string[] }>>
-  >;
+  projects: Readonly<Record<string, EnglishProject>>;
 }>;
 
 /** Whatever a translation leaves out shows in English. */
 type Translation = Readonly<{
   projects: Readonly<Record<string, Partial<ProjectText>>>;
-  /** Skills and tags, by their English name. */
+  /** Skills, tags, groups and link names, by their English name. */
   terms: Texts;
 }>;
+
+type Link = Readonly<{ name: string; url: string }>;
+
+/** The id is the English name, so addresses stay the same in every language. */
+export type Term = Readonly<{ id: string; name: string }>;
 
 export type Skill = Readonly<{ name: string; Icon: IconType }>;
 
@@ -34,9 +46,10 @@ export type Project = Readonly<{
   role: string;
   description: string;
   highlights: readonly string[];
-  tags: readonly string[];
-  /** Paths, the first shown first. */
+  group: Term;
+  tags: readonly Term[];
   images: readonly string[];
+  links: readonly Link[];
 }>;
 
 export type Content = Readonly<{ skills: readonly Skill[]; projects: readonly Project[] }>;
@@ -48,17 +61,17 @@ function valueOf<Value>(values: Readonly<Record<string, Value>>, key: string): V
 }
 
 export function translateContent(english: EnglishContent, translation: Translation): Content {
-  function toTerm(name: string): string {
-    return valueOf(translation.terms, name) ?? name;
+  function toTerm(id: string): Term {
+    return { id, name: valueOf(translation.terms, id) ?? id };
   }
 
   return {
     skills: english.skills.map(({ name, iconName }: EnglishContent['skills'][number]): Skill => ({
-      name: toTerm(name),
+      name: toTerm(name).name,
       Icon: iconNamed(iconName),
     })),
     projects: Object.entries(english.projects).map(
-      ([id, project]: [string, EnglishContent['projects'][string]]): Project => {
+      ([id, project]: [string, EnglishProject]): Project => {
         const text: Partial<ProjectText> = valueOf(translation.projects, id) ?? {};
         return {
           id,
@@ -70,8 +83,13 @@ export function translateContent(english: EnglishContent, translation: Translati
             text.highlights?.length === project.highlights.length ?
               text.highlights
             : project.highlights,
+          group: toTerm(project.group),
           tags: project.tags.map(toTerm),
-          images: project.images.map(toPublicPath),
+          images: project.images,
+          links: (project.links ?? []).map(({ name, url }: Link): Link => ({
+            name: toTerm(name).name,
+            url,
+          })),
         };
       },
     ),
@@ -85,9 +103,6 @@ export function contentIn(lang: string): Content {
   );
 }
 
-function toPublicPath(file: string): string {
-  return `/${file}`;
-}
-
 export const { profile }: Pick<typeof en.content, 'profile'> = en.content;
-export const PROFILE_IMAGE: string = toPublicPath(profile.image);
+export const PROFILE_IMAGE: string = `/${profile.image}`;
+export const PROJECT_IDS: readonly string[] = Object.keys(en.content.projects);

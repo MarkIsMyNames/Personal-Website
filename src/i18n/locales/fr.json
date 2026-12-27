@@ -3,68 +3,38 @@
     "meta": {
       "noscript": "Vous devez activer JavaScript pour utiliser ce site."
     },
-    "common": {
-      "ariaLabels": {
-        "section": "Section {{title}}"
-      }
-    },
-    "navigation": {
-      "ariaLabels": {
-        "nav": "Navigation principale",
-        "link": "Naviguer vers la section {{section}}",
-        "brand": "{{name}}, naviguer vers la section {{section}}",
-        "profileImage": "Photo de profil de {{name}}"
-      },
-      "sections": {
-        "about": "À propos",
-        "skills": "Compétences",
-        "projects": "Projets",
-        "contact": "Contact"
-      }
-    },
-    "bio": {
-      "ariaLabels": {
-        "image": "{{name}} - {{title}}"
-      },
-      "education": "{{university}} • Promotion {{year}}"
-    },
-    "skills": {
-      "sectionTitle": "Compétences Techniques",
-      "ariaLabels": {
-        "list": "Liste des compétences techniques"
-      }
-    },
-    "projects": {
-      "sectionTitle": "Projets & Expérience",
-      "ariaLabels": {
-        "list": "Liste des projets",
-        "viewImage": "Voir l'image en taille réelle {{index}} de {{title}}",
-        "screenshotAlt": "{{title}} capture d'écran {{index}} sur {{total}}"
-      }
-    },
-    "imageModal": {
-      "ariaLabels": {
-        "modal": "Fenêtre modale d'image",
-        "close": "Fermer la fenêtre",
-        "previous": "Image précédente",
-        "next": "Image suivante",
-        "image": "Image {{index}}"
-      }
-    },
-    "contact": {
-      "sectionTitle": "Me Contacter",
-      "githubUrl": "github.com/{{username}}",
-      "ariaLabels": {
-        "list": "Informations de contact",
-        "email": "Envoyer un email à {{email}}",
-        "github": "Visiter le profil GitHub github.com/{{username}}"
-      }
-    },
     "profile": {
       "name": "Mark Drohan",
       "title": "Ingénieur Logiciel",
       "bio": "Étudiant en génie logiciel immersif à l'Université de Limerick, diplômé en 2027. Passionné par les mathématiques, l'IA et la conception d'algorithmes. En dehors du code, j'aime les échecs, le vélo et le tir à l'arc.",
-      "university": "Université de Limerick"
+      "university": "Université de Limerick",
+      "photo": "{{name}}, {{title}}",
+      "education": "{{university}} • Promotion {{year}}",
+      "email": "E-mail",
+      "skills": "Compétences Techniques"
+    },
+    "work": {
+      "heading": "Projets & Expérience",
+      "search": "Rechercher un emploi, un projet ou une compétence",
+      "groups": "Filtrer par type",
+      "all": "Tout",
+      "tags": "Filtrer par compétence",
+      "shown": "{{shown}} sur {{total}} affichés",
+      "empty": "Aucun résultat. Essayez avec moins de mots ou effacez les filtres.",
+      "clear": "Effacer la recherche et les filtres"
+    },
+    "project": {
+      "back": "Tous les travaux",
+      "viewImage": "Voir l'image {{index}} sur {{total}} en plein écran"
+    },
+    "viewer": {
+      "label": "Images de {{title}}",
+      "carousel": "carrousel",
+      "slide": "diapositive",
+      "close": "Fermer",
+      "previous": "Image précédente",
+      "next": "Image suivante",
+      "position": "{index} sur {total}"
     }
   },
   "content": {
@@ -185,7 +155,8 @@
       "Object-Oriented Programming": "Programmation Orientée Objet",
       "Data Structures": "Structures de Données",
       "Algorithmic Design": "Conception Algorithmique",
-      "Mobile Development": "Développement Mobile"
+      "Mobile Development": "Développement Mobile",
+      "Experience": "Expérience"
     }
   }
 }

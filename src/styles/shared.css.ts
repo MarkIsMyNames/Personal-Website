@@ -1,28 +1,34 @@
 import { style } from '@vanilla-extract/css';
 import { theme } from './theme.css';
-import { media } from './tokens';
 
-export const gradientText: string = style({
-  background: theme.gradient.accent,
-  backgroundClip: 'text',
-  WebkitBackgroundClip: 'text',
-  WebkitTextFillColor: 'transparent',
+export const heading: string = style({
+  fontSize: theme.fontSize.heading,
+  lineHeight: theme.lineHeight.heading,
 });
 
-export const sectionTitle: string = style([
-  gradientText,
-  {
-    width: 'fit-content',
-    margin: `${theme.space.none} auto ${theme.space.relaxed}`,
-    fontSize: theme.fontSize.sectionTitle,
-    fontWeight: theme.fontWeight.bold,
-    textAlign: 'center',
-    '@media': {
-      [media.tablet]: { fontSize: theme.fontSize.pageHeading },
-      [media.mobile]: {
-        fontSize: theme.fontSize.cardHeading,
-        marginBottom: theme.space.comfortable,
-      },
+/** Links and buttons look alike; a pressed one is a chosen filter. */
+export const button: string = style({
+  display: 'inline-flex',
+  flexShrink: 0,
+  alignItems: 'center',
+  gap: theme.space.small,
+  minHeight: theme.size.touchTarget,
+  paddingInline: theme.space.medium,
+  color: theme.color.text,
+  background: theme.color.panel,
+  border: `${theme.border.thin} solid ${theme.color.border}`,
+  borderRadius: theme.radius.control,
+  font: 'inherit',
+  fontSize: theme.fontSize.small,
+  textDecoration: 'none',
+  whiteSpace: 'nowrap',
+  cursor: 'pointer',
+  selectors: {
+    '&:hover': { borderColor: theme.color.accent },
+    '&[data-pressed]': {
+      color: theme.color.page,
+      background: theme.color.accent,
+      borderColor: theme.color.accent,
     },
   },
-]);
+});

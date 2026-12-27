@@ -3,68 +3,38 @@
     "meta": {
       "noscript": "Ní mór duit JavaScript a chumasú chun an suíomh seo a úsáid."
     },
-    "common": {
-      "ariaLabels": {
-        "section": "Alt {{title}}"
-      }
-    },
-    "navigation": {
-      "ariaLabels": {
-        "nav": "Príomh-nascleanúint",
-        "link": "Téigh go dtí alt {{section}}",
-        "brand": "{{name}}, téigh go dtí alt {{section}}",
-        "profileImage": "Grianghraf próifíle {{name}}"
-      },
-      "sections": {
-        "about": "Fúm",
-        "skills": "Scileanna",
-        "projects": "Tionscadail",
-        "contact": "Teagmháil"
-      }
-    },
-    "bio": {
-      "ariaLabels": {
-        "image": "{{name}} - {{title}}"
-      },
-      "education": "{{university}} • Aicme {{year}}"
-    },
-    "skills": {
-      "sectionTitle": "Scileanna Teicniúla",
-      "ariaLabels": {
-        "list": "Liosta de scileanna teicniúla"
-      }
-    },
-    "projects": {
-      "sectionTitle": "Tionscadail & Taithí",
-      "ariaLabels": {
-        "list": "Liosta de thionscadail",
-        "viewImage": "Féach ar íomhá {{index}} de {{title}} i méid iomlán",
-        "screenshotAlt": "{{title}} scáileán {{index}} de {{total}}"
-      }
-    },
-    "imageModal": {
-      "ariaLabels": {
-        "modal": "Modal íomhá",
-        "close": "Dún an modal",
-        "previous": "Íomhá roimhe",
-        "next": "An chéad íomhá eile",
-        "image": "Íomhá {{index}}"
-      }
-    },
-    "contact": {
-      "sectionTitle": "Déan Teagmháil",
-      "githubUrl": "github.com/{{username}}",
-      "ariaLabels": {
-        "list": "Faisnéis teagmhála",
-        "email": "Seol ríomhphost chuig {{email}}",
-        "github": "Tabhair cuairt ar phróifíl GitHub github.com/{{username}}"
-      }
-    },
     "profile": {
       "name": "Mark Drohan",
       "title": "Innealtóir Bogearraí",
       "bio": "Mac léinn Innealtóireachta Bogearraí Tumtha in Ollscoil Luimnigh, ag céimniú in 2027. Spéis agam i matamaitic, AI, agus dearadh algartam. Lasmuigh den chódú, is maith liom ficheall, rothaíocht agus boghdóireacht.",
-      "university": "Ollscoil Luimnigh"
+      "university": "Ollscoil Luimnigh",
+      "photo": "{{name}}, {{title}}",
+      "education": "{{university}} • Aicme {{year}}",
+      "email": "Ríomhphost",
+      "skills": "Scileanna Teicniúla"
+    },
+    "work": {
+      "heading": "Tionscadail & Taithí",
+      "search": "Cuardaigh poist, tionscadail nó scileanna",
+      "groups": "Scag de réir cineáil",
+      "all": "Gach rud",
+      "tags": "Scag de réir scile",
+      "shown": "{{shown}} as {{total}} ar taispeáint",
+      "empty": "Níl aon toradh ann. Bain triail as níos lú focal nó glan na scagairí.",
+      "clear": "Glan an cuardach agus na scagairí"
+    },
+    "project": {
+      "back": "An obair ar fad",
+      "viewImage": "Féach ar íomhá {{index}} as {{total}} ar an scáileán iomlán"
+    },
+    "viewer": {
+      "label": "Íomhánna de {{title}}",
+      "carousel": "timpeallán",
+      "slide": "sleamhnán",
+      "close": "Dún",
+      "previous": "An íomhá roimhe seo",
+      "next": "An chéad íomhá eile",
+      "position": "{index} as {total}"
     }
   },
   "content": {
@@ -184,7 +154,8 @@
       "Object-Oriented Programming": "Ríomhchlárú Réad-Dhírithe",
       "Data Structures": "Struchtúir Sonraí",
       "Algorithmic Design": "Dearadh Algartam",
-      "Mobile Development": "Forbairt Mhóibíleach"
+      "Mobile Development": "Forbairt Mhóibíleach",
+      "Experience": "Taithí"
     }
   }
 }
