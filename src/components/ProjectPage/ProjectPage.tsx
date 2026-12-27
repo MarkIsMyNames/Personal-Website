@@ -2,8 +2,8 @@ import 'yet-another-react-lightbox/styles.css';
 import type { TFunction } from 'i18next';
 import { useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaArrowLeft, FaCaretRight } from 'react-icons/fa';
-import { Link, Navigate, useLocation, useParams, type Location } from 'react-router';
+import { FaArrowLeft } from 'react-icons/fa';
+import { Link, Navigate, useParams } from 'react-router';
 import Lightbox from 'yet-another-react-lightbox';
 import { projectPath } from '../../config';
 import type { Content, Project } from '../../content';
@@ -29,7 +29,6 @@ export function ProjectPage(): ReactElement {
 
 function Details({ project }: Readonly<{ project: Project }>): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
-  const { search: address }: Location = useLocation();
   const [openImage, setOpenImage]: [number | null, (index: number | null) => void] = useState<
     number | null
   >(null);
@@ -44,7 +43,7 @@ function Details({ project }: Readonly<{ project: Project }>): ReactElement {
     <article className={styles.article}>
       <Link
         className={button}
-        to={{ pathname: FRONT_PAGE, search: address }}
+        to={FRONT_PAGE}
       >
         <FaArrowLeft aria-hidden />
         {t('project.back')}
@@ -76,28 +75,10 @@ function Details({ project }: Readonly<{ project: Project }>): ReactElement {
       <p className={styles.description}>{project.description}</p>
       <ul className={styles.highlights}>
         {project.highlights.map((highlight: string): ReactElement => (
-          <li
-            key={highlight}
-            className={styles.highlight}
-          >
-            <FaCaretRight
-              className={styles.marker}
-              aria-hidden
-            />
-            {highlight}
-          </li>
+          <li key={highlight}>{highlight}</li>
         ))}
       </ul>
-      <ul className={styles.tags}>
-        {project.tags.map((tag: string): ReactElement => (
-          <li
-            key={tag}
-            className={styles.tag}
-          >
-            {tag}
-          </li>
-        ))}
-      </ul>
+      <p className={styles.tags}>{project.tags.join(', ')}</p>
       {project.links.map(({ name, url }: Project['links'][number]): ReactElement => (
         <a
           key={url}

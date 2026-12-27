@@ -7,22 +7,19 @@ export const layout: string = style({
   display: 'grid',
   gridTemplateColumns: `${theme.size.profile} minmax(0, 1fr)`,
   alignItems: 'start',
-  gap: theme.space.huge,
-  maxWidth: theme.size.page,
-  marginInline: 'auto',
-  paddingInline: theme.space.large,
+  minHeight: theme.size.screenHeight,
   '@media': {
     [media.narrow]: {
       gridTemplateColumns: 'minmax(0, 1fr)',
-      gap: theme.space.medium,
-      paddingInline: theme.space.medium,
+      alignContent: 'start',
     },
   },
 });
 
 export const main: string = style({
-  paddingBlock: theme.space.huge,
-  '@media': { [media.narrow]: { paddingBlock: theme.space.medium } },
+  maxWidth: theme.size.work,
+  padding: theme.space.huge,
+  '@media': { [media.narrow]: { padding: theme.space.medium } },
 });
 
 /** Above the page until a keyboard reaches it. */
@@ -33,7 +30,8 @@ export const skipLink: string = style([
     top: theme.space.small,
     left: theme.space.small,
     zIndex: theme.zIndex.overlay,
-    background: theme.color.surfaceRaised,
+    color: theme.color.accentText,
+    background: theme.color.accent,
     selectors: { '&:not(:focus)': { transform: 'translateY(-200%)' } },
   },
 ]);

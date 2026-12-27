@@ -5,7 +5,7 @@ export const heading: string = style({
   fontSize: theme.fontSize.heading,
 });
 
-/** Links and buttons look alike; a pressed one is a chosen filter. */
+/** Takes the text colour around it, so it works on the page and on the green column. */
 export const button: string = style({
   display: 'inline-flex',
   flexShrink: 0,
@@ -13,21 +13,18 @@ export const button: string = style({
   gap: theme.space.small,
   minHeight: theme.size.touchTarget,
   paddingInline: theme.space.medium,
-  color: theme.color.textDefault,
-  background: theme.color.surface,
-  border: `${theme.border.thin} solid ${theme.color.controlBorder}`,
-  borderRadius: theme.radius.control,
+  color: 'inherit',
+  background: 'none',
+  border: `${theme.border.thin} solid currentColor`,
+  borderRadius: theme.radius.standard,
   font: 'inherit',
   fontSize: theme.fontSize.small,
+  fontWeight: theme.fontWeight.strong,
   textDecoration: 'none',
   whiteSpace: 'nowrap',
   cursor: 'pointer',
   selectors: {
-    '&:hover': { borderColor: theme.color.accent },
-    '&[data-pressed]': {
-      color: theme.color.accentText,
-      background: theme.color.accent,
-      borderColor: theme.color.accent,
-    },
+    '&:hover': { textDecoration: 'underline' },
+    '&[data-pressed]': { color: theme.color.pageBackground, background: theme.color.textDefault },
   },
 });

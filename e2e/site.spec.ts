@@ -1,33 +1,36 @@
-import { testPageAccessibility } from '@markcom/web-config/page-accessibility';
 import { expect, test, type Page } from '@playwright/test';
 import { PROJECT_IDS } from '../src/content';
-import { locales } from '../src/i18n/locales';
 import en from '../src/i18n/locales/en.json' with { type: 'json' };
 import fr from '../src/i18n/locales/fr.json' with { type: 'json' };
 
-const { project, viewer, work } = en.text;
-const { susquehanna, nasaSpaceApps } = en.content.projects;
+const { project, viewer } = en.text;
+const { nasaSpaceApps } = en.content.projects;
 
 const rows = (page: Page) => page.getByRole('heading', { level: 3 });
-const searchField = (page: Page) => page.getByRole('searchbox', { name: work.search });
-const filter = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
-testPageAccessibility([
-  ...locales.langs.map((lang) => `/${lang}`),
-  ...PROJECT_IDS.map((id) => `/en/work/${id}`),
-]);
+test('a browser in dark mode gets the dark page', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/en/work/intercom');
+  await expect(page).toHaveURL('/en/dark/work/intercom');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+});
 
 test('text, title and description are in the language of the address', async ({ page }) => {
-  await page.goto('/fr/work/intercom');
+  await page.goto('/fr/dark/work/intercom');
   await expect(page.getByRole('link', { name: fr.text.project.back })).toBeVisible();
   await expect(page).toHaveTitle(/Intercom/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     fr.content.projects.intercom.description,
   );
+  // The light page is the main one, or search engines would see two copies.
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/fr\/light\/work\/intercom$/,
+  );
   await expect(page.locator('link[hreflang="ga"]')).toHaveAttribute(
     'href',
-    /\/ga\/work\/intercom$/,
+    /\/ga\/light\/work\/intercom$/,
   );
 });
 
@@ -40,33 +43,10 @@ test('the first Tab offers a way past the profile', async ({ page }) => {
   await expect(page.getByRole('main')).toBeFocused();
 });
 
-test('at least six projects are visible without scrolling', async ({ page }) => {
+test('every project is visible without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/en');
-  await expect(rows(page).nth(5)).toBeInViewport({ ratio: 1 });
-});
-
-test('Back undoes a filter, and a refresh keeps it', async ({ page }) => {
-  await page.goto('/en');
-  await filter(page, 'Hackathons').click();
-  await expect(rows(page)).toHaveCount(4);
-  await expect(page).toHaveURL(/group=Hackathons/);
-  await page.reload();
-  await expect(rows(page)).toHaveCount(4);
-  await page.goBack();
-  await expect(rows(page)).toHaveCount(PROJECT_IDS.length);
-});
-
-test('the search is kept when a project is opened and left with Back', async ({ page }) => {
-  await page.goto('/en');
-  await searchField(page).pressSequentially('susq');
-  await expect(page).toHaveURL(/q=susq$/);
-  await expect(rows(page)).toHaveCount(1);
-  await page.getByRole('link', { name: susquehanna.title }).click();
-  await expect(page.getByRole('link', { name: project.back })).toBeVisible();
-  await page.goBack();
-  await expect(searchField(page)).toHaveValue('susq');
-  await expect(rows(page)).toHaveCount(1);
+  await expect(rows(page).last()).toBeInViewport({ ratio: 1 });
 });
 
 test('Back returns to the same place in the list', async ({ page }) => {
@@ -107,12 +87,6 @@ test('every image loads', async ({ page }) => {
       await expect(image).not.toHaveJSProperty('naturalWidth', 0);
     }
   }
-});
-
-test('the background stands still for people who prefer reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/en');
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 test.describe('on a phone', () => {

@@ -17,13 +17,7 @@
       "skills": "Technische Fähigkeiten"
     },
     "work": {
-      "heading": "Projekte & Erfahrung",
-      "search": "Stellen, Projekte oder Fähigkeiten suchen",
-      "groups": "Nach Art filtern",
-      "all": "Alle",
-      "shown": "{{shown}} von {{total}} angezeigt",
-      "empty": "Keine Treffer. Versuchen Sie es mit weniger Wörtern oder löschen Sie die Filter.",
-      "clear": "Suche und Filter löschen"
+      "heading": "Projekte & Erfahrung"
     },
     "project": {
       "back": "Alle Arbeiten",
@@ -154,8 +148,7 @@
       "Object-Oriented Programming": "Objektorientierte Programmierung",
       "Data Structures": "Datenstrukturen",
       "Algorithmic Design": "Algorithmendesign",
-      "Mobile Development": "Mobile Entwicklung",
-      "Experience": "Erfahrung"
+      "Mobile Development": "Mobile Entwicklung"
     }
   }
 }

@@ -17,13 +17,7 @@
       "skills": "Habilidades Técnicas"
     },
     "work": {
-      "heading": "Proyectos y Experiencia",
-      "search": "Buscar empleos, proyectos o habilidades",
-      "groups": "Filtrar por tipo",
-      "all": "Todo",
-      "shown": "{{shown}} de {{total}} mostrados",
-      "empty": "Sin resultados. Prueba con menos palabras o borra los filtros.",
-      "clear": "Borrar búsqueda y filtros"
+      "heading": "Proyectos y Experiencia"
     },
     "project": {
       "back": "Todos los trabajos",
@@ -157,9 +151,7 @@
       "Object-Oriented Programming": "Programación Orientada a Objetos",
       "Data Structures": "Estructuras de Datos",
       "Algorithmic Design": "Diseño Algorítmico",
-      "Mobile Development": "Desarrollo Móvil",
-      "Experience": "Experiencia",
-      "Hackathons": "Hackatones"
+      "Mobile Development": "Desarrollo Móvil"
     }
   }
 }

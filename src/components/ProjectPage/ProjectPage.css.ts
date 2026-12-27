@@ -9,7 +9,7 @@ export const article: string = style({
 });
 
 export const role: string = style({
-  color: theme.color.accent,
+  color: theme.color.highlight,
   fontWeight: theme.fontWeight.strong,
 });
 
@@ -22,11 +22,10 @@ export const images: string = style({
 
 export const imageButton: string = style({
   overflow: 'hidden',
-  background: theme.color.surface,
-  border: `${theme.border.thin} solid ${theme.color.border}`,
-  borderRadius: theme.radius.card,
+  background: theme.color.surfaceRaised,
+  border: 'none',
+  borderRadius: theme.radius.standard,
   cursor: 'zoom-in',
-  selectors: { '&:hover': { borderColor: theme.color.accent } },
 });
 
 export const image: string = style({
@@ -47,31 +46,8 @@ export const highlights: string = style({
   display: 'grid',
   gap: theme.space.small,
   maxWidth: theme.size.readingMax,
+  paddingLeft: theme.space.large,
+  listStyle: 'disc',
 });
 
-export const highlight: string = style({
-  display: 'flex',
-  gap: theme.space.small,
-});
-
-export const marker: string = style({
-  flexShrink: 0,
-  // Centres the icon on the first line of text.
-  height: `calc(1em * ${theme.lineHeight.body})`,
-  color: theme.color.accent,
-});
-
-export const tags: string = style({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: theme.space.small,
-});
-
-export const tag: string = style({
-  padding: `${theme.space.tiny} ${theme.space.small}`,
-  color: theme.color.textMuted,
-  background: theme.color.surface,
-  border: `${theme.border.thin} solid ${theme.color.border}`,
-  borderRadius: theme.radius.control,
-  fontSize: theme.fontSize.tiny,
-});
+export const tags: string = style({ color: theme.color.textMuted, fontSize: theme.fontSize.small });

@@ -1,22 +1,29 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 import { theme } from '../../styles/theme.css';
 import { media } from '../../styles/tokens';
 
 /** On an entry's page a narrow screen keeps only the introduction. */
 const ON_NARROW_ENTRY: string = '[data-entry] &';
 
+/** As tall as the page, while the profile inside it stays on the screen. */
+export const column: string = style({
+  alignSelf: 'stretch',
+  color: theme.color.accentText,
+  background: theme.color.accent,
+  '@media': { [media.narrow]: { display: 'contents' } },
+});
+
 export const profile: string = style({
   position: 'sticky',
   top: theme.space.none,
   display: 'grid',
-  gap: theme.space.large,
+  alignContent: 'start',
+  gap: theme.space.medium,
   maxHeight: theme.size.screenHeight,
-  // Room for the focus outline, which a scrolling box would cut off.
-  marginInline: `calc(-1 * ${theme.space.small})`,
-  padding: `${theme.space.huge} ${theme.space.small} ${theme.space.medium}`,
+  padding: theme.space.large,
   overflowY: 'auto',
   scrollbarWidth: 'thin',
-  scrollbarColor: `${theme.color.border} transparent`,
+  scrollbarColor: `${theme.color.accentTextMuted} transparent`,
   '@media': { [media.narrow]: { display: 'contents' } },
 });
 
@@ -28,7 +35,8 @@ export const introduction: string = style({
     [media.narrow]: {
       gridTemplateColumns: 'auto 1fr',
       columnGap: theme.space.medium,
-      paddingTop: theme.space.large,
+      padding: theme.space.medium,
+      background: theme.color.accent,
     },
   },
 });
@@ -37,7 +45,7 @@ export const photo: string = style({
   width: theme.size.photo,
   height: theme.size.photo,
   marginBottom: theme.space.small,
-  borderRadius: theme.radius.round,
+  borderRadius: theme.radius.standard,
   objectFit: 'cover',
   '@media': {
     [media.narrow]: {
@@ -55,16 +63,20 @@ export const name: string = style({
 });
 
 export const title: string = style({
-  color: theme.color.accent,
   fontWeight: theme.fontWeight.strong,
 });
 
 export const about: string = style({
   display: 'grid',
   gap: theme.space.small,
-  color: theme.color.textMuted,
   fontSize: theme.fontSize.small,
-  '@media': { [media.narrow]: { selectors: { [ON_NARROW_ENTRY]: { display: 'none' } } } },
+  '@media': {
+    [media.narrow]: {
+      padding: `${theme.space.none} ${theme.space.medium} ${theme.space.large}`,
+      background: theme.color.accent,
+      selectors: { [ON_NARROW_ENTRY]: { display: 'none' } },
+    },
+  },
 });
 
 export const links: string = style({
@@ -78,7 +90,8 @@ export const skills: string = style({
   '@media': {
     [media.narrow]: {
       order: 1,
-      paddingBottom: theme.space.huge,
+      padding: theme.space.medium,
+      color: theme.color.textDefault,
       selectors: { [ON_NARROW_ENTRY]: { display: 'none' } },
     },
   },
@@ -93,7 +106,6 @@ export const skillList: string = style({
   display: 'flex',
   flexWrap: 'wrap',
   gap: `${theme.space.tiny} ${theme.space.medium}`,
-  color: theme.color.textMuted,
   fontSize: theme.fontSize.tiny,
 });
 
@@ -101,4 +113,8 @@ export const skill: string = style({
   display: 'inline-flex',
   alignItems: 'center',
   gap: theme.space.tiny,
+});
+
+globalStyle(`${profile} :focus-visible`, {
+  outlineColor: theme.color.accentText,
 });

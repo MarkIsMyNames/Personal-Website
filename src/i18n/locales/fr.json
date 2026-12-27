@@ -17,13 +17,7 @@
       "skills": "Compétences Techniques"
     },
     "work": {
-      "heading": "Projets & Expérience",
-      "search": "Rechercher un emploi, un projet ou une compétence",
-      "groups": "Filtrer par type",
-      "all": "Tout",
-      "shown": "{{shown}} sur {{total}} affichés",
-      "empty": "Aucun résultat. Essayez avec moins de mots ou effacez les filtres.",
-      "clear": "Effacer la recherche et les filtres"
+      "heading": "Projets & Expérience"
     },
     "project": {
       "back": "Tous les travaux",
@@ -157,8 +151,7 @@
       "Object-Oriented Programming": "Programmation Orientée Objet",
       "Data Structures": "Structures de Données",
       "Algorithmic Design": "Conception Algorithmique",
-      "Mobile Development": "Développement Mobile",
-      "Experience": "Expérience"
+      "Mobile Development": "Développement Mobile"
     }
   }
 }
