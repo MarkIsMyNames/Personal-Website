@@ -43,7 +43,7 @@ export default defineConfig({
     localeHtmlPlugin({
       locales,
       values: new Map([
-        ['themeColor', tokens.color.page],
+        ['themeColor', tokens.color.pageBackground],
         ['rootElementId', ROOT_ELEMENT_ID],
         ['profileImage', PROFILE_IMAGE],
       ]),

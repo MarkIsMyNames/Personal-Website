@@ -3,6 +3,9 @@
     "meta": {
       "noscript": "Sie müssen JavaScript aktivieren, um diese Website zu nutzen."
     },
+    "common": {
+      "skipToContent": "Zum Hauptinhalt springen"
+    },
     "profile": {
       "name": "Mark Drohan",
       "title": "Softwareentwickler",

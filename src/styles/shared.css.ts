@@ -3,7 +3,6 @@ import { theme } from './theme.css';
 
 export const heading: string = style({
   fontSize: theme.fontSize.heading,
-  lineHeight: theme.lineHeight.heading,
 });
 
 /** Links and buttons look alike; a pressed one is a chosen filter. */
@@ -14,9 +13,9 @@ export const button: string = style({
   gap: theme.space.small,
   minHeight: theme.size.touchTarget,
   paddingInline: theme.space.medium,
-  color: theme.color.text,
-  background: theme.color.panel,
-  border: `${theme.border.thin} solid ${theme.color.border}`,
+  color: theme.color.textDefault,
+  background: theme.color.surface,
+  border: `${theme.border.thin} solid ${theme.color.controlBorder}`,
   borderRadius: theme.radius.control,
   font: 'inherit',
   fontSize: theme.fontSize.small,
@@ -26,7 +25,7 @@ export const button: string = style({
   selectors: {
     '&:hover': { borderColor: theme.color.accent },
     '&[data-pressed]': {
-      color: theme.color.page,
+      color: theme.color.accentText,
       background: theme.color.accent,
       borderColor: theme.color.accent,
     },

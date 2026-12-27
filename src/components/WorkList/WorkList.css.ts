@@ -16,8 +16,8 @@ export const searchField: string = style({
   gap: theme.space.small,
   paddingInline: theme.space.medium,
   color: theme.color.textMuted,
-  background: theme.color.panel,
-  border: `${theme.border.thin} solid ${theme.color.border}`,
+  background: theme.color.surface,
+  border: `${theme.border.thin} solid ${theme.color.controlBorder}`,
   borderRadius: theme.radius.control,
   selectors: { '&:focus-within': { borderColor: theme.color.accent } },
 });
@@ -26,7 +26,7 @@ export const searchInput: string = style({
   flex: 1,
   minWidth: theme.space.none,
   minHeight: theme.size.touchTarget,
-  color: theme.color.text,
+  color: theme.color.textDefault,
   background: 'none',
   border: 'none',
   outline: 'none',
@@ -61,6 +61,7 @@ export const count: string = style({
   marginBlock: theme.space.small,
   color: theme.color.textMuted,
   fontSize: theme.fontSize.small,
+  fontVariantNumeric: 'tabular-nums',
 });
 
 export const empty: string = style({
@@ -79,17 +80,19 @@ export const row: string = style({
   columnGap: theme.space.medium,
   padding: theme.space.small,
   textDecoration: 'none',
-  background: theme.color.panel,
+  background: theme.color.surface,
   border: `${theme.border.thin} solid ${theme.color.border}`,
   borderRadius: theme.radius.card,
-  selectors: { '&:hover': { background: theme.color.raised, borderColor: theme.color.accent } },
+  selectors: {
+    '&:hover': { background: theme.color.surfaceRaised, borderColor: theme.color.accent },
+  },
   '@media': { [media.narrow]: { gridTemplateColumns: 'auto minmax(0, 1fr)' } },
 });
 
 export const thumbnail: string = style({
   width: theme.size.thumbnailWidth,
   height: theme.size.thumbnailHeight,
-  background: theme.color.raised,
+  background: theme.color.surfaceRaised,
   borderRadius: theme.radius.control,
   objectFit: 'cover',
   selectors: { '&[data-logo]': { objectFit: 'contain' } },
@@ -98,7 +101,6 @@ export const thumbnail: string = style({
 
 export const title: string = style({
   fontSize: theme.fontSize.rowTitle,
-  lineHeight: theme.lineHeight.heading,
 });
 
 export const role: string = style({ color: theme.color.textMuted, fontSize: theme.fontSize.small });

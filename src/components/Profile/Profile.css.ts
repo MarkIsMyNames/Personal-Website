@@ -13,7 +13,7 @@ export const profile: string = style({
   maxHeight: theme.size.screenHeight,
   // Room for the focus outline, which a scrolling box would cut off.
   marginInline: `calc(-1 * ${theme.space.small})`,
-  padding: `${theme.space.huge} ${theme.space.small}`,
+  padding: `${theme.space.huge} ${theme.space.small} ${theme.space.medium}`,
   overflowY: 'auto',
   scrollbarWidth: 'thin',
   scrollbarColor: `${theme.color.border} transparent`,
@@ -51,7 +51,6 @@ export const photo: string = style({
 
 export const name: string = style({
   fontSize: theme.fontSize.name,
-  lineHeight: theme.lineHeight.heading,
   '@media': { [media.narrow]: { alignSelf: 'end', fontSize: theme.fontSize.heading } },
 });
 

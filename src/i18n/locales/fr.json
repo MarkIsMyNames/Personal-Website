@@ -3,6 +3,9 @@
     "meta": {
       "noscript": "Vous devez activer JavaScript pour utiliser ce site."
     },
+    "common": {
+      "skipToContent": "Aller au contenu principal"
+    },
     "profile": {
       "name": "Mark Drohan",
       "title": "Ingénieur Logiciel",

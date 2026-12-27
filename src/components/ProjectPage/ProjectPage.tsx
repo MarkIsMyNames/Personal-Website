@@ -2,7 +2,7 @@ import 'yet-another-react-lightbox/styles.css';
 import type { TFunction } from 'i18next';
 import { useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaArrowLeft } from 'react-icons/fa';
+import { FaArrowLeft, FaCaretRight } from 'react-icons/fa';
 import { Link, Navigate, useLocation, useParams, type Location } from 'react-router';
 import Lightbox from 'yet-another-react-lightbox';
 import { projectPath } from '../../config';
@@ -73,13 +73,17 @@ function Details({ project }: Readonly<{ project: Project }>): ReactElement {
           </button>
         ))}
       </div>
-      <p>{project.description}</p>
+      <p className={styles.description}>{project.description}</p>
       <ul className={styles.highlights}>
         {project.highlights.map((highlight: string): ReactElement => (
           <li
             key={highlight}
             className={styles.highlight}
           >
+            <FaCaretRight
+              className={styles.marker}
+              aria-hidden
+            />
             {highlight}
           </li>
         ))}

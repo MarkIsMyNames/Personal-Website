@@ -3,6 +3,9 @@
     "meta": {
       "noscript": "Ní mór duit JavaScript a chumasú chun an suíomh seo a úsáid."
     },
+    "common": {
+      "skipToContent": "Léim go dtí an príomhábhar"
+    },
     "profile": {
       "name": "Mark Drohan",
       "title": "Innealtóir Bogearraí",

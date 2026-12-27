@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter';
 import './styles/global.css';
 import { CSPProvider } from '@base-ui/react/csp-provider';
 import { createI18n } from '@markcom/i18n/i18next';

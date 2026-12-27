@@ -22,7 +22,7 @@ export const images: string = style({
 
 export const imageButton: string = style({
   overflow: 'hidden',
-  background: theme.color.panel,
+  background: theme.color.surface,
   border: `${theme.border.thin} solid ${theme.color.border}`,
   borderRadius: theme.radius.card,
   cursor: 'zoom-in',
@@ -35,18 +35,30 @@ export const image: string = style({
   height: theme.size.imageHeight,
   objectFit: 'cover',
   // Faces are above the middle of most photos.
-  objectPosition: 'center 25%',
+  objectPosition: theme.imagePosition.faces,
   selectors: {
     '&[data-logo]': { padding: theme.space.large, objectFit: 'contain', objectPosition: 'center' },
   },
 });
 
-export const highlights: string = style({ display: 'grid', gap: theme.space.small });
+export const description: string = style({ maxWidth: theme.size.readingMax });
+
+export const highlights: string = style({
+  display: 'grid',
+  gap: theme.space.small,
+  maxWidth: theme.size.readingMax,
+});
 
 export const highlight: string = style({
   display: 'flex',
   gap: theme.space.small,
-  selectors: { '&::before': { content: '"▹" / ""', color: theme.color.accent } },
+});
+
+export const marker: string = style({
+  flexShrink: 0,
+  // Centres the icon on the first line of text.
+  height: `calc(1em * ${theme.lineHeight.body})`,
+  color: theme.color.accent,
 });
 
 export const tags: string = style({
@@ -58,7 +70,7 @@ export const tags: string = style({
 export const tag: string = style({
   padding: `${theme.space.tiny} ${theme.space.small}`,
   color: theme.color.textMuted,
-  background: theme.color.panel,
+  background: theme.color.surface,
   border: `${theme.border.thin} solid ${theme.color.border}`,
   borderRadius: theme.radius.control,
   fontSize: theme.fontSize.tiny,

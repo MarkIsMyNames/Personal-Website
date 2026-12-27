@@ -2,7 +2,18 @@
 type Scale<Name extends string> = Readonly<Record<Name, string>>;
 
 export type Tokens = Readonly<{
-  color: Scale<'page' | 'panel' | 'raised' | 'border' | 'text' | 'textMuted' | 'accent'>;
+  color: Scale<
+    | 'pageBackground'
+    | 'surface'
+    | 'surfaceRaised'
+    | 'border'
+    | 'controlBorder'
+    | 'textDefault'
+    | 'textMuted'
+    | 'accent'
+    | 'accentText'
+    | 'focusRing'
+  >;
   gradient: Scale<'glow'>;
   font: Scale<'body'>;
   fontSize: Scale<'name' | 'heading' | 'rowTitle' | 'body' | 'small' | 'tiny'>;
@@ -15,6 +26,7 @@ export type Tokens = Readonly<{
     | 'page'
     | 'profile'
     | 'article'
+    | 'readingMax'
     | 'photo'
     | 'photoNarrow'
     | 'touchTarget'
@@ -30,23 +42,28 @@ export type Tokens = Readonly<{
   border: Scale<'thin' | 'focus'>;
   duration: Scale<'drift'>;
   colorScheme: Scale<'page'>;
+  imagePosition: Scale<'faces'>;
+  zIndex: Scale<'behind' | 'overlay'>;
 }>;
 
 export const tokens: Tokens = {
   color: {
-    page: '#0a0e27',
-    panel: '#151934b3',
-    raised: '#1d2344',
+    pageBackground: '#0a0e27',
+    surface: '#151934b3',
+    surfaceRaised: '#1d2344',
     border: '#323960',
-    text: '#e4e6eb',
+    controlBorder: '#6b75ab',
+    textDefault: '#e4e6eb',
     textMuted: '#b3b8cc',
     accent: '#00d9ff',
+    accentText: '#0a0e27',
+    focusRing: '#00d9ff',
   },
   gradient: {
     glow: 'radial-gradient(38% 34% at 24% 28%, #0b4a6e99, transparent), radial-gradient(34% 38% at 78% 68%, #47217a99, transparent)',
   },
   font: {
-    body: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
+    body: '"Inter Variable", system-ui, sans-serif',
   },
   fontSize: {
     name: '2rem',
@@ -72,6 +89,7 @@ export const tokens: Tokens = {
     page: '1200px',
     profile: '290px',
     article: '760px',
+    readingMax: '40rem',
     photo: '112px',
     photoNarrow: '72px',
     touchTarget: '44px',
@@ -87,6 +105,8 @@ export const tokens: Tokens = {
   border: { thin: '1px', focus: '2px' },
   duration: { drift: '40s' },
   colorScheme: { page: 'dark' },
+  imagePosition: { faces: 'center 25%' },
+  zIndex: { behind: '-1', overlay: '1' },
 };
 
 /** Media queries cannot read CSS variables, so these stay outside the theme. */

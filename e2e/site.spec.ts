@@ -31,6 +31,15 @@ test('text, title and description are in the language of the address', async ({ 
   );
 });
 
+test('the first Tab offers a way past the profile', async ({ page }) => {
+  await page.goto('/en');
+  await expect(rows(page).first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: en.text.common.skipToContent })).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+});
+
 test('at least six projects are visible without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/en');

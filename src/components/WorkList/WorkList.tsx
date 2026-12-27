@@ -84,7 +84,9 @@ export function WorkList(): ReactElement {
             className={styles.searchInput}
             type="search"
             aria-label={t('work.search')}
-            placeholder={t('work.search')}
+            placeholder={`${t('work.search')}…`}
+            name="q"
+            autoComplete="off"
             value={filters.q}
             onChange={(event: ChangeEvent<HTMLInputElement>): void => {
               void setFilters({ q: event.target.value });
