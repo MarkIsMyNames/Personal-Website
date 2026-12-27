@@ -1,14 +1,15 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
-import type { WorkEntry } from '../../content';
+import type { Project } from '../../content';
 import { Projects } from './Projects';
 
-const entry: WorkEntry = {
-  title: 'work.kepler.title',
-  role: 'work.kepler.role',
-  description: 'work.kepler.description',
-  highlights: [],
-  tags: ['tags.python'],
+const project: Project = {
+  id: 'robot',
+  title: 'Robot',
+  role: 'Lead',
+  description: 'Built a robot',
+  highlights: ['Won'],
+  tags: ['Python'],
   images: ['/first.jpg', '/second.jpg', '/last.jpg'],
 };
 
@@ -18,9 +19,9 @@ const shownImage = () =>
 const button = (name: 'close' | 'next' | 'previous') =>
   screen.queryByRole('button', { name: `imageModal.ariaLabels.${name}` });
 
-async function openImage(index: number, images: readonly string[] = entry.images) {
+async function openImage(index: number, images: readonly string[] = project.images) {
   const user = userEvent.setup();
-  render(<Projects entries={[{ ...entry, images }]} />);
+  render(<Projects projects={[{ ...project, images }]} />);
   const image = screen.getAllByRole('button', { name: 'projects.ariaLabels.viewImage' }).at(index);
   assert(image);
   await user.click(image);
@@ -36,12 +37,13 @@ function swipe(fromX: number, toX: number) {
 }
 
 describe('Projects', () => {
-  it('shows the text and tags of an entry', () => {
-    render(<Projects entries={[entry]} />);
-    expect(screen.getByRole('heading', { name: 'work.kepler.title' })).toBeVisible();
-    expect(screen.getByText('work.kepler.role')).toBeVisible();
-    expect(screen.getByText('work.kepler.description')).toBeVisible();
-    expect(screen.getByText('tags.python')).toBeVisible();
+  it('shows the text and tags of a project', () => {
+    render(<Projects projects={[project]} />);
+    expect(screen.getByRole('heading', { name: 'Robot' })).toBeVisible();
+    expect(screen.getByText('Lead')).toBeVisible();
+    expect(screen.getByText('Built a robot')).toBeVisible();
+    expect(screen.getByText('Won')).toBeVisible();
+    expect(screen.getByText('Python')).toBeVisible();
   });
 
   it('opens the clicked image', async () => {

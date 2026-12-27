@@ -21,15 +21,19 @@ Each language has its own address, such as `/en` or `/ga`; `/` opens the browser
 
 ## Adding content
 
-The text is in `src/i18n/locales/`, one file for each language; everything else is in `src/content.ts`. The build fails and names the key if a language misses one.
+Everything is under `content` in `src/i18n/locales/en.json`, in the order the site shows it:
 
-| To add      | In every language file                        | In `src/content.ts`                           |
-| ----------- | --------------------------------------------- | --------------------------------------------- |
-| A highlight | A line under `highlights` of its `work` entry | Nothing                                       |
-| An image    | Nothing                                       | Its path in `images`, once it is in `public/` |
-| A tag       | A line under `tags`, if it is new             | Its name in the entry's `tags`                |
-| A skill     | A line under `skills.names`                   | A line in `skills` with its icon              |
-| An entry    | A block under `work`                          | A line in `WORK` with its images and tags     |
+| To add      | Change in `en.json`                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| A skill     | A line in `skills` with its name and [react-icons](https://react-icons.github.io/react-icons/) icon |
+| A project   | A block in `projects`                                                                               |
+| A highlight | A line in the project's `highlights`, with any short name                                           |
+| A tag       | Its name in the project's `tags`                                                                    |
+| An image    | Its file name in the project's `images`, once it is in `public/`                                    |
+
+An icon the site hasn't used before also needs adding to `src/icons.ts`; the tests name it if it is missing.
+
+The other languages show anything new in English until it is translated: add a project's text to `projects` in their file under the same name, and skills and tags to `terms`. The words around the content, under `text`, must be in every language.
 
 ## Commands
 

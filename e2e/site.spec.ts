@@ -4,24 +4,27 @@ import { locales } from '../src/i18n/locales';
 import en from '../src/i18n/locales/en.json' with { type: 'json' };
 import fr from '../src/i18n/locales/fr.json' with { type: 'json' };
 
-const { imageModal, navigation } = en;
+const { imageModal, navigation } = en.text;
 
 const bar = (page: Page) => page.getByRole('navigation', { name: navigation.ariaLabels.nav });
 const dialog = (page: Page) => page.getByRole('dialog', { name: imageModal.ariaLabels.modal });
 const shownImage = (page: Page) => dialog(page).getByRole('img');
 const nasaImage = (page: Page, position: number) =>
   page.getByRole('button', {
-    name: en.projects.ariaLabels.viewImage
+    name: en.text.projects.ariaLabels.viewImage
       .replace('{{index}}', String(position))
-      .replace('{{title}}', en.work.nasaSpaceApps.title),
+      .replace('{{title}}', en.content.projects.nasaSpaceApps.title),
   });
 
 testPageAccessibility(locales.langs.map((lang) => `/${lang}`));
 
 test('the text and description are in the language of the address', async ({ page }) => {
   await page.goto('/fr');
-  await expect(page.getByRole('heading', { name: fr.skills.sectionTitle })).toBeVisible();
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', fr.profile.bio);
+  await expect(page.getByRole('heading', { name: fr.text.skills.sectionTitle })).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    fr.text.profile.bio,
+  );
 });
 
 test('the head links to every language', async ({ page }) => {
@@ -67,8 +70,8 @@ test.describe('navigation', () => {
   test('the brand scrolls back to the top', async ({ page }) => {
     await bar(page).getByText(navigation.sections.contact, { exact: true }).click();
     await expect(page.locator('#contact')).toBeInViewport({ ratio: 0.5 });
-    await bar(page).getByText(en.profile.name).click();
-    await expect(page.getByRole('heading', { name: en.profile.name })).toBeInViewport();
+    await bar(page).getByText(en.text.profile.name).click();
+    await expect(page.getByRole('heading', { name: en.text.profile.name })).toBeInViewport();
   });
 });
 
@@ -90,7 +93,7 @@ test.describe('on a phone', () => {
 
   test('the bar shows only the links', async ({ page }) => {
     await expect(bar(page)).toBeVisible();
-    await expect(bar(page).getByText(en.profile.name)).toBeHidden();
+    await expect(bar(page).getByText(en.text.profile.name)).toBeHidden();
   });
 
   test('the page itself never scrolls sideways', async ({ page }) => {

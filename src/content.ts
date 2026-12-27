@@ -1,190 +1,101 @@
-import { leafKeys } from '@markcom/i18n';
-import type { ParseKeys } from 'i18next';
 import type { IconType } from 'react-icons';
-import { AiOutlineDatabase } from 'react-icons/ai';
-import { BiCodeBlock } from 'react-icons/bi';
-import { DiRuby } from 'react-icons/di';
-import {
-  FaBrain,
-  FaChartLine,
-  FaDatabase,
-  FaJava,
-  FaLinux,
-  FaMobileAlt,
-  FaProjectDiagram,
-  FaPython,
-  FaReact,
-  FaServer,
-} from 'react-icons/fa';
-import { IoLogoJavascript } from 'react-icons/io5';
-import {
-  SiCplusplus,
-  SiEmberdotjs,
-  SiFlask,
-  SiKotlin,
-  SiRubyonrails,
-  SiTypescript,
-} from 'react-icons/si';
-import { locales, type Locale } from './i18n/locales';
+import de from './i18n/locales/de.json' with { type: 'json' };
+import en from './i18n/locales/en.json' with { type: 'json' };
+import es from './i18n/locales/es.json' with { type: 'json' };
+import fr from './i18n/locales/fr.json' with { type: 'json' };
+import ga from './i18n/locales/ga.json' with { type: 'json' };
+import type { Lang } from './i18n/locales';
+import { iconNamed } from './icons.ts';
 
-/** Everything the site shows that is the same in every language; the text itself is in the locale files. */
-export type Contact = Readonly<{ email: string; github: string }>;
+type Texts = Readonly<Record<string, string>>;
 
-export type Skill = Readonly<{ name: keyof Locale['skills']['names']; Icon: IconType }>;
-
-type WorkSource = Readonly<{
-  /** The entry's name under `work` in the locale files, which hold its text and highlights. */
-  id: keyof Locale['work'];
-  /** Files in `public/`, the first shown first. */
-  images: readonly string[];
-  tags: readonly (keyof Locale['tags'])[];
+type ProjectText = Readonly<{
+  title: string;
+  role: string;
+  description: string;
+  highlights: Texts;
 }>;
 
-export type WorkEntry = Readonly<{
-  title: ParseKeys;
-  role: ParseKeys;
-  description: ParseKeys;
-  highlights: readonly ParseKeys[];
-  tags: readonly ParseKeys[];
+type EnglishContent = Readonly<{
+  skills: readonly Readonly<{ name: string; icon: string }>[];
+  projects: Readonly<
+    Record<string, ProjectText & Readonly<{ tags: readonly string[]; images: readonly string[] }>>
+  >;
+}>;
+
+/** Whatever a translation leaves out shows in English. */
+type Translation = Readonly<{
+  projects: Readonly<Record<string, Partial<ProjectText>>>;
+  /** Skills and tags, by their English name. */
+  terms: Texts;
+}>;
+
+export type Skill = Readonly<{ name: string; Icon: IconType }>;
+
+export type Project = Readonly<{
+  id: string;
+  title: string;
+  role: string;
+  description: string;
+  highlights: readonly string[];
+  tags: readonly string[];
+  /** Paths, the first shown first. */
   images: readonly string[];
 }>;
 
-function toWorkEntry({ id, images, tags }: WorkSource): WorkEntry {
+export type Content = Readonly<{ skills: readonly Skill[]; projects: readonly Project[] }>;
+
+const NO_TRANSLATION: Translation = { projects: {}, terms: {} };
+
+const TRANSLATIONS: Readonly<Record<Lang, Translation>> = {
+  en: NO_TRANSLATION,
+  fr: fr.content,
+  de: de.content,
+  es: es.content,
+  ga: ga.content,
+};
+
+function valueOf<Value>(values: Readonly<Record<string, Value>>, key: string): Value | undefined {
+  return new Map(Object.entries(values)).get(key);
+}
+
+export function translateContent(english: EnglishContent, translation: Translation): Content {
+  function toTerm(name: string): string {
+    return valueOf(translation.terms, name) ?? name;
+  }
+
   return {
-    title: `work.${id}.title`,
-    role: `work.${id}.role`,
-    description: `work.${id}.description`,
-    highlights: leafKeys(locales.defaultLocale)
-      .filter((key: string): boolean => key.startsWith(`work.${id}.highlights.`))
-      .filter((key: string): key is ParseKeys => locales.isLocaleKey(key)),
-    tags: tags.map((tag: keyof Locale['tags']): ParseKeys => `tags.${tag}`),
-    images,
+    skills: english.skills.map(({ name, icon }: EnglishContent['skills'][number]): Skill => ({
+      name: toTerm(name),
+      Icon: iconNamed(icon),
+    })),
+    projects: Object.entries(english.projects).map(
+      ([id, project]: [string, EnglishContent['projects'][string]]): Project => {
+        const text: Partial<ProjectText> = valueOf(translation.projects, id) ?? {};
+        return {
+          id,
+          title: text.title ?? project.title,
+          role: text.role ?? project.role,
+          description: text.description ?? project.description,
+          highlights: Object.entries(project.highlights).map(
+            ([key, highlight]: [string, string]): string =>
+              valueOf(text.highlights ?? {}, key) ?? highlight,
+          ),
+          tags: project.tags.map(toTerm),
+          images: project.images.map(toPublicPath),
+        };
+      },
+    ),
   };
 }
 
-export const PROFILE_IMAGE: string = '/PersonalProfile.jpg';
-export const GRADUATION_YEAR: number = 2027;
+export function contentIn(lang: string): Content {
+  return translateContent(en.content, valueOf(TRANSLATIONS, lang) ?? NO_TRANSLATION);
+}
 
-export const contact: Contact = {
-  email: 'MarkDrohan@protonmail.com',
-  github: 'MarkIsMyNames',
-};
+function toPublicPath(file: string): string {
+  return `/${file}`;
+}
 
-export const skills: readonly Skill[] = [
-  { name: 'java', Icon: FaJava },
-  { name: 'kotlin', Icon: SiKotlin },
-  { name: 'javaScript', Icon: IoLogoJavascript },
-  { name: 'typeScript', Icon: SiTypescript },
-  { name: 'python', Icon: FaPython },
-  { name: 'cAndCpp', Icon: SiCplusplus },
-  { name: 'ruby', Icon: DiRuby },
-  { name: 'sql', Icon: FaDatabase },
-  { name: 'react', Icon: FaReact },
-  { name: 'ember', Icon: SiEmberdotjs },
-  { name: 'flask', Icon: SiFlask },
-  { name: 'rails', Icon: SiRubyonrails },
-  { name: 'objectOriented', Icon: BiCodeBlock },
-  { name: 'dataStructures', Icon: AiOutlineDatabase },
-  { name: 'algorithmicDesign', Icon: FaProjectDiagram },
-  { name: 'mobileDevelopment', Icon: FaMobileAlt },
-  { name: 'machineLearning', Icon: FaBrain },
-  { name: 'quantitativeFinance', Icon: FaChartLine },
-  { name: 'mcpServers', Icon: FaServer },
-  { name: 'linux', Icon: FaLinux },
-];
-
-const WORK: readonly WorkSource[] = [
-  {
-    id: 'susquehanna',
-    images: ['/Susquehanna.png'],
-    tags: [
-      'python',
-      'cSharp',
-      'cpp',
-      'lowLatency',
-      'ai',
-      'machineLearning',
-      'quantitativeFinance',
-      'finTech',
-    ],
-  },
-  {
-    id: 'intercom',
-    images: ['/Intercom.png'],
-    tags: [
-      'ember',
-      'javaScript',
-      'typeScript',
-      'ruby',
-      'ai',
-      'mcpServers',
-      'gitHubActions',
-      'voiceRecognition',
-    ],
-  },
-  {
-    id: 'ganzy',
-    images: ['/Ganzy.png'],
-    tags: ['nextJs', 'typeScript', 'react', 'tailwindCss', 'ai', 'edTech', 'startup', 'uiDesign'],
-  },
-  {
-    id: 'nasaSpaceApps',
-    images: ['/NASA1.jpg', '/NASA2.jpg', '/NASA3.jpg'],
-    tags: [
-      'typeScript',
-      'python',
-      'imageProcessing',
-      'webDevelopment',
-      'performanceOptimisation',
-      'teamLeadership',
-      'algorithmDesign',
-    ],
-  },
-  {
-    id: 'kepler',
-    images: ['/Hult1.jpg', '/Hult2.png', '/Hult3.jpg'],
-    tags: [
-      'python',
-      'ai',
-      'robotics',
-      'entrepreneurship',
-      'climateTech',
-      'businessStrategy',
-      'sustainability',
-    ],
-  },
-  {
-    id: 'hackJunction',
-    images: ['/Junction1.jpg', '/Junction2.jpg', '/Junction3.jpg'],
-    tags: [
-      'python',
-      'ai',
-      'dataAnalysis',
-      'finTech',
-      'machineLearning',
-      'personalFinance',
-      'patternRecognition',
-    ],
-  },
-  {
-    id: 'breakingBarriers',
-    images: ['/AWSHACK1.jpg', '/AWSHACK2.png', '/AWSHACK3.jpg'],
-    tags: [
-      'python',
-      'ai',
-      'mcpServers',
-      'cybersecurity',
-      'penetrationTesting',
-      'osint',
-      'aws',
-      'socialEngineering',
-    ],
-  },
-  {
-    id: 'hackEurope',
-    images: ['/HackEurope1.jpg', '/HackEurope2.svg', '/HackEurope3.jpg'],
-    tags: ['ruby', 'rails', 'ai', 'cybersecurity', 'promptInjection', 'nlp'],
-  },
-];
-
-export const workEntries: readonly WorkEntry[] = WORK.map(toWorkEntry);
+export const { profile }: Pick<typeof en.content, 'profile'> = en.content;
+export const PROFILE_IMAGE: string = toPublicPath(profile.image);

@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaEnvelope, FaGithub } from 'react-icons/fa';
 import { SectionId } from '../../config';
-import { contact } from '../../content';
+import { profile } from '../../content';
 import { sectionTitle } from '../../styles/shared.css';
 import * as styles from './Contact.css';
 
@@ -23,29 +23,29 @@ export function Contact(): ReactElement {
         <li className={styles.item}>
           <a
             className={styles.link}
-            href={`mailto:${contact.email}`}
-            aria-label={t('contact.ariaLabels.email', { email: contact.email })}
+            href={`mailto:${profile.email}`}
+            aria-label={t('contact.ariaLabels.email', { email: profile.email })}
           >
             <FaEnvelope
               className={styles.icon}
               aria-hidden
             />
-            <span>{contact.email}</span>
+            <span>{profile.email}</span>
           </a>
         </li>
         <li className={styles.item}>
           <a
             className={styles.link}
-            href={`https://github.com/${contact.github}`}
+            href={`https://github.com/${profile.github}`}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t('contact.ariaLabels.github', { username: contact.github })}
+            aria-label={t('contact.ariaLabels.github', { username: profile.github })}
           >
             <FaGithub
               className={styles.icon}
               aria-hidden
             />
-            <span>{t('contact.githubUrl', { username: contact.github })}</span>
+            <span>{t('contact.githubUrl', { username: profile.github })}</span>
           </a>
         </li>
       </ul>

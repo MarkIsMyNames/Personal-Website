@@ -30,7 +30,7 @@ export function Skills({ skills }: SkillsProps): ReactElement {
               className={styles.icon}
               aria-hidden
             />
-            <span className={styles.name}>{t(`skills.names.${name}`)}</span>
+            <span className={styles.name}>{name}</span>
           </li>
         ))}
       </ul>

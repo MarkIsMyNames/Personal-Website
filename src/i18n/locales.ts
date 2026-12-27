@@ -7,8 +7,11 @@ import ga from './locales/ga.json' with { type: 'json' };
 
 /** Add a language: add its code to the type, import its JSON file and add it to the set. */
 export type Lang = 'en' | 'fr' | 'de' | 'es' | 'ga';
-export type Locale = typeof en;
-export const locales: LocaleSet<Lang, Locale> = new LocaleSet({ en, fr, de, es, ga }, 'en');
+export type Locale = typeof en.text;
+export const locales: LocaleSet<Lang, Locale> = new LocaleSet(
+  { en: en.text, fr: fr.text, de: de.text, es: es.text, ga: ga.text },
+  'en',
+);
 
 declare module 'i18next' {
   interface CustomTypeOptions {

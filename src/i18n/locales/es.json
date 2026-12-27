@@ -1,222 +1,191 @@
 {
-  "meta": {
-    "noscript": "Debes activar JavaScript para usar este sitio."
-  },
-  "common": {
-    "ariaLabels": {
-      "section": "Sección {{title}}"
+  "content": {
+    "projects": {
+      "susquehanna": {
+        "title": "Susquehanna",
+        "role": "Becario de ingeniería de software",
+        "description": "Realizó unas prácticas en Susquehanna International Group, una firma global de trading cuantitativo. Trabajó en toda la pila de trading en C++, C# y Python, desde la conectividad con los mercados en producción hasta las herramientas de prueba internas y el aprendizaje automático.",
+        "highlights": {
+          "exchangeConnectivity": "Diseñó componentes de baja latencia y alto rendimiento para transportar datos entre sistemas internos y mercados, desplegándolos en producción",
+          "testExchange": "Desarrolló un mercado de pruebas compatible con múltiples motores de emparejamiento y protocolos de conexión, permitiendo validar estrategias de trading y la comunicación entre sistemas antes del despliegue",
+          "marketAnalysis": "Durante un hackathon interno, diseñó un sistema de análisis de mercado basado en aprendizaje automático para estimar la probabilidad de movimiento de los precios bursátiles"
+        }
+      },
+      "intercom": {
+        "title": "Intercom",
+        "role": "Ingeniero de Software – Equipo Messenger",
+        "description": "Trabajo en el equipo Messenger de Intercom, manteniendo una plataforma utilizada diariamente por miles de empresas. Contribuciones al desarrollo backend y frontend mientras se ganaban múltiples hackathons internos con herramientas innovadoras impulsadas por IA.",
+        "highlights": {
+          "customEmoji": "Implementación de soporte de emojis personalizados en sistemas backend y frontend",
+          "incidents": "Contribuciones a la refactorización de código y resolución de múltiples incidentes de producción P1",
+          "incidentResolver": "Ganó hackathon desarrollando un resolvedor de incidentes impulsado por IA usando GitHub Actions, Honeycomb y Sentry MCPs para depurar y corregir automáticamente problemas de producción",
+          "voiceTranscription": "Ganó segundo hackathon desarrollando una función de transcripción de voz en tiempo real para nuestro mensajero web"
+        }
+      },
+      "ganzy": {
+        "title": "Ganzy",
+        "role": "Desarrollador Líder Senior",
+        "description": "Construcción del frontend para Ganzy, una startup de planificación de estudios impulsada por IA para estudiantes irlandeses del Leaving Cert. La plataforma descompone materias en microhabilidades y usa IA para crear horarios de estudio personalizados, ayudando a los estudiantes a concentrarse en las áreas que les darán más puntos.",
+        "highlights": {
+          "ledTeam": "Lideró un equipo en la arquitectura y construcción de las páginas frontend",
+          "schedulingInterface": "Construyó una interfaz interactiva de planificación de estudios que visualiza planes de estudio personalizados generados por IA",
+          "scalability": "Diseñado con escalabilidad en mente ya que la plataforma planea expandirse más allá de Irlanda al mercado de EE.UU."
+        }
+      },
+      "nasaSpaceApps": {
+        "title": "NASA Space Apps Challenge",
+        "role": "Líder de Equipo – 3er Lugar",
+        "description": "Lideró un equipo al 3er lugar en el NASA Space Apps Challenge en Athlone. Desarrolló una solución para mostrar y navegar imágenes de múltiples gigabytes/terabytes en línea, permitiendo la exploración simplificada de imágenes de la superficie de Marte y fotografías del espacio profundo.",
+        "highlights": {
+          "thirdPlace": "Obtuvo el 3er lugar entre más de 300 participantes",
+          "technicalDirection": "Lideró la dirección técnica y mantuvo al equipo en curso",
+          "imageRendering": "Descubrió cómo renderizar imágenes de múltiples gigabytes con paneo fluido y sin retrasos de carga",
+          "webScraper": "Construyó un raspador web para generar imágenes de prueba a gran escala para validación de rendimiento",
+          "renderingOptimisation": "Optimizó el renderizado para minimizar la carga del servidor y el uso de memoria del navegador"
+        }
+      },
+      "kepler": {
+        "title": "Kepler",
+        "role": "CEO y Cofundador – Hult Prize",
+        "description": "Cofundó Kepler, una startup de tecnología climática enfocada en desarrollar sistemas autónomos de acuicultura oceánica. Lideró el diseño de robots submarinos autónomos impulsados por IA para plantar y cosechar kelp para alimentos y suplementos nutricionales, luego presentando este proyecto en la competencia Hult Prize.",
+        "highlights": {
+          "ledBusiness": "Cofundó y lideró el negocio como CEO",
+          "underwaterRobots": "Diseñó robots submarinos autónomos con navegación impulsada por IA",
+          "marketStrategy": "Desarrolló una estrategia de salida al mercado y creó un modelo financiero con proyecciones de ingresos",
+          "pitch": "Presentó la idea a los jueces en la competencia Hult Prize, asegurando un lugar en el top 6 de Irlanda"
+        }
+      },
+      "hackJunction": {
+        "title": "HackJunction – Finlandia",
+        "role": "Participante en Hackathon de IA",
+        "description": "Participó en HackJunction, el hackathon de IA más grande del mundo, celebrado en Helsinki, Finlandia. Desarrolló una herramienta de gestión de finanzas personales que usa aprendizaje automático para analizar patrones de gasto y generar recomendaciones financieras personalizadas basadas en el comportamiento individual del usuario.",
+        "highlights": {
+          "participants": "Compitió en hackathon internacional de IA con más de 1500 participantes",
+          "financeTool": "Construyó herramienta de finanzas personales impulsada por IA para gestionar gastos",
+          "spendingModels": "Implementó modelos de aprendizaje automático para identificar patrones de gasto y predecir gastos futuros",
+          "recommendations": "Creó sistema de recomendación personalizado para ayudar a los usuarios a mejorar sus decisiones financieras"
+        }
+      },
+      "breakingBarriers": {
+        "title": "Breaking Barriers Hackathon",
+        "role": "Investigación de Seguridad y Desarrollo de IA",
+        "description": "Desarrollo de una herramienta de pruebas de penetración impulsada por IA en el AWS Telco Hackathon (Breaking Barriers). El sistema usaba servidores MCP para recopilar inteligencia de LinkedIn, Instagram y Facebook, luego aplicaba IA para generar escenarios de phishing.",
+        "highlights": {
+          "penetrationTesting": "Construyó herramienta automatizada de pruebas de penetración para demostrar técnicas de evaluación de seguridad impulsadas por IA",
+          "osint": "Integró servidores MCP para recopilar datos OSINT (datos obtenidos de fuentes públicas) de múltiples plataformas de redes sociales",
+          "phishingSimulation": "Desarrolló herramienta de simulación de phishing impulsada por IA para entrenamiento de concienciación de seguridad",
+          "phishingEmails": "Entrenó una IA para crear correos electrónicos de phishing altamente sofisticados"
+        }
+      },
+      "hackEurope": {
+        "title": "Hack Europe",
+        "role": "Seguridad de IA",
+        "description": "Construyó un detector y saneador de inyección de prompts, dirigido a aplicaciones integradas con IA en dominios como vehículos autónomos, drones y selección automatizada de solicitudes de empleo.",
+        "highlights": {
+          "injectionPipeline": "Diseñó un pipeline híbrido de IA y regex para identificar y neutralizar cargas útiles de inyección de prompts",
+          "safetyAnalysis": "Construyó una capa de análisis de seguridad para clasificar las salidas del modelo como dañinas, peligrosas o seguras antes de permitir que regresen al usuario",
+          "inputTesting": "Probó el sistema contra una gama de entradas que incluían jailbreaks, anulaciones de roles y contrabando de instrucciones para validar la cobertura de detección"
+        }
+      }
+    },
+    "terms": {
+      "Low Latency": "Baja Latencia",
+      "AI/ML": "IA/ML",
+      "Machine Learning": "Aprendizaje Automático",
+      "Quantitative Finance": "Finanzas Cuantitativas",
+      "MCP Servers": "Servidores MCP",
+      "Voice Recognition": "Reconocimiento de Voz",
+      "UI/UX Design": "Diseño UI/UX",
+      "Image Processing": "Procesamiento de Imágenes",
+      "Web Development": "Desarrollo Web",
+      "Performance Optimisation": "Optimización de Rendimiento",
+      "Team Leadership": "Liderazgo de Equipo",
+      "Algorithm Design": "Diseño de Algoritmos",
+      "Robotics": "Robótica",
+      "Entrepreneurship": "Emprendimiento",
+      "Climate Tech": "Tecnología Climática",
+      "Business Strategy": "Estrategia Empresarial",
+      "Sustainability": "Sostenibilidad",
+      "Data Analysis": "Análisis de Datos",
+      "Personal Finance": "Finanzas Personales",
+      "Pattern Recognition": "Reconocimiento de Patrones",
+      "Cybersecurity": "Ciberseguridad",
+      "Penetration Testing": "Pruebas de Penetración",
+      "Social Engineering": "Ingeniería Social",
+      "Prompt Injection": "Inyección de Prompts",
+      "NLP": "PLN",
+      "Object-Oriented Programming": "Programación Orientada a Objetos",
+      "Data Structures": "Estructuras de Datos",
+      "Algorithmic Design": "Diseño Algorítmico",
+      "Mobile Development": "Desarrollo Móvil"
     }
   },
-  "navigation": {
-    "ariaLabels": {
-      "nav": "Navegación principal",
-      "link": "Navegar a la sección {{section}}",
-      "brand": "{{name}}, navegar a la sección {{section}}",
-      "profileImage": "Foto de perfil de {{name}}"
+  "text": {
+    "meta": {
+      "noscript": "Debes activar JavaScript para usar este sitio."
     },
-    "sections": {
-      "about": "Sobre mí",
-      "skills": "Habilidades",
-      "projects": "Proyectos",
-      "contact": "Contacto"
-    }
-  },
-  "bio": {
-    "ariaLabels": {
-      "image": "{{name}} - {{title}}"
-    },
-    "education": "{{university}} • Promoción {{year}}"
-  },
-  "skills": {
-    "sectionTitle": "Habilidades Técnicas",
-    "ariaLabels": {
-      "list": "Lista de habilidades técnicas"
-    },
-    "names": {
-      "java": "Java",
-      "kotlin": "Kotlin",
-      "javaScript": "JavaScript",
-      "typeScript": "TypeScript",
-      "python": "Python",
-      "cAndCpp": "C/C++",
-      "ruby": "Ruby",
-      "sql": "SQL",
-      "react": "React",
-      "ember": "Ember",
-      "flask": "Flask",
-      "rails": "Rails",
-      "objectOriented": "Programación Orientada a Objetos",
-      "dataStructures": "Estructuras de Datos",
-      "algorithmicDesign": "Diseño Algorítmico",
-      "mobileDevelopment": "Desarrollo Móvil",
-      "machineLearning": "Aprendizaje automático",
-      "quantitativeFinance": "Finanzas cuantitativas",
-      "mcpServers": "Servidores MCP",
-      "linux": "Linux"
-    }
-  },
-  "projects": {
-    "sectionTitle": "Proyectos y Experiencia",
-    "ariaLabels": {
-      "list": "Lista de proyectos",
-      "viewImage": "Ver imagen {{index}} de {{title}} en tamaño completo",
-      "screenshotAlt": "{{title}} captura de pantalla {{index}} de {{total}}"
-    }
-  },
-  "imageModal": {
-    "ariaLabels": {
-      "modal": "Modal de imagen",
-      "close": "Cerrar modal",
-      "previous": "Imagen anterior",
-      "next": "Imagen siguiente",
-      "image": "Imagen {{index}}"
-    }
-  },
-  "contact": {
-    "sectionTitle": "Ponerse en Contacto",
-    "githubUrl": "github.com/{{username}}",
-    "ariaLabels": {
-      "list": "Información de contacto",
-      "email": "Enviar correo a {{email}}",
-      "github": "Visitar el perfil de GitHub github.com/{{username}}"
-    }
-  },
-  "profile": {
-    "name": "Mark Drohan",
-    "title": "Ingeniero de Software",
-    "bio": "Estudiante de Ingeniería de Software Inmersiva en la Universidad de Limerick, graduándose en 2027. Interesado en matemáticas, IA y diseño de algoritmos. Fuera de la programación, me gusta el ajedrez, el ciclismo y el tiro con arco.",
-    "university": "Universidad de Limerick"
-  },
-  "tags": {
-    "python": "Python",
-    "cSharp": "C#",
-    "cpp": "C++",
-    "lowLatency": "Baja Latencia",
-    "ai": "IA/ML",
-    "machineLearning": "Aprendizaje Automático",
-    "quantitativeFinance": "Finanzas Cuantitativas",
-    "finTech": "FinTech",
-    "ember": "Ember.js",
-    "javaScript": "JavaScript",
-    "typeScript": "TypeScript",
-    "ruby": "Ruby",
-    "mcpServers": "Servidores MCP",
-    "gitHubActions": "GitHub Actions",
-    "voiceRecognition": "Reconocimiento de Voz",
-    "nextJs": "Next.js",
-    "react": "React",
-    "tailwindCss": "Tailwind CSS",
-    "edTech": "EdTech",
-    "startup": "Startup",
-    "uiDesign": "Diseño UI/UX",
-    "imageProcessing": "Procesamiento de Imágenes",
-    "webDevelopment": "Desarrollo Web",
-    "performanceOptimisation": "Optimización de Rendimiento",
-    "teamLeadership": "Liderazgo de Equipo",
-    "algorithmDesign": "Diseño de Algoritmos",
-    "robotics": "Robótica",
-    "entrepreneurship": "Emprendimiento",
-    "climateTech": "Tecnología Climática",
-    "businessStrategy": "Estrategia Empresarial",
-    "sustainability": "Sostenibilidad",
-    "dataAnalysis": "Análisis de Datos",
-    "personalFinance": "Finanzas Personales",
-    "patternRecognition": "Reconocimiento de Patrones",
-    "cybersecurity": "Ciberseguridad",
-    "penetrationTesting": "Pruebas de Penetración",
-    "osint": "OSINT",
-    "aws": "AWS",
-    "socialEngineering": "Ingeniería Social",
-    "rails": "Rails",
-    "promptInjection": "Inyección de Prompts",
-    "nlp": "PLN"
-  },
-  "work": {
-    "susquehanna": {
-      "title": "Susquehanna",
-      "role": "Becario de ingeniería de software",
-      "description": "Realizó unas prácticas en Susquehanna International Group, una firma global de trading cuantitativo. Trabajó en toda la pila de trading en C++, C# y Python, desde la conectividad con los mercados en producción hasta las herramientas de prueba internas y el aprendizaje automático.",
-      "highlights": {
-        "exchangeConnectivity": "Diseñó componentes de baja latencia y alto rendimiento para transportar datos entre sistemas internos y mercados, desplegándolos en producción",
-        "testExchange": "Desarrolló un mercado de pruebas compatible con múltiples motores de emparejamiento y protocolos de conexión, permitiendo validar estrategias de trading y la comunicación entre sistemas antes del despliegue",
-        "marketAnalysis": "Durante un hackathon interno, diseñó un sistema de análisis de mercado basado en aprendizaje automático para estimar la probabilidad de movimiento de los precios bursátiles"
+    "common": {
+      "ariaLabels": {
+        "section": "Sección {{title}}"
       }
     },
-    "intercom": {
-      "title": "Intercom",
-      "role": "Ingeniero de Software – Equipo Messenger",
-      "description": "Trabajo en el equipo Messenger de Intercom, manteniendo una plataforma utilizada diariamente por miles de empresas. Contribuciones al desarrollo backend y frontend mientras se ganaban múltiples hackathons internos con herramientas innovadoras impulsadas por IA.",
-      "highlights": {
-        "customEmoji": "Implementación de soporte de emojis personalizados en sistemas backend y frontend",
-        "incidents": "Contribuciones a la refactorización de código y resolución de múltiples incidentes de producción P1",
-        "incidentResolver": "Ganó hackathon desarrollando un resolvedor de incidentes impulsado por IA usando GitHub Actions, Honeycomb y Sentry MCPs para depurar y corregir automáticamente problemas de producción",
-        "voiceTranscription": "Ganó segundo hackathon desarrollando una función de transcripción de voz en tiempo real para nuestro mensajero web"
+    "navigation": {
+      "ariaLabels": {
+        "nav": "Navegación principal",
+        "link": "Navegar a la sección {{section}}",
+        "brand": "{{name}}, navegar a la sección {{section}}",
+        "profileImage": "Foto de perfil de {{name}}"
+      },
+      "sections": {
+        "about": "Sobre mí",
+        "skills": "Habilidades",
+        "projects": "Proyectos",
+        "contact": "Contacto"
       }
     },
-    "ganzy": {
-      "title": "Ganzy",
-      "role": "Desarrollador Líder Senior",
-      "description": "Construcción del frontend para Ganzy, una startup de planificación de estudios impulsada por IA para estudiantes irlandeses del Leaving Cert. La plataforma descompone materias en microhabilidades y usa IA para crear horarios de estudio personalizados, ayudando a los estudiantes a concentrarse en las áreas que les darán más puntos.",
-      "highlights": {
-        "ledTeam": "Lideró un equipo en la arquitectura y construcción de las páginas frontend",
-        "schedulingInterface": "Construyó una interfaz interactiva de planificación de estudios que visualiza planes de estudio personalizados generados por IA",
-        "scalability": "Diseñado con escalabilidad en mente ya que la plataforma planea expandirse más allá de Irlanda al mercado de EE.UU."
+    "bio": {
+      "ariaLabels": {
+        "image": "{{name}} - {{title}}"
+      },
+      "education": "{{university}} • Promoción {{year}}"
+    },
+    "skills": {
+      "sectionTitle": "Habilidades Técnicas",
+      "ariaLabels": {
+        "list": "Lista de habilidades técnicas"
       }
     },
-    "nasaSpaceApps": {
-      "title": "NASA Space Apps Challenge",
-      "role": "Líder de Equipo – 3er Lugar",
-      "description": "Lideró un equipo al 3er lugar en el NASA Space Apps Challenge en Athlone. Desarrolló una solución para mostrar y navegar imágenes de múltiples gigabytes/terabytes en línea, permitiendo la exploración simplificada de imágenes de la superficie de Marte y fotografías del espacio profundo.",
-      "highlights": {
-        "thirdPlace": "Obtuvo el 3er lugar entre más de 300 participantes",
-        "technicalDirection": "Lideró la dirección técnica y mantuvo al equipo en curso",
-        "imageRendering": "Descubrió cómo renderizar imágenes de múltiples gigabytes con paneo fluido y sin retrasos de carga",
-        "webScraper": "Construyó un raspador web para generar imágenes de prueba a gran escala para validación de rendimiento",
-        "renderingOptimisation": "Optimizó el renderizado para minimizar la carga del servidor y el uso de memoria del navegador"
+    "projects": {
+      "sectionTitle": "Proyectos y Experiencia",
+      "ariaLabels": {
+        "list": "Lista de proyectos",
+        "viewImage": "Ver imagen {{index}} de {{title}} en tamaño completo",
+        "screenshotAlt": "{{title}} captura de pantalla {{index}} de {{total}}"
       }
     },
-    "kepler": {
-      "title": "Kepler",
-      "role": "CEO y Cofundador – Hult Prize",
-      "description": "Cofundó Kepler, una startup de tecnología climática enfocada en desarrollar sistemas autónomos de acuicultura oceánica. Lideró el diseño de robots submarinos autónomos impulsados por IA para plantar y cosechar kelp para alimentos y suplementos nutricionales, luego presentando este proyecto en la competencia Hult Prize.",
-      "highlights": {
-        "ledBusiness": "Cofundó y lideró el negocio como CEO",
-        "underwaterRobots": "Diseñó robots submarinos autónomos con navegación impulsada por IA",
-        "marketStrategy": "Desarrolló una estrategia de salida al mercado y creó un modelo financiero con proyecciones de ingresos",
-        "pitch": "Presentó la idea a los jueces en la competencia Hult Prize, asegurando un lugar en el top 6 de Irlanda"
+    "imageModal": {
+      "ariaLabels": {
+        "modal": "Modal de imagen",
+        "close": "Cerrar modal",
+        "previous": "Imagen anterior",
+        "next": "Imagen siguiente",
+        "image": "Imagen {{index}}"
       }
     },
-    "hackJunction": {
-      "title": "HackJunction – Finlandia",
-      "role": "Participante en Hackathon de IA",
-      "description": "Participó en HackJunction, el hackathon de IA más grande del mundo, celebrado en Helsinki, Finlandia. Desarrolló una herramienta de gestión de finanzas personales que usa aprendizaje automático para analizar patrones de gasto y generar recomendaciones financieras personalizadas basadas en el comportamiento individual del usuario.",
-      "highlights": {
-        "participants": "Compitió en hackathon internacional de IA con más de 1500 participantes",
-        "financeTool": "Construyó herramienta de finanzas personales impulsada por IA para gestionar gastos",
-        "spendingModels": "Implementó modelos de aprendizaje automático para identificar patrones de gasto y predecir gastos futuros",
-        "recommendations": "Creó sistema de recomendación personalizado para ayudar a los usuarios a mejorar sus decisiones financieras"
+    "contact": {
+      "sectionTitle": "Ponerse en Contacto",
+      "githubUrl": "github.com/{{username}}",
+      "ariaLabels": {
+        "list": "Información de contacto",
+        "email": "Enviar correo a {{email}}",
+        "github": "Visitar el perfil de GitHub github.com/{{username}}"
       }
     },
-    "breakingBarriers": {
-      "title": "Breaking Barriers Hackathon",
-      "role": "Investigación de Seguridad y Desarrollo de IA",
-      "description": "Desarrollo de una herramienta de pruebas de penetración impulsada por IA en el AWS Telco Hackathon (Breaking Barriers). El sistema usaba servidores MCP para recopilar inteligencia de LinkedIn, Instagram y Facebook, luego aplicaba IA para generar escenarios de phishing.",
-      "highlights": {
-        "penetrationTesting": "Construyó herramienta automatizada de pruebas de penetración para demostrar técnicas de evaluación de seguridad impulsadas por IA",
-        "osint": "Integró servidores MCP para recopilar datos OSINT (datos obtenidos de fuentes públicas) de múltiples plataformas de redes sociales",
-        "phishingSimulation": "Desarrolló herramienta de simulación de phishing impulsada por IA para entrenamiento de concienciación de seguridad",
-        "phishingEmails": "Entrenó una IA para crear correos electrónicos de phishing altamente sofisticados"
-      }
-    },
-    "hackEurope": {
-      "title": "Hack Europe",
-      "role": "Seguridad de IA",
-      "description": "Construyó un detector y saneador de inyección de prompts, dirigido a aplicaciones integradas con IA en dominios como vehículos autónomos, drones y selección automatizada de solicitudes de empleo.",
-      "highlights": {
-        "injectionPipeline": "Diseñó un pipeline híbrido de IA y regex para identificar y neutralizar cargas útiles de inyección de prompts",
-        "safetyAnalysis": "Construyó una capa de análisis de seguridad para clasificar las salidas del modelo como dañinas, peligrosas o seguras antes de permitir que regresen al usuario",
-        "inputTesting": "Probó el sistema contra una gama de entradas que incluían jailbreaks, anulaciones de roles y contrabando de instrucciones para validar la cobertura de detección"
-      }
+    "profile": {
+      "name": "Mark Drohan",
+      "title": "Ingeniero de Software",
+      "bio": "Estudiante de Ingeniería de Software Inmersiva en la Universidad de Limerick, graduándose en 2027. Interesado en matemáticas, IA y diseño de algoritmos. Fuera de la programación, me gusta el ajedrez, el ciclismo y el tiro con arco.",
+      "university": "Universidad de Limerick"
     }
   }
 }

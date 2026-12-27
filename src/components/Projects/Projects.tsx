@@ -1,17 +1,17 @@
-import type { ParseKeys, TFunction } from 'i18next';
+import type { TFunction } from 'i18next';
 import { useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionId } from '../../config';
-import type { WorkEntry } from '../../content';
+import type { Project } from '../../content';
 import { sectionTitle } from '../../styles/shared.css';
 import { ImageModal } from '../ImageModal/ImageModal';
 import * as styles from './Projects.css';
 
-type ProjectsProps = Readonly<{ entries: readonly WorkEntry[] }>;
+type ProjectsProps = Readonly<{ projects: readonly Project[] }>;
 
 type OpenImage = Readonly<{ images: readonly string[]; index: number }>;
 
-export function Projects({ entries }: ProjectsProps): ReactElement {
+export function Projects({ projects }: ProjectsProps): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
   const [openImage, setOpenImage]: [OpenImage | null, (image: OpenImage | null) => void] =
     useState<OpenImage | null>(null);
@@ -37,61 +37,61 @@ export function Projects({ entries }: ProjectsProps): ReactElement {
         className={styles.list}
         aria-label={t('projects.ariaLabels.list')}
       >
-        {entries.map((entry: WorkEntry): ReactElement => (
+        {projects.map((project: Project): ReactElement => (
           <li
-            key={entry.title}
+            key={project.id}
             className={styles.card}
           >
             <div
               className={styles.images}
-              data-single={entry.images.length === 1 || undefined}
+              data-single={project.images.length === 1 || undefined}
             >
-              {entry.images.map((image: string, index: number): ReactElement => (
+              {project.images.map((image: string, index: number): ReactElement => (
                 <button
                   key={image}
                   type="button"
                   className={styles.imageButton}
                   aria-label={t('projects.ariaLabels.viewImage', {
                     index: index + 1,
-                    title: t(entry.title),
+                    title: project.title,
                   })}
                   onClick={(): void => {
-                    setOpenImage({ images: entry.images, index });
+                    setOpenImage({ images: project.images, index });
                   }}
                 >
                   <img
                     className={styles.image}
                     src={image}
                     alt={t('projects.ariaLabels.screenshotAlt', {
-                      title: t(entry.title),
+                      title: project.title,
                       index: index + 1,
-                      total: entry.images.length,
+                      total: project.images.length,
                     })}
                   />
                 </button>
               ))}
             </div>
             <div className={styles.content}>
-              <h3 className={styles.title}>{t(entry.title)}</h3>
-              <p className={styles.role}>{t(entry.role)}</p>
-              <p className={styles.description}>{t(entry.description)}</p>
+              <h3 className={styles.title}>{project.title}</h3>
+              <p className={styles.role}>{project.role}</p>
+              <p className={styles.description}>{project.description}</p>
               <ul className={styles.highlights}>
-                {entry.highlights.map((highlight: ParseKeys): ReactElement => (
+                {project.highlights.map((highlight: string): ReactElement => (
                   <li
                     key={highlight}
                     className={styles.highlight}
                   >
-                    {t(highlight)}
+                    {highlight}
                   </li>
                 ))}
               </ul>
               <ul className={styles.tags}>
-                {entry.tags.map((tag: ParseKeys): ReactElement => (
+                {project.tags.map((tag: string): ReactElement => (
                   <li
                     key={tag}
                     className={styles.tag}
                   >
-                    {t(tag)}
+                    {tag}
                   </li>
                 ))}
               </ul>

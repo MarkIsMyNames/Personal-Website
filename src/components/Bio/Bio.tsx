@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionId } from '../../config';
-import { GRADUATION_YEAR, PROFILE_IMAGE } from '../../content';
+import { PROFILE_IMAGE, profile } from '../../content';
 import * as styles from './Bio.css';
 
 const SENTENCE_END: RegExp = /(?<=\.) /;
@@ -37,7 +37,10 @@ export function Bio(): ReactElement {
           ))}
         </p>
         <p className={styles.education}>
-          {t('bio.education', { university: t('profile.university'), year: GRADUATION_YEAR })}
+          {t('bio.education', {
+            university: t('profile.university'),
+            year: profile.graduationYear,
+          })}
         </p>
       </div>
     </section>
