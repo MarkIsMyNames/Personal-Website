@@ -1,7 +1,7 @@
 {
   "text": {
     "meta": {
-      "noscript": "Ní mór duit JavaScript a chumasú chun an suíomh seo a úsáid."
+      "noscript": "Tá JavaScript ag teastáil ón suíomh seo. Cas air é i do bhrabhsálaí, le do thoil."
     },
     "common": {
       "skipToContent": "Léim go dtí an príomhábhar"
@@ -9,9 +9,8 @@
     "profile": {
       "name": "Mark Drohan",
       "title": "Innealtóir Bogearraí",
-      "bio": "Mac léinn Innealtóireachta Bogearraí Tumtha in Ollscoil Luimnigh, ag céimniú in 2027. Spéis agam i matamaitic, AI, agus dearadh algartam. Lasmuigh den chódú, is maith liom ficheall, rothaíocht agus boghdóireacht.",
+      "bio": "Mac léinn Immersive Software Engineering a bhfuil spéis aige sa mhatamaitic, san AI agus i ndearadh algartam. Lasmuigh den chódú: ficheall, rothaíocht agus boghdóireacht.",
       "university": "Ollscoil Luimnigh",
-      "photo": "{{name}}, {{title}}",
       "education": "{{university}} • Aicme {{year}}",
       "email": "Ríomhphost",
       "skills": "Scileanna Teicniúla"
@@ -38,87 +37,83 @@
       "susquehanna": {
         "title": "Susquehanna",
         "role": "Intéirneach Innealtóireachta Bogearraí",
-        "description": "Rinne intéirneacht ag Susquehanna International Group, gnólacht domhanda trádála cainníochtúla. D'oibrigh ar fud an chruachta trádála in C++, C# agus Python, ó nascacht le malartáin sa táirgeadh go huirlisí tástála inmheánacha agus meaisínfhoghlaim.",
+        "description": "Rinne mé intéirneacht ag Susquehanna International Group, gnólacht domhanda trádála cainníochtúla, ag obair in C++, C# agus Python ar nascacht táirgthe le malartáin, uirlisí tástála inmheánacha agus meaisínfhoghlaim.",
         "highlights": [
-          "D'fhorbair comhpháirteanna ar aga folaigh íseal agus ardtréchur chun sonraí a iompar idir córais inmheánacha agus malartáin, á n-imscaradh sa táirgeadh",
-          "D'fhorbair malartán tástála a thacaíonn le hinnill mheaitseála agus prótacail cheangail éagsúla, rud a chuireann ar chumas straitéisí trádála agus cumarsáid idir córais a bhailíochtú roimh imscaradh",
-          "Le linn hacatóin inmheánaigh, dhear córas anailíse margaidh bunaithe ar mheaisínfhoghlaim chun an dóchúlacht go mbogfaidh praghsanna stoc a mheas"
+          "Thóg mé comhpháirteanna le haga folaigh íseal agus ardtréchur a bhogann sonraí idir córais inmheánacha agus malartáin, agus d'imscar mé sa táirgeadh iad",
+          "Thóg mé malartán tástála le roinnt inneall meaitseála agus prótacal ceangail, ionas gur féidir straitéisí trádála agus naisc idir córais a sheiceáil roimh eisiúint",
+          "Ag hacatón inmheánach, dhear mé córas meaisínfhoghlama a mheasann cé chomh dóchúil is atá sé go mbogfaidh praghas scaire"
         ]
       },
       "intercom": {
         "title": "Intercom",
-        "role": "Innealtóir Bogearraí – Foireann Messenger",
-        "description": "D'oibrigh mé ar fhoireann Messenger ag Intercom, ag cothabháil ardáin a úsáideann na mílte gnólacht gach lá. Chuir mé le forbairt backend agus frontend agus bhuaigh mé hackathons inmheánacha le huirlisí nuálacha faoi thiomáint AI.",
+        "role": "Innealtóir Bogearraí, Foireann Messenger",
+        "description": "D'oibrigh mé ar chúl agus ar thaobh tosaigh an Messenger ag Intercom, ardán a úsáideann na mílte gnó gach lá; bhuaigh mé dhá hacatón inmheánacha.",
         "highlights": [
-          "Chuir mé tacaíocht emoji saincheaptha i bhfeidhm ar chórais backend agus frontend",
-          "Chuir mé le hath-struchtúrú cód agus réitigh mé roinnt teagmhas táirgthe P1",
-          "Bhuaigh mé hackathon trí réiteoir teagmhas faoi thiomáint AI a thógáil ag úsáid GitHub Actions, Honeycomb, agus Sentry MCPs chun fadhbanna táirgthe a dheisigh go huathoibríoch",
-          "Bhuaigh mé an dara hackathon trí ghné traschríochnaithe gutha fíor-ama a fhorbairt dár messenger gréasáin"
+          "Bhuaigh mé hacatón le huirlis AI a aimsíonn agus a réitíonn fadhbanna táirgthe léi féin, ag úsáid GitHub Actions agus freastalaithe MCP Honeycomb agus Sentry",
+          "Bhuaigh mé an dara hacatón le trascríobh gutha fíor-ama don teachtaire gréasáin",
+          "Chuir mé emoji saincheaptha leis, ar an gcúl agus ar an taobh tosaigh",
+          "Réitigh mé roinnt teagmhas táirgthe P1"
         ]
       },
       "ganzy": {
         "title": "Ganzy",
         "role": "Príomhfhorbróir Sinsearach",
-        "description": "Thóg mé an frontend do Ganzy, gnólacht nua pleanálaí staidéir faoi thiomáint AI do dhaltaí Ardteistiméireachta na hÉireann. Briseann an t-ardán ábhair ina mhicrscileanna agus úsáideann sé AI chun sceidil staidéir pearsantaithe a chruthú, ag cabhrú le daltaí díriú ar na réimsí a thabharfaidh an líon pointí is mó dóibh.",
+        "description": "Thóg mé taobh tosaigh Ganzy, gnólacht nua a gcabhraíonn a phleanálaí staidéir AI le daltaí Ardteiste in Éirinn. Briseann an pleanálaí ábhair ina scileanna beaga agus pleanálann sé an staidéar thart orthu siúd is mó pointí a thabharfaidh do gach dalta.",
         "highlights": [
-          "Stiúir foireann i gcomhailtíocht agus tógáil leathanaigh frontend",
-          "Thóg comhéadan pleanála staidéir idirghníomhach a léiríonn pleananna staidéir pearsantaithe ginte ag AI",
-          "Deartha le inscálaitheacht san áireamh de réir mar a phleanann an t-ardán leathnú thar Éirinn go dtí margadh na SA"
+          "Threoraigh mé an fhoireann a dhear agus a thóg an taobh tosaigh",
+          "Thóg mé pleanálaí idirghníomhach a thaispeánann an sceideal staidéir a ghineann AI do gach dalta",
+          "Dhear mé an taobh tosaigh le go bhféadfadh sé fás, mar tá sé beartaithe ag Ganzy leathnú ó Éirinn go dtí na Stáit Aontaithe"
         ]
       },
       "nasaSpaceApps": {
         "title": "NASA Space Apps Challenge",
-        "role": "Ceannaire Foirne – 3ú Háit",
-        "description": "Threoir mé foireann go dtí an 3ú háit sa NASA Space Apps Challenge in Ath Luain. D'fhorbair mé réiteach chun íomhánna il-ghigibheart/terabyte a thaispeáint agus a nascleanúint ar líne, ag cumasú iniúchadh simplithe de íomhánna dromchla Mars agus grianghraif spáis domhain.",
+        "role": "Ceannaire Foirne, 3ú Háit",
+        "description": "Threoraigh mé foireann go dtí an 3ú háit ag an NASA Space Apps Challenge i mBaile Átha Luain. Thóg mé amharcóir ar líne d'íomhánna atá na gigibhearta, nó fiú na teiribhearta, ar mhéid, ar nós grianghraf de dhromchla Mhars agus den spás i gcéin.",
         "highlights": [
-          "3ú háit bainte amach as níos mó ná 300 rannpháirtí",
-          "Threoir an treo teicniúil agus choinnigh mé an fhoireann ar an gcúrsa",
-          "Fuair mé amach conas íomhánna il-ghigibheart a rindreáil le panning réidh agus gan moilleanna luchtaithe",
-          "Thóg mé scríobaire gréasáin chun íomhánna tástála mórscála a ghiniúint le haghaidh bailíochtaithe feidhmíochta",
-          "Optamaíodh rindreáil chun ualach freastalaí agus úsáid cuimhne brabhsálaí a íoslaghdú"
+          "3ú háit as breis agus 300 rannpháirtí",
+          "Leag mé síos treo teicniúil na foirne",
+          "Chuir mé bogadh réidh ar fáil trí íomhánna roinnt gigibheart, gan moill lódála",
+          "Thóg mé scríobaire gréasáin a ghineann íomhánna móra tástála chun feidhmíocht a sheiceáil",
+          "Laghdaigh mé an t-ualach ar an bhfreastalaí agus úsáid chuimhne an bhrabhsálaí"
         ]
       },
       "kepler": {
         "title": "Kepler",
-        "role": "POF & Comhbhunaitheoir – Hult Prize",
-        "description": "Chomhbhunaigh mé Kepler, gnólacht nua teicneolaíochta aeráide dírithe ar chórais uathrialaithe feirmeoireachta aigéin a fhorbairt. Stiúir mé dearadh róbóiti fo-uisce uathrialaithe faoi thiomáint AI chun feamainn a phlandáil agus a fhómhar le haghaidh bia agus forlíonta cothaithe, ansin an fiontar seo a chur i láthair ag comórtas Hult Prize.",
+        "role": "POF & Comhbhunaitheoir, Hult Prize",
+        "description": "Chomhbhunaigh mé Kepler, gnólacht nua aeráide a dhearann feirmeacha aigéin uathrialacha, áit a gcuirfeadh agus a mbainfeadh róbait faoi uisce ceilp le haghaidh bia agus forlíontaí cothaithe.",
         "highlights": [
-          "Chomhbhunaigh agus stiúir an gnólacht mar POF",
-          "Dhear róbóiti fo-uisce uathrialaithe le nascleanúint faoi thiomáint AI",
-          "D'fhorbair straitéis dul chun margaidh agus chruthaigh múnla airgeadais le réamh-mheastacháin ioncaim",
-          "Chuir ár smaoineamh i láthair do na moltóirí ag comórtas Hult Prize, ag áirithiú áit sa bun 6 in Éirinn"
+          "Sa 6 is fearr in Éirinn ag comórtas Hult Prize",
+          "Dhear mé róbait faoi uisce a nascleanann astu féin le AI",
+          "D'fhorbair mé an straitéis dul chun margaidh agus samhail airgeadais le réamh-mheastacháin ioncaim"
         ]
       },
       "hackJunction": {
-        "title": "HackJunction – An Fhionlainn",
-        "role": "Rannpháirtí Hackathon AI",
-        "description": "Ghlac mé páirt in HackJunction, an hackathon AI is mó ar domhan, i Heilsinciú, An Fhionlainn. D'fhorbair mé uirlis bainistíochta airgeadais pearsanta a úsáideann foghlaim meaisín chun patrúin caiteachais a anailísiú agus moltaí airgeadais pearsantaithe a ghiniúint bunaithe ar iompar aonair úsáideora.",
+        "title": "HackJunction, An Fhionlainn",
+        "role": "Rannpháirtí i Hacatón AI",
+        "description": "Thóg mé uirlis airgeadais phearsanta ag HackJunction, hacatón idirnáisiúnta AI i Heilsincí le breis agus 1,500 rannpháirtí. Foghlaimíonn an uirlis conas a chaitheann duine airgead agus molann sí conas é a bhainistiú níos fearr.",
         "highlights": [
-          "Iomaíocht i hackathon AI idirnáisiúnta le níos mó ná 1500 rannpháirtí",
-          "Thóg uirlis airgeadais phearsanta faoi thiomáint AI chun caiteachas a bhainistiú",
-          "Chuir múnlaí foghlama meaisín i bhfeidhm chun patrúin caiteachais a aithint agus caiteachas amach anseo a thuar",
-          "Chruthaigh córas moltaí pearsantaithe chun cabhrú le húsáideoirí a gcinntí airgeadais a fheabhsú"
+          "D'úsáid mé meaisínfhoghlaim chun patrúin chaiteachais a aimsiú agus costais amach anseo a thuar",
+          "Thóg mé córas moltaí bunaithe ar chaiteachas gach duine féin"
         ]
       },
       "breakingBarriers": {
-        "title": "Breaking Barriers Hackathon",
+        "title": "Hacatón Breaking Barriers",
         "role": "Taighde Slándála & Forbairt AI",
-        "description": "D'fhorbair mé uirlis tástála treá faoi thiomáint AI ag an AWS Telco Hackathon (Breaking Barriers). D'úsáid an córas freastalaithe MCP chun faisnéis a bhailiú ó LinkedIn, Instagram, agus Facebook, ansin chuir sé AI i bhfeidhm chun cásanna fioscaireachta a ghiniúint.",
+        "description": "Thóg mé taispeántas slándála ag Breaking Barriers, hacatón teileachumarsáide AWS. Léiríonn an taispeántas an méid a d'fhéadfadh ionsaitheoir a fhoghlaim faoi fhoireann cuideachta ó phróifílí poiblí, agus úsáideann sé AI chun oiliúint in aghaidh fioscaireachta a dhéanamh de sin don fhoireann.",
         "highlights": [
-          "Thóg uirlis tástála treá uathoibríoch chun teicnící measúnachta slándála faoi thiomáint AI a léiriú",
-          "Chomhtháthaigh freastalaithe MCP chun sonraí OSINT (sonraí ó fhoinsí poiblí) a bhailiú ó ardáin meáin shóisialta iolracha",
-          "D'fhorbair uirlis ionsamhlúcháin fioscaireachta faoi thiomáint AI le haghaidh oiliúint feasachta slándála",
-          "Thraenáil AI chun ríomhphoist fioscaireachta an-sophisticated a chruthú"
+          "Thóg mé uirlis uathoibrithe tástála treá a thaispeánann conas is féidir le AI slándáil a mheas",
+          "Cheangail mé freastalaithe MCP a bhailíonn faisnéis phoiblí (OSINT) ó LinkedIn, Instagram agus Facebook",
+          "Thóg mé uirlis AI a dhéanann insamhalta fioscaireachta d'oiliúint feasachta slándála"
         ]
       },
       "hackEurope": {
         "title": "Hack Europe",
         "role": "Slándáil AI",
-        "description": "Thóg mé braiteoir agus glantóir instealladh pras, ag díriú ar fheidhmchláir chomhtháite AI i réimsí ar nós feithiclí uathrialaithe, dróin, agus scagadh uathoibríoch iarratas post.",
+        "description": "Thóg mé uirlis a aimsíonn agus a bhaineann instealladh pras, áit a bhfuadaíonn treoracha folaithe córas AI. Tá an uirlis dírithe ar úsáidí ar nós feithiclí uathrialacha, dróin agus scagadh uathoibrithe iarratas ar phoist.",
         "highlights": [
-          "Dhear píblíne hibrideach AI agus regex chun pálasta instealladh pras a aithint agus a neodrú",
-          "Thóg sraith anailíse slándála chun aschuir mhúnlaí a aicmiú mar dhíobhálach, contúirteach, nó sábháilte sula gceadaítear dóibh filleadh chuig an úsáideoir",
-          "Thástáil an córas i gcoinne raon ionchuir lena n-áirítear jailbreaks, sáruithe róil, agus smuigleáil treorach chun cumhdach braite a bhailíochtú"
+          "Chuir mé AI agus regex le chéile chun prasanna insteallta a aimsiú agus a neodrú",
+          "Chuir mé seiceáil leis a rátálann gach freagra AI mar shábháilte, díobhálach nó contúirteach sula bhfeiceann an t-úsáideoir é",
+          "Thástáil mé é i gcoinne jailbreaks, athruithe róil agus treoracha smuigleáilte"
         ]
       }
     },

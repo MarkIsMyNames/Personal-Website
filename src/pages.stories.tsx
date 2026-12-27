@@ -6,7 +6,6 @@ import { pages } from './pages';
 
 const meta: Meta<{ path: string }> = {
   title: 'Pages',
-  parameters: { layout: 'fullscreen' },
   render: ({ path }) => (
     <UnheadProvider value={createHead()}>
       <RouterProvider
@@ -23,7 +22,7 @@ type Story = StoryObj<{ path: string }>;
 
 export const Front: Story = { args: { path: '/en' } };
 
-export const Hovered: Story = { ...Front, parameters: { pseudo: { hover: ['main a', 'button'] } } };
+export const Hovered: Story = { ...Front, parameters: { pseudo: { hover: 'main a' } } };
 
 export const SeveralImages: Story = { args: { path: '/en/work/nasaSpaceApps' } };
 

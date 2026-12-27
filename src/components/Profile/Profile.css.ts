@@ -23,7 +23,7 @@ export const profile: string = style({
   padding: theme.space.large,
   overflowY: 'auto',
   scrollbarWidth: 'thin',
-  scrollbarColor: `${theme.color.accentTextMuted} transparent`,
+  scrollbarColor: `${theme.color.accentText} transparent`,
   '@media': { [media.narrow]: { display: 'contents' } },
 });
 

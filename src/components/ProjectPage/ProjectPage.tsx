@@ -13,7 +13,9 @@ import { useContent } from '../../useContent';
 import { usePageHead } from '../../usePageHead';
 import * as styles from './ProjectPage.css';
 
-const FRONT_PAGE: string = '..';
+function noButton(): null {
+  return null;
+}
 
 export function ProjectPage(): ReactElement {
   const { projects }: Content = useContent();
@@ -21,7 +23,7 @@ export function ProjectPage(): ReactElement {
   const project: Project | undefined = projects.find((entry: Project): boolean => entry.id === id);
   return project === undefined ?
       <Navigate
-        to={FRONT_PAGE}
+        to=".."
         replace
       />
     : <Details project={project} />;
@@ -43,7 +45,7 @@ function Details({ project }: Readonly<{ project: Project }>): ReactElement {
     <article className={styles.article}>
       <Link
         className={button}
-        to={FRONT_PAGE}
+        to=".."
       >
         <FaArrowLeft aria-hidden />
         {t('project.back')}
@@ -102,9 +104,7 @@ function Details({ project }: Readonly<{ project: Project }>): ReactElement {
         }))}
         carousel={{ finite: true }}
         controller={{ closeOnBackdropClick: true }}
-        render={
-          images.length === 1 ? { buttonPrev: (): null => null, buttonNext: (): null => null } : {}
-        }
+        render={images.length === 1 ? { buttonPrev: noButton, buttonNext: noButton } : {}}
         labels={{
           Lightbox: t('viewer.label', { title: project.title }),
           'Photo gallery': t('viewer.label', { title: project.title }),

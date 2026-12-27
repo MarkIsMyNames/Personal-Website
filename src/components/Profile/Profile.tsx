@@ -11,7 +11,7 @@ const GITHUB: string = 'GitHub';
 
 export function Profile(): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
-  const { skills }: { skills: readonly Skill[] } = useContent();
+  const { skills }: { skills: Skill[] } = useContent();
 
   return (
     <aside className={styles.column}>
@@ -20,8 +20,7 @@ export function Profile(): ReactElement {
           <img
             className={styles.photo}
             src={PROFILE_IMAGE}
-            alt={t('profile.photo', { name: t('profile.name'), title: t('profile.title') })}
-            fetchPriority="high"
+            alt={t('profile.name')}
           />
           <h1 className={styles.name}>{t('profile.name')}</h1>
           <p className={styles.title}>{t('profile.title')}</p>

@@ -1,7 +1,7 @@
 {
   "text": {
     "meta": {
-      "noscript": "Sie müssen JavaScript aktivieren, um diese Website zu nutzen."
+      "noscript": "Diese Seite braucht JavaScript. Bitte aktivieren Sie es in Ihrem Browser."
     },
     "common": {
       "skipToContent": "Zum Hauptinhalt springen"
@@ -9,9 +9,8 @@
     "profile": {
       "name": "Mark Drohan",
       "title": "Softwareentwickler",
-      "bio": "Student für immersive Softwareentwicklung an der University of Limerick, Abschluss 2027. Interessiert an Mathematik, KI und Algorithmendesign. Außerhalb des Programmierens mag ich Schach, Radfahren und Bogenschießen.",
+      "bio": "Student im Studiengang Immersive Software Engineering mit Interesse an Mathematik, KI und Algorithmendesign. Neben dem Programmieren: Schach, Radfahren und Bogenschießen.",
       "university": "Universität Limerick",
-      "photo": "{{name}}, {{title}}",
       "education": "{{university}} • Abschlussjahrgang {{year}}",
       "email": "E-Mail",
       "skills": "Technische Fähigkeiten"
@@ -38,87 +37,83 @@
       "susquehanna": {
         "title": "Susquehanna",
         "role": "Praktikant Softwareentwicklung",
-        "description": "Absolvierte ein Praktikum bei der Susquehanna International Group, einem global tätigen quantitativen Handelsunternehmen. Arbeitete über den gesamten Handels-Stack hinweg in C++, C# und Python, von der Börsenanbindung im Produktivbetrieb über interne Testwerkzeuge bis hin zum maschinellen Lernen.",
+        "description": "Praktikum bei der Susquehanna International Group, einem weltweit tätigen quantitativen Handelsunternehmen, mit C++, C# und Python: Börsenanbindung in Produktion, interne Testwerkzeuge und maschinelles Lernen.",
         "highlights": [
-          "Entwickelte latenzarme Komponenten mit hohem Durchsatz für die Datenübertragung zwischen internen Systemen und Börsen und brachte sie in Produktion",
-          "Entwickelte eine Testbörse mit Unterstützung mehrerer Matching-Engines und Verbindungsprotokolle, die die Validierung von Handelsstrategien und der Kommunikation zwischen Systemen vor dem Deployment ermöglicht",
-          "Konzipierte bei einem internen Hackathon ein ML-basiertes Marktanalysesystem zur Schätzung der Wahrscheinlichkeit von Aktienkursbewegungen"
+          "Komponenten mit niedriger Latenz und hohem Durchsatz entwickelt, die Daten zwischen internen Systemen und Börsen übertragen, und in Produktion gebracht",
+          "Eine Testbörse mit mehreren Matching-Engines und Verbindungsprotokollen entwickelt, damit Handelsstrategien und Verbindungen zwischen Systemen vor der Freigabe geprüft werden können",
+          "Bei einem internen Hackathon ein System mit maschinellem Lernen entworfen, das schätzt, wie wahrscheinlich sich ein Aktienkurs bewegt"
         ]
       },
       "intercom": {
         "title": "Intercom",
-        "role": "Softwareentwickler – Messenger-Team",
-        "description": "Arbeit im Messenger-Team bei Intercom, Pflege einer Plattform, die täglich von Tausenden von Unternehmen genutzt wird. Beiträge zur Backend- und Frontend-Entwicklung, während mehrere interne Hackathons mit innovativen KI-gestützten Tools gewonnen wurden.",
+        "role": "Softwareentwickler, Messenger-Team",
+        "description": "Arbeit am Backend und Frontend des Messengers von Intercom, einer Plattform, die Tausende Unternehmen täglich nutzen; zwei interne Hackathons gewonnen.",
         "highlights": [
-          "Implementierung von benutzerdefinierter Emoji-Unterstützung in Backend- und Frontend-Systemen",
-          "Beiträge zur Code-Refaktorierung und Behebung mehrerer P1-Produktionsvorfälle",
-          "Hackathon gewonnen durch Entwicklung eines KI-gestützten Incident-Resolvers mit GitHub Actions, Honeycomb und Sentry MCPs zur automatischen Fehlerbehebung in der Produktion",
-          "Zweiten Hackathon gewonnen durch Entwicklung einer Echtzeit-Sprachtranskriptionsfunktion für unseren Web-Messenger"
+          "Einen Hackathon mit einem KI-Werkzeug gewonnen, das Produktionsprobleme selbstständig findet und behebt, mithilfe von GitHub Actions und den MCP-Servern von Honeycomb und Sentry",
+          "Einen zweiten Hackathon mit Echtzeit-Sprachtranskription für den Web-Messenger gewonnen",
+          "Eigene Emojis im Backend und Frontend ergänzt",
+          "Mehrere P1-Produktionsvorfälle gelöst"
         ]
       },
       "ganzy": {
         "title": "Ganzy",
         "role": "Leitender Entwickler",
-        "description": "Entwicklung des Frontends für Ganzy, ein KI-gestütztes Lernplaner-Startup für irische Leaving-Cert-Studierende. Die Plattform zerlegt Fächer in Mikrofähigkeiten und nutzt KI zur Erstellung personalisierter Lernpläne, um Studierenden zu helfen, sich auf die Bereiche zu konzentrieren, die ihnen die meisten Punkte einbringen.",
+        "description": "Das Frontend von Ganzy entwickelt, einem Startup, dessen KI-Lernplaner irischen Leaving-Cert-Schülern hilft. Der Planer zerlegt Fächer in kleine Fähigkeiten und plant das Lernen rund um jene, die den einzelnen Schülern die meisten Punkte bringen.",
         "highlights": [
-          "Leitung eines Teams bei der Architektur und dem Aufbau der Frontend-Seiten",
-          "Entwicklung einer interaktiven Lernplanungsschnittstelle zur Visualisierung KI-generierter personalisierter Lernpläne",
-          "Skalierbar konzipiert, da die Plattform plant, über Irland hinaus auf den US-Markt zu expandieren"
+          "Das Team geleitet, das das Frontend entworfen und gebaut hat",
+          "Einen interaktiven Planer entwickelt, der den von der KI erstellten Lernplan jedes Schülers zeigt",
+          "Das Frontend auf Wachstum ausgelegt, da Ganzy von Irland in die USA expandieren will"
         ]
       },
       "nasaSpaceApps": {
         "title": "NASA Space Apps Challenge",
-        "role": "Teamleiter – 3. Platz",
-        "description": "Führung eines Teams zum 3. Platz bei der NASA Space Apps Challenge in Athlone. Entwicklung einer Lösung zur Anzeige und Navigation von Multi-Gigabyte/Terabyte-Bildern online, die eine vereinfachte Erkundung von Mars-Oberflächenbildern und Weltraumfotografien ermöglicht.",
+        "role": "Teamleiter, 3. Platz",
+        "description": "Ein Team bei der NASA Space Apps Challenge in Athlone auf den 3. Platz geführt. Einen Online-Betrachter für Bilder von vielen Gigabyte oder sogar Terabyte entwickelt, etwa Aufnahmen der Marsoberfläche und des fernen Weltraums.",
         "highlights": [
-          "3. Platz unter über 300 Teilnehmenden erreicht",
-          "Technische Ausrichtung geleitet und Team auf Kurs gehalten",
-          "Lösung für das Rendering von Multi-Gigabyte-Bildern mit flüssigem Schwenken ohne Ladezeiten entwickelt",
-          "Web-Scraper zum Generieren großformatiger Testbilder für die Leistungsvalidierung gebaut",
-          "Rendering optimiert, um Server-Last und Browser-Speichernutzung zu minimieren"
+          "3. Platz unter mehr als 300 Teilnehmenden",
+          "Die technische Richtung des Teams vorgegeben",
+          "Mehrere Gigabyte große Bilder flüssig verschiebbar gemacht, ohne Ladeverzögerung",
+          "Einen Web-Scraper entwickelt, der große Testbilder zur Leistungsprüfung erzeugt",
+          "Serverlast und Speicherverbrauch im Browser gesenkt"
         ]
       },
       "kepler": {
         "title": "Kepler",
-        "role": "CEO & Mitgründer – Hult Prize",
-        "description": "Mitgründung von Kepler, einem Klima-Tech-Startup für autonome Ozean-Aquakultur-Systeme. Leitung der Entwicklung KI-gesteuerter autonomer Unterwasserroboter zum Pflanzen und Ernten von Kelp für Lebensmittel und Nahrungsergänzungsmittel, anschließend Präsentation bei der Hult-Prize-Konkurrenz.",
+        "role": "CEO & Mitgründer, Hult Prize",
+        "description": "Mitgründer von Kepler, einem Klima-Startup, das autonome Meeresfarmen entwirft, auf denen Unterwasserroboter Kelp für Lebensmittel und Nahrungsergänzungsmittel pflanzen und ernten sollen.",
         "highlights": [
-          "Mitgründung und Leitung des Unternehmens als CEO",
-          "Entwicklung autonomer Unterwasserroboter mit KI-gesteuerter Navigation",
-          "Markteinführungsstrategie entwickelt und Finanzmodell mit Umsatzprognosen erstellt",
-          "Idee den Juroren des Hult Prize präsentiert und einen Platz unter den Top 6 in Irland gesichert"
+          "Unter den besten 6 in Irland beim Hult-Prize-Wettbewerb",
+          "Unterwasserroboter entworfen, die mithilfe von KI selbstständig navigieren",
+          "Die Markteinführungsstrategie und ein Finanzmodell mit Umsatzprognosen entwickelt"
         ]
       },
       "hackJunction": {
-        "title": "HackJunction – Finnland",
+        "title": "HackJunction, Finnland",
         "role": "KI-Hackathon-Teilnehmer",
-        "description": "Teilnahme an HackJunction, dem weltweit größten KI-Hackathon, in Helsinki, Finnland. Entwicklung eines persönlichen Finanzmanagement-Tools, das maschinelles Lernen nutzt, um Ausgabemuster zu analysieren und personalisierte Finanzempfehlungen basierend auf individuellem Nutzerverhalten zu generieren.",
+        "description": "Ein Werkzeug für persönliche Finanzen bei HackJunction entwickelt, einem internationalen KI-Hackathon in Helsinki mit über 1.500 Teilnehmenden. Das Werkzeug lernt, wie jemand Geld ausgibt, und schlägt vor, wie sich damit besser umgehen lässt.",
         "highlights": [
-          "Teilnahme am internationalen KI-Hackathon mit über 1500 Teilnehmenden",
-          "KI-gestütztes persönliches Finanztool zur Ausgabenverwaltung entwickelt",
-          "Maschinelle Lernmodelle implementiert, um Ausgabemuster zu erkennen und zukünftige Ausgaben vorherzusagen",
-          "Personalisiertes Empfehlungssystem entwickelt, um Nutzern bei besseren Finanzentscheidungen zu helfen"
+          "Mit maschinellem Lernen Ausgabemuster erkannt und künftige Ausgaben vorhergesagt",
+          "Ein Empfehlungssystem auf Grundlage der eigenen Ausgaben jeder Person entwickelt"
         ]
       },
       "breakingBarriers": {
         "title": "Breaking Barriers Hackathon",
         "role": "Sicherheitsforschung & KI-Entwicklung",
-        "description": "Entwicklung eines KI-gestützten Penetrationstest-Tools beim AWS Telco Hackathon (Breaking Barriers). Das System nutzte MCP-Server zur Informationssammlung von LinkedIn, Instagram und Facebook und wendete dann KI an, um Phishing-Szenarien zu generieren.",
+        "description": "Eine Sicherheitsdemo bei Breaking Barriers entwickelt, einem AWS-Telekom-Hackathon. Die Demo zeigt, wie viel Angreifer aus öffentlichen Profilen über die Belegschaft eines Unternehmens erfahren könnten, und macht daraus mit KI eine Schulung der Belegschaft gegen Phishing.",
         "highlights": [
-          "Automatisiertes Penetrationstest-Tool zur Demonstration KI-gestützter Sicherheitsbewertungstechniken entwickelt",
-          "MCP-Server integriert, um OSINT-Daten (aus öffentlichen Quellen) von mehreren Social-Media-Plattformen zu sammeln",
-          "KI-gestütztes Phishing-Simulationstool für Security-Awareness-Training entwickelt",
-          "KI trainiert, um hochsophistizierte Phishing-E-Mails zu erstellen"
+          "Ein automatisiertes Penetrationstest-Werkzeug entwickelt, das zeigt, wie KI die Sicherheit bewerten kann",
+          "MCP-Server angebunden, die öffentliche Informationen (OSINT) aus LinkedIn, Instagram und Facebook sammeln",
+          "Ein KI-Werkzeug zur Phishing-Simulation für Sicherheitsschulungen entwickelt"
         ]
       },
       "hackEurope": {
         "title": "Hack Europe",
         "role": "KI-Sicherheit",
-        "description": "Entwicklung eines Prompt-Injection-Detektors und -Bereinigungssystems für KI-integrierte Anwendungen in Bereichen wie autonome Fahrzeuge, Drohnen und automatisiertes Bewerberscreening.",
+        "description": "Ein Werkzeug entwickelt, das Prompt Injection erkennt und entfernt, bei der versteckte Anweisungen ein KI-System kapern. Das Werkzeug ist für Einsätze wie autonome Fahrzeuge, Drohnen und automatisierte Bewerberauswahl gedacht.",
         "highlights": [
-          "Hybride KI- und Regex-Pipeline zur Erkennung und Neutralisierung von Prompt-Injection-Payloads entwickelt",
-          "Sicherheitsanalyse-Schicht entwickelt, um Modellausgaben vor der Rückgabe an den Nutzer als schädlich, gefährlich oder sicher zu klassifizieren",
-          "System gegen eine Reihe von Eingaben getestet, einschließlich Jailbreaks, Rollenüberschreibungen und Instruction-Smuggling, um die Erkennungsabdeckung zu validieren"
+          "KI und reguläre Ausdrücke kombiniert, um eingeschleuste Prompts zu finden und unschädlich zu machen",
+          "Eine Prüfung ergänzt, die jede KI-Antwort als sicher, schädlich oder gefährlich einstuft, bevor sie angezeigt wird",
+          "Gegen Jailbreaks, Rollenwechsel und eingeschmuggelte Anweisungen getestet"
         ]
       }
     },

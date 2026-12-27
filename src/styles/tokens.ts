@@ -1,58 +1,14 @@
 /** The only file allowed raw values; names say purpose, not appearance, so palettes can change. */
-type Scale<Name extends string> = Readonly<Record<Name, string>>;
-
-export type Tokens = Readonly<{
-  color: Scale<
-    | 'pageBackground'
-    | 'surfaceRaised'
-    | 'border'
-    | 'controlBorder'
-    | 'textDefault'
-    | 'textMuted'
-    | 'accent'
-    | 'accentText'
-    | 'accentTextMuted'
-    | 'highlight'
-  >;
-  font: Scale<'body'>;
-  fontSize: Scale<'name' | 'heading' | 'rowTitle' | 'body' | 'small' | 'tiny'>;
-  fontWeight: Scale<'strong'>;
-  lineHeight: Scale<'heading' | 'body'>;
-  space: Scale<'none' | 'tiny' | 'small' | 'medium' | 'large' | 'huge'>;
-  size: Scale<
-    | 'full'
-    | 'screenHeight'
-    | 'work'
-    | 'profile'
-    | 'article'
-    | 'readingMax'
-    | 'photo'
-    | 'photoNarrow'
-    | 'touchTarget'
-    | 'thumbnailWidth'
-    | 'thumbnailHeight'
-    | 'rowTags'
-    | 'imageColumn'
-    | 'imageHeight'
-  >;
-  radius: Scale<'standard'>;
-  border: Scale<'thin' | 'focus'>;
-  imagePosition: Scale<'faces'>;
-  zIndex: Scale<'overlay'>;
-}>;
-
-export const tokens: Tokens = {
+export default {
   // light-dark() holds a colour for each mode, so one theme covers both.
   color: {
     pageBackground: 'light-dark(#ffffff, #171b19)',
     surfaceRaised: 'light-dark(#edf3f0, #242a27)',
     border: 'light-dark(#d3dcd8, #343c38)',
-    controlBorder: 'light-dark(#6f7d77, #7d8a84)',
     textDefault: 'light-dark(#16201c, #eceeec)',
     textMuted: 'light-dark(#4c5852, #b0b9b4)',
     accent: '#0f4d39',
     accentText: '#ffffff',
-    accentTextMuted: '#cfe0d8',
     highlight: 'light-dark(#0f5c43, #9ccfb8)',
   },
   font: {
@@ -99,6 +55,6 @@ export const tokens: Tokens = {
 };
 
 /** Media queries cannot read CSS variables, so these stay outside the theme. */
-export const media: Scale<'narrow'> = {
+export const media: { narrow: string } = {
   narrow: '(max-width: 1000px)',
 };

@@ -9,7 +9,6 @@ globalStyle('*, *::before, *::after', {
 
 globalStyle('html', {
   colorScheme: 'light dark',
-  scrollbarColor: `${theme.color.controlBorder} ${theme.color.pageBackground}`,
   background: theme.color.pageBackground,
 });
 
@@ -17,7 +16,6 @@ globalStyle('body', {
   color: theme.color.textDefault,
   fontFamily: theme.font.body,
   lineHeight: theme.lineHeight.body,
-  caretColor: theme.color.highlight,
 });
 
 globalStyle('::selection', {
@@ -33,8 +31,6 @@ globalStyle('p, li', { textWrap: 'pretty' });
 globalStyle('ul', { listStyle: '""' });
 
 globalStyle('a', { color: 'inherit' });
-
-globalStyle('a, button, input', { touchAction: 'manipulation' });
 
 globalStyle(':focus-visible', {
   outline: `${theme.border.focus} solid ${theme.color.highlight}`,

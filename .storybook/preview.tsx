@@ -27,6 +27,6 @@ export default {
   parameters: {
     a11y: { test: 'error' },
     pseudo: { rootSelector: 'body' },
-    layout: 'padded',
+    layout: 'fullscreen',
   },
 } satisfies Preview;

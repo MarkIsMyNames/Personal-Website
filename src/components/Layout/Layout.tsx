@@ -13,27 +13,25 @@ export function Layout(): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
   const { id }: { id?: string } = useParams();
   return (
-    <>
-      <div
-        className={styles.layout}
-        data-entry={id}
+    <div
+      className={styles.layout}
+      data-entry={id}
+    >
+      <a
+        className={styles.skipLink}
+        href={`#${MAIN_ID}`}
       >
-        <a
-          className={styles.skipLink}
-          href={`#${MAIN_ID}`}
-        >
-          {t('common.skipToContent')}
-        </a>
-        <Profile />
-        <main
-          id={MAIN_ID}
-          tabIndex={FOCUSABLE_BY_LINK}
-          className={styles.main}
-        >
-          <Outlet />
-        </main>
-      </div>
+        {t('common.skipToContent')}
+      </a>
+      <Profile />
+      <main
+        id={MAIN_ID}
+        tabIndex={FOCUSABLE_BY_LINK}
+        className={styles.main}
+      >
+        <Outlet />
+      </main>
       <ScrollRestoration />
-    </>
+    </div>
   );
 }
