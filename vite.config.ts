@@ -4,6 +4,7 @@ import { createVitestProjects } from '@markcom/web-config/vitest-projects';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import react from '@vitejs/plugin-react';
 import { imagetools } from 'vite-imagetools';
+import type { ConfigEnv, UserConfig } from 'vite';
 import sitemap from 'vite-plugin-sitemap';
 import { defineConfig } from 'vitest/config';
 import { mainPagePath, projectPath, ROOT_ELEMENT_ID, SITE_URL } from './src/config.ts';
@@ -22,12 +23,17 @@ export default defineConfig({
     vanillaExtractPlugin(),
     // Only the thumbnails: the full-size files are already compressed, and would grow.
     imagetools({ include: /\.(?:jpg|png)\?.*format=/ }),
-    sitemap({
-      hostname: SITE_URL,
-      dynamicRoutes: PAGE_PATHS,
-      exclude: ['/'],
-      generateRobotsTxt: false,
-    }),
+    {
+      ...sitemap({
+        hostname: SITE_URL,
+        dynamicRoutes: PAGE_PATHS,
+        exclude: ['/'],
+        generateRobotsTxt: false,
+      }),
+      // It writes into dist whatever is being built, so keep it out of Storybook, the only build with its own folder.
+      apply: ({ build }: UserConfig, { command }: ConfigEnv): boolean =>
+        command === 'build' && build?.outDir === undefined,
+    },
     localeHtmlPlugin({
       locales,
       values: new Map([
