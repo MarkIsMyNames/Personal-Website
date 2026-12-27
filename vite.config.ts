@@ -7,7 +7,7 @@ import { imagetools } from 'vite-imagetools';
 import type { ConfigEnv, UserConfig } from 'vite';
 import sitemap from 'vite-plugin-sitemap';
 import { defineConfig } from 'vitest/config';
-import { mainPagePath, projectPath, ROOT_ELEMENT_ID, SITE_URL } from './src/config.ts';
+import { mainPagePath, projectPath, SITE_URL } from './src/config.ts';
 import { PROFILE_IMAGE, PROJECT_IDS } from './src/content.ts';
 import { locales, type Lang } from './src/i18n/locales.ts';
 import tokens from './src/styles/tokens.ts';
@@ -38,7 +38,6 @@ export default defineConfig({
       locales,
       values: new Map([
         ['themeColor', tokens.color.accent],
-        ['rootElementId', ROOT_ELEMENT_ID],
         ['profileImage', PROFILE_IMAGE],
       ]),
     }),

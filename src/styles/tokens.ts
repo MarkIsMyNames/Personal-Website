@@ -5,12 +5,10 @@ export default {
     pageBackground: 'light-dark(#ffffff, #171b19)',
     surfaceRaised: 'light-dark(#edf3f0, #242a27)',
     border: 'light-dark(#d3dcd8, #343c38)',
-    controlBorder: 'light-dark(#6f7d77, #7d8a84)',
     textDefault: 'light-dark(#16201c, #eceeec)',
     textMuted: 'light-dark(#4c5852, #b0b9b4)',
     accent: '#0f4d39',
     accentText: '#ffffff',
-    accentTextMuted: '#cfe0d8',
     highlight: 'light-dark(#0f5c43, #9ccfb8)',
   },
   font: {

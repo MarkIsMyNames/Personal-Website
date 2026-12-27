@@ -8,7 +8,6 @@ export const heading: string = style({
 /** Takes the text colour around it, so it works on the page and on the green column. */
 export const button: string = style({
   display: 'inline-flex',
-  flexShrink: 0,
   alignItems: 'center',
   gap: theme.space.small,
   minHeight: theme.size.touchTarget,
@@ -21,10 +20,6 @@ export const button: string = style({
   fontSize: theme.fontSize.small,
   fontWeight: theme.fontWeight.strong,
   textDecoration: 'none',
-  whiteSpace: 'nowrap',
   cursor: 'pointer',
-  selectors: {
-    '&:hover': { textDecoration: 'underline' },
-    '&[data-pressed]': { color: theme.color.pageBackground, background: theme.color.textDefault },
-  },
+  selectors: { '&:hover': { textDecoration: 'underline' } },
 });

@@ -46,7 +46,7 @@ The other languages show anything new in English until it is translated; for a n
 | `pnpm test`                  | Unit tests with coverage (Vitest)                                                                      |
 | `pnpm test:e2e`              | Browser tests of the built site (Playwright)                                                           |
 | `pnpm storybook`             | Runs Storybook at http://localhost:6006                                                                |
-| `pnpm test:a11y`             | Accessibility check of every story and hovered control, in light and dark (axe)                        |
+| `pnpm test:a11y`             | Accessibility check of every story, in light and dark (axe)                                            |
 | `pnpm build-storybook`       | Builds Storybook, which the browser and screenshot tests need                                          |
 | `pnpm test:visual`           | Compares every story with its picture in `visual/`, in light and dark (Playwright); matches only on CI |
 | `pnpm lint`                  | Code and security rules (ESLint)                                                                       |

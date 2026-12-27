@@ -8,17 +8,14 @@ import type { i18n as I18next } from 'i18next';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
-import { ROOT_ELEMENT_ID } from './config';
 import { locales } from './i18n/locales';
 import { pages } from './pages';
 import { Layout } from './components/Layout/Layout';
 
-const ROOT_PATH: string = '/';
-
 const i18n: I18next = await createI18n(locales);
-const rootElement: HTMLElement | null = document.getElementById(ROOT_ELEMENT_ID);
+const rootElement: HTMLElement | null = document.getElementById('root');
 if (rootElement === null) {
-  throw new Error(`index.html has no #${ROOT_ELEMENT_ID} element`);
+  throw new Error('index.html has no #root element');
 }
 createRoot(rootElement).render(
   <StrictMode>
@@ -28,7 +25,7 @@ createRoot(rootElement).render(
           languageRoutes({
             locales,
             i18n,
-            rootPath: ROOT_PATH,
+            rootPath: '/',
             preferredLanguages: (): readonly string[] => navigator.languages,
             documentElement: document.documentElement,
             layout: null,

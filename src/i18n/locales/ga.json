@@ -11,7 +11,6 @@
       "title": "Innealtóir Bogearraí",
       "bio": "Mac léinn Immersive Software Engineering a bhfuil spéis aige sa mhatamaitic, san AI agus i ndearadh algartam. Lasmuigh den chódú: ficheall, rothaíocht agus boghdóireacht.",
       "university": "Ollscoil Luimnigh",
-      "photo": "{{name}}, {{title}}",
       "education": "{{university}} • Aicme {{year}}",
       "email": "Ríomhphost",
       "skills": "Scileanna Teicniúla"

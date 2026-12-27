@@ -11,7 +11,6 @@
       "title": "Ingeniero de Software",
       "bio": "Estudiante de Immersive Software Engineering, interesado en las matemáticas, la IA y el diseño de algoritmos. Fuera del código: ajedrez, ciclismo y tiro con arco.",
       "university": "Universidad de Limerick",
-      "photo": "{{name}}, {{title}}",
       "education": "{{university}} • Promoción {{year}}",
       "email": "Correo",
       "skills": "Habilidades Técnicas"
