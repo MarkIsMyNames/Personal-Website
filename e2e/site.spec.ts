@@ -27,6 +27,11 @@ test('the text and description are in the language of the address', async ({ pag
   );
 });
 
+test("an unknown page opens its language's front page", async ({ page }) => {
+  await page.goto('/de/unknown/page');
+  await expect(page).toHaveURL('/de');
+});
+
 test('the head links to every language', async ({ page }) => {
   await page.goto('/en');
   const links = page.locator('link[rel="alternate"]');

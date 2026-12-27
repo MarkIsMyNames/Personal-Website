@@ -1,10 +1,6 @@
 import type { IconType } from 'react-icons';
-import de from './i18n/locales/de.json' with { type: 'json' };
 import en from './i18n/locales/en.json' with { type: 'json' };
-import es from './i18n/locales/es.json' with { type: 'json' };
-import fr from './i18n/locales/fr.json' with { type: 'json' };
-import ga from './i18n/locales/ga.json' with { type: 'json' };
-import type { Lang } from './i18n/locales';
+import { translations } from './i18n/locales.ts';
 import { iconNamed } from './icons.ts';
 
 type Texts = Readonly<Record<string, string>>;
@@ -47,14 +43,6 @@ export type Content = Readonly<{ skills: readonly Skill[]; projects: readonly Pr
 
 const NO_TRANSLATION: Translation = { projects: {}, terms: {} };
 
-const TRANSLATIONS: Readonly<Record<Lang, Translation>> = {
-  en: NO_TRANSLATION,
-  fr: fr.content,
-  de: de.content,
-  es: es.content,
-  ga: ga.content,
-};
-
 function valueOf<Value>(values: Readonly<Record<string, Value>>, key: string): Value | undefined {
   return new Map(Object.entries(values)).get(key);
 }
@@ -91,7 +79,10 @@ export function translateContent(english: EnglishContent, translation: Translati
 }
 
 export function contentIn(lang: string): Content {
-  return translateContent(en.content, valueOf(TRANSLATIONS, lang) ?? NO_TRANSLATION);
+  return translateContent(
+    en.content,
+    valueOf<Readonly<{ content: Translation }>>(translations, lang)?.content ?? NO_TRANSLATION,
+  );
 }
 
 function toPublicPath(file: string): string {

@@ -22,7 +22,6 @@ export function Home(): ReactElement {
   const { t, i18n }: { t: TFunction; i18n: I18next } = useTranslation();
   const { skills, projects }: Content = contentIn(i18n.language);
   useHead({
-    title: t('profile.name'),
     meta: [{ name: 'description', content: t('profile.bio') }],
     link: [
       ...locales.langs.map((lang: Lang): AlternateLink => alternateLink(lang, lang)),
