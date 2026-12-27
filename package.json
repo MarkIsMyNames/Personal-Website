@@ -66,5 +66,10 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.0"
   },
-  "prettier": "@markcom/web-config/prettier"
+  "prettier": "@markcom/web-config/prettier",
+  "knip": {
+    "ignoreDependencies": [
+      "@tsconfig/strictest"
+    ]
+  }
 }
