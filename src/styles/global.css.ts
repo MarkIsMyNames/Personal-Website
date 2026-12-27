@@ -1,6 +1,5 @@
 import { globalStyle } from '@vanilla-extract/css';
 import { theme } from './theme.css';
-import { colorSchemes } from './tokens';
 
 globalStyle('*, *::before, *::after', {
   boxSizing: 'border-box',
@@ -9,14 +8,10 @@ globalStyle('*, *::before, *::after', {
 });
 
 globalStyle('html', {
-  colorScheme: colorSchemes.device,
+  colorScheme: 'light dark',
   scrollbarColor: `${theme.color.controlBorder} ${theme.color.pageBackground}`,
   background: theme.color.pageBackground,
 });
-
-// Set by src/colorScheme.ts once a visitor has chosen.
-globalStyle('html[data-color-scheme="light"]', { colorScheme: colorSchemes.light });
-globalStyle('html[data-color-scheme="dark"]', { colorScheme: colorSchemes.dark });
 
 globalStyle('body', {
   color: theme.color.textDefault,

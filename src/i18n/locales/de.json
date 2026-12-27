@@ -14,8 +14,6 @@
       "photo": "{{name}}, {{title}}",
       "education": "{{university}} • Abschlussjahrgang {{year}}",
       "email": "E-Mail",
-      "lightMode": "Hell",
-      "darkMode": "Dunkel",
       "skills": "Technische Fähigkeiten"
     },
     "work": {

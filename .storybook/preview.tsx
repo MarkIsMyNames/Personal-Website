@@ -1,5 +1,7 @@
 import '@fontsource-variable/schibsted-grotesk';
 import '../src/styles/global.css';
+import { DOCS_RENDERED } from 'storybook/internal/core-events';
+import { addons } from 'storybook/preview-api';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import type { i18n as I18next } from 'i18next';
 import type { ReactElement } from 'react';
@@ -11,6 +13,10 @@ import { locales } from '../src/i18n/locales';
 const i18n: I18next = await createI18n(locales);
 
 export default {
+  // Vitest never announces a rendered story, which is what the hover add-on waits for.
+  beforeEach: (): void => {
+    addons.getChannel().emit(DOCS_RENDERED);
+  },
   decorators: [
     (Story: Parameters<Decorator>[0]): ReactElement => (
       <I18nextProvider i18n={i18n}>
@@ -20,6 +26,7 @@ export default {
   ],
   parameters: {
     a11y: { test: 'error' },
+    pseudo: { rootSelector: 'body' },
     layout: 'padded',
   },
 } satisfies Preview;

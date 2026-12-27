@@ -17,7 +17,7 @@ pnpm install
 pnpm start
 ```
 
-Each language has its own address, such as `/en` or `/ga`; `/` opens the browser's language.
+Each language and colour mode has its own address, such as `/en/light` or `/ga/dark`; `/` opens the browser's.
 
 ## Adding content
 
@@ -38,21 +38,21 @@ The other languages show anything new in English until it is translated; for a n
 
 ## Commands
 
-| Command                      | What it does                                                              |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| `pre-commit install`         | Installs the hook that runs every check before each commit                |
-| `pnpm start`                 | Runs the site at http://localhost:5173                                    |
-| `pnpm build`                 | Checks the types and builds the site into `dist/`                         |
-| `pnpm test`                  | Unit tests with coverage (Vitest)                                         |
-| `pnpm build-storybook`       | Builds Storybook, which the browser and screenshot tests need             |
-| `pnpm test:e2e`              | Browser tests of the built site (Playwright)                              |
-| `pnpm storybook`             | Runs Storybook at http://localhost:6006                                   |
-| `pnpm test:a11y`             | Accessibility check of every story (axe)                                  |
-| `pnpm test:visual`           | Compares every story with its screenshot in `visual/`; matches only on CI |
-| `pnpm lint`                  | Code and security rules (ESLint)                                          |
-| `pnpm format`                | Formats every file (Prettier)                                             |
-| `pnpm check:typescript-only` | Fails on JavaScript files                                                 |
-| `pnpm check:unused`          | Finds unused files, exports and packages (Knip)                           |
-| `pnpm run audit`             | Dependency audit                                                          |
+| Command                      | What it does                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `pre-commit install`         | Installs the hook that runs every check before each commit                                             |
+| `pnpm start`                 | Runs the site at http://localhost:5173                                                                 |
+| `pnpm build`                 | Checks the types and builds the site into `dist/`                                                      |
+| `pnpm test`                  | Unit tests with coverage (Vitest)                                                                      |
+| `pnpm test:e2e`              | Browser tests of the built site (Playwright)                                                           |
+| `pnpm storybook`             | Runs Storybook at http://localhost:6006                                                                |
+| `pnpm test:a11y`             | Accessibility check of every story and hovered control, in light and dark (axe)                        |
+| `pnpm build-storybook`       | Builds Storybook, which the browser and screenshot tests need                                          |
+| `pnpm test:visual`           | Compares every story with its picture in `visual/`, in light and dark (Playwright); matches only on CI |
+| `pnpm lint`                  | Code and security rules (ESLint)                                                                       |
+| `pnpm format`                | Formats every file (Prettier)                                                                          |
+| `pnpm check:typescript-only` | Fails on JavaScript files                                                                              |
+| `pnpm check:unused`          | Finds unused files, exports and packages (Knip)                                                        |
+| `pnpm run audit`             | Dependency audit                                                                                       |
 
 `pnpm exec playwright install chromium` downloads the browser the browser and accessibility tests need.

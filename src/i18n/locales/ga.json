@@ -14,8 +14,6 @@
       "photo": "{{name}}, {{title}}",
       "education": "{{university}} • Aicme {{year}}",
       "email": "Ríomhphost",
-      "lightMode": "Geal",
-      "darkMode": "Dorcha",
       "skills": "Scileanna Teicniúla"
     },
     "work": {

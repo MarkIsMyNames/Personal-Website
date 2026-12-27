@@ -1,7 +1,5 @@
-import { testPageAccessibility } from '@markcom/web-config/page-accessibility';
 import { expect, test, type Page } from '@playwright/test';
 import { PROJECT_IDS } from '../src/content';
-import { locales } from '../src/i18n/locales';
 import en from '../src/i18n/locales/en.json' with { type: 'json' };
 import fr from '../src/i18n/locales/fr.json' with { type: 'json' };
 
@@ -10,45 +8,29 @@ const { nasaSpaceApps } = en.content.projects;
 
 const rows = (page: Page) => page.getByRole('heading', { level: 3 });
 
-testPageAccessibility([
-  ...locales.langs.map((lang) => `/${lang}`),
-  ...PROJECT_IDS.map((id) => `/en/work/${id}`),
-]);
-
-test.describe('in dark mode', () => {
-  test.use({ colorScheme: 'dark' });
-  testPageAccessibility(['/en', '/en/work/nasaSpaceApps']);
-});
-
-test('the colours follow the device until the visitor switches, which a refresh keeps', async ({
-  page,
-}) => {
-  const background = () =>
-    page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/en');
-  const light = await background();
+test('a browser in dark mode gets the dark page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  const dark = await background();
-  expect(dark).not.toBe(light);
-  await page.getByRole('button', { name: en.text.profile.lightMode }).click();
-  expect(await background()).toBe(light);
-  await page.reload();
-  await expect(page.getByRole('button', { name: en.text.profile.darkMode })).toBeVisible();
-  expect(await background()).toBe(light);
+  await page.goto('/en/work/intercom');
+  await expect(page).toHaveURL('/en/dark/work/intercom');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
 });
 
 test('text, title and description are in the language of the address', async ({ page }) => {
-  await page.goto('/fr/work/intercom');
+  await page.goto('/fr/dark/work/intercom');
   await expect(page.getByRole('link', { name: fr.text.project.back })).toBeVisible();
   await expect(page).toHaveTitle(/Intercom/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     fr.content.projects.intercom.description,
   );
+  // The light page is the main one, or search engines would see two copies.
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/fr\/light\/work\/intercom$/,
+  );
   await expect(page.locator('link[hreflang="ga"]')).toHaveAttribute(
     'href',
-    /\/ga\/work\/intercom$/,
+    /\/ga\/light\/work\/intercom$/,
   );
 });
 

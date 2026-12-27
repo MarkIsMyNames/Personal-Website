@@ -102,13 +102,3 @@ export const tokens: Tokens = {
 export const media: Scale<'narrow'> = {
   narrow: '(max-width: 1000px)',
 };
-
-/**
- * Outside the theme because the build adapts light-dark() for older browsers only where it can
- * read these values, not through a CSS variable.
- */
-export const colorSchemes: Scale<'device' | 'light' | 'dark'> = {
-  device: 'light dark',
-  light: 'light',
-  dark: 'dark',
-};
