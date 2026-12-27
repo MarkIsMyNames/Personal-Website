@@ -5,6 +5,14 @@ import { media } from '../../styles/tokens';
 /** On an entry's page a narrow screen keeps only the introduction. */
 const ON_NARROW_ENTRY: string = '[data-entry] &';
 
+/** As tall as the page, while the profile inside it stays on the screen. */
+export const column: string = style({
+  alignSelf: 'stretch',
+  color: theme.color.accentText,
+  background: theme.color.accent,
+  '@media': { [media.narrow]: { display: 'contents' } },
+});
+
 export const profile: string = style({
   position: 'sticky',
   top: theme.space.none,
@@ -13,11 +21,9 @@ export const profile: string = style({
   justifyContent: 'end',
   alignContent: 'start',
   gap: theme.space.medium,
-  height: theme.size.screenHeight,
+  maxHeight: theme.size.screenHeight,
   paddingInline: theme.space.huge,
   paddingBlock: theme.space.large,
-  color: theme.color.accentText,
-  background: theme.color.accent,
   overflowY: 'auto',
   scrollbarWidth: 'thin',
   scrollbarColor: `${theme.color.accentTextMuted} transparent`,

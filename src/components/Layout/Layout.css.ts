@@ -8,9 +8,11 @@ export const layout: string = style({
   // The column's colour reaches the left edge while both columns stay centred on wide screens.
   gridTemplateColumns: `minmax(${theme.size.profile}, calc(50vw - ${theme.size.page} / 2 + ${theme.size.profile})) minmax(0, 1fr)`,
   alignItems: 'start',
+  minHeight: theme.size.screenHeight,
   '@media': {
     [media.narrow]: {
       gridTemplateColumns: 'minmax(0, 1fr)',
+      alignContent: 'start',
     },
   },
 });
