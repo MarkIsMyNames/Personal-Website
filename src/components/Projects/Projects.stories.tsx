@@ -1,39 +1,25 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { contentIn } from '../../content';
 import { Projects } from './Projects';
-import { defaultLocale } from '../../i18n/localeConfig';
-import { SINGLE_ITEM_COUNT } from '../../config';
-import { AriaRole, TestErrorMessage } from '../../types';
 
-const allProjects = defaultLocale.projectsData;
+const { projects } = contentIn('en');
 
-const multiImageProject = allProjects.find((p) => p.images.length > SINGLE_ITEM_COUNT);
-if (!multiImageProject) {
-  throw new Error(TestErrorMessage.NoMultiImageProject);
-}
+const meta: Meta<typeof Projects> = { component: Projects };
+export default meta;
 
-const singleImageProject = allProjects.find((p) => p.images.length === SINGLE_ITEM_COUNT);
-if (!singleImageProject) {
-  throw new Error(TestErrorMessage.NoSingleImageProject);
-}
-
-export default { component: Projects } satisfies Meta<typeof Projects>;
-type Story = StoryObj<typeof Projects>;
-
-export const SingleImageProject: Story = {
-  args: { projects: [singleImageProject] },
-};
-
-export const MultiImageProject: Story = {
-  args: { projects: [multiImageProject] },
-};
-
-export const EmptyProjects: Story = {
-  args: { projects: [] },
-};
-
-export const HoverProjectImage: Story = {
-  args: { projects: allProjects },
-  parameters: {
-    pseudo: { hover: `[role="${AriaRole.Button}"]` },
+export const SingleImage: StoryObj<typeof Projects> = {
+  args: {
+    projects: projects.filter(({ images }) => images.length === 1).slice(0, 1),
   },
+};
+
+export const SeveralImages: StoryObj<typeof Projects> = {
+  args: {
+    projects: projects.filter(({ images }) => images.length > 1).slice(0, 1),
+  },
+};
+
+export const ImagesHovered: StoryObj<typeof Projects> = {
+  ...SeveralImages,
+  parameters: { pseudo: { hover: 'button' } },
 };

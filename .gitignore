@@ -1,31 +1,23 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+.env
+.env.*
 
-# testing
-/coverage
-/test-results
-/playwright-report
+*.log
 
-# production
-/build
-/storybook-static
+coverage/
 
-# misc
+dist/
+
+.claude/
+docs/
+
+.idea/
+
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+Thumbs.db
 
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Jetbrains
-/.idea
-
-# Claude
-/.claude
-/docs
+node_modules/
+*.tsbuildinfo
+storybook-static/
+.storybook/storybook.lock
+test-results/
+playwright-report/

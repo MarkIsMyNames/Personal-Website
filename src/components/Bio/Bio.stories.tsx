@@ -1,12 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bio } from './Bio';
-import { defaultLocale } from '../../i18n/localeConfig';
 
-export default { component: Bio } satisfies Meta<typeof Bio>;
-type Story = StoryObj<typeof Bio>;
+const meta: Meta<typeof Bio> = { component: Bio };
+export default meta;
 
-export const Default: Story = {
-  args: {
-    profile: defaultLocale.profile,
-  },
-};
+export const Default: StoryObj<typeof Bio> = {};

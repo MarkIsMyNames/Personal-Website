@@ -1,0 +1,11 @@
+# 7 days in minutes: bad releases get pulled before pnpm installs them.
+minimumReleaseAge: 10080
+overrides:
+  glob: ^15.0.9
+  css-what: ^8.1.0
+# esbuild's postinstall only re-checks the binary its platform package ships.
+allowBuilds:
+  esbuild: false
+# Own packages from markcom: a fresh release is usable at once.
+minimumReleaseAgeExclude:
+  - '@markcom/*'

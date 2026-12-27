@@ -1,55 +1,48 @@
-import { Fragment } from 'react';
-import { AriaRole, FetchPriority, type Profile } from '../../types';
-import {
-  BioSection,
-  BioContent,
-  ProfileImage,
-  BioTitle,
-  BioSubtitle,
-  BioText,
-  BioEducation,
-} from './Bio.styles';
+import type { TFunction } from 'i18next';
+import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BIO_SENTENCE_DELIMITER, DISPLAY_INDEX_OFFSET } from '../../config';
+import { SectionId } from '../../config';
+import { PROFILE_IMAGE, profile } from '../../content';
+import * as styles from './Bio.css';
 
-type BioProps = {
-  profile: Profile;
-};
+const SENTENCE_END: RegExp = /(?<=\.) /;
 
-export function Bio({ profile }: BioProps) {
-  const { t } = useTranslation();
-  const bioSentences = profile.bio.split(BIO_SENTENCE_DELIMITER).filter(Boolean);
+export function Bio(): ReactElement {
+  const { t }: { t: TFunction } = useTranslation();
+  const sentences: string[] = t('profile.bio').split(SENTENCE_END);
 
   return (
-    <BioSection
+    <section
+      id={SectionId.About}
+      className={styles.section}
       aria-label={t('common.ariaLabels.section', { title: t('navigation.sections.about') })}
     >
-      <BioContent>
-        <ProfileImage
-          src={profile.image}
-          alt={t('bio.ariaLabels.image', { name: profile.name, title: profile.title })}
-          fetchPriority={FetchPriority.High}
+      <div className={styles.content}>
+        <img
+          className={styles.photo}
+          src={PROFILE_IMAGE}
+          alt={t('bio.ariaLabels.image', { name: t('profile.name'), title: t('profile.title') })}
+          fetchPriority="high"
         />
-        <BioTitle>{profile.name}</BioTitle>
-        <BioSubtitle>{profile.title}</BioSubtitle>
-        <BioText
-          role={AriaRole.Article}
-          aria-label={t('bio.ariaLabels.biography')}
-        >
-          {bioSentences.map((sentence, index) => (
-            <Fragment key={sentence}>
+        <h1 className={styles.name}>{t('profile.name')}</h1>
+        <h2 className={styles.title}>{t('profile.title')}</h2>
+        <p className={styles.text}>
+          {sentences.map((sentence: string): ReactElement => (
+            <span
+              key={sentence}
+              className={styles.sentence}
+            >
               {sentence}
-              {index < bioSentences.length - DISPLAY_INDEX_OFFSET && <br />}
-            </Fragment>
+            </span>
           ))}
-        </BioText>
-        <BioEducation aria-label={t('bio.ariaLabels.education')}>
+        </p>
+        <p className={styles.education}>
           {t('bio.education', {
-            university: profile.university,
+            university: t('profile.university'),
             year: profile.graduationYear,
           })}
-        </BioEducation>
-      </BioContent>
-    </BioSection>
+        </p>
+      </div>
+    </section>
   );
 }

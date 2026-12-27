@@ -1,83 +1,57 @@
 # Personal Website
 
-Portfolio website for Mark Drohan — skills, projects, and experience. Fully internationalised with five languages.
+Mark Drohan's portfolio: his skills, projects and experience, in English, French, German, Spanish and Irish. It runs at https://markdrohan.vercel.app, which Vercel updates from `main`.
 
-**Live site:** https://markdrohan.vercel.app
+## Requirements
 
-## Tech Stack
+- Node.js 24 or later
+- pnpm 12 or later
+- pre-commit 4 or later and Semgrep, for the commit checks
 
-| Layer | Technology |
-|-------|-----------|
-| UI | React 19 + TypeScript (strict mode) |
-| Styling | styled-components 6 |
-| i18n | react-i18next (en, fr, de, es, ga) |
-| Build | Vite 7 |
-| Tests | Vitest 4, Playwright, Storybook 10 |
-| Deployment | Vercel (auto-deploy on push to `main`) |
+## Quick start
 
-## Quick Start
-
-```bash
-npm install
-npm start        # Dev server at http://localhost:5173
+```sh
+git clone https://github.com/MarkIsMyNames/Personal-Website.git
+cd Personal-Website
+pnpm install
+pnpm start
 ```
+
+Each language has its own address, such as `/en` or `/ga`; `/` opens the browser's language.
+
+## Adding content
+
+Everything is under `content` in `src/i18n/locales/en.json`, in the order the site shows it:
+
+| To add      | Change in `en.json`                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| A skill     | A line in `skills` with its name and [react-icons](https://react-icons.github.io/react-icons/) icon |
+| A project   | A block in `projects`                                                                               |
+| A highlight | A line in the project's `highlights`                                                                |
+| A tag       | Its name in the project's `tags`                                                                    |
+| An image    | Its file name in the project's `images`, once it is in `public/`                                    |
+
+An icon the site hasn't used before also needs adding to `src/icons.ts`; the tests name it if it is missing.
+
+The other languages show anything new in English until it is translated; for a new highlight, that is all of the project's highlights. To translate, add a project's text to `projects` in their file under the same name, and skills and tags to `terms`. The words around the content, under `text`, must be in every language.
 
 ## Commands
 
-### Development
-| Command | Purpose |
-|---------|---------|
-| `npm start` | Dev server (port 5173) |
-| `npm run build` | Production build to `build/` |
-| `npm run preview` | Preview production build |
-| `npm run storybook` | Storybook dev server (port 6006) |
+| Command                      | What it does                                                              |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `pre-commit install`         | Installs the hook that runs every check before each commit                |
+| `pnpm start`                 | Runs the site at http://localhost:5173                                    |
+| `pnpm build`                 | Checks the types and builds the site into `dist/`                         |
+| `pnpm test`                  | Unit tests with coverage (Vitest)                                         |
+| `pnpm build-storybook`       | Builds Storybook, which the browser and screenshot tests need             |
+| `pnpm test:e2e`              | Browser tests of the built site (Playwright)                              |
+| `pnpm storybook`             | Runs Storybook at http://localhost:6006                                   |
+| `pnpm test:a11y`             | Accessibility check of every story (axe)                                  |
+| `pnpm test:visual`           | Compares every story with its screenshot in `visual/`; matches only on CI |
+| `pnpm lint`                  | Code and security rules (ESLint)                                          |
+| `pnpm format`                | Formats every file (Prettier)                                             |
+| `pnpm check:typescript-only` | Fails on JavaScript files                                                 |
+| `pnpm check:unused`          | Finds unused files, exports and packages (Knip)                           |
+| `pnpm run audit`             | Dependency audit                                                          |
 
-### Testing
-| Command | Purpose |
-|---------|---------|
-| `npm test` | Unit tests (Vitest) |
-| `npm run test:watch` | Unit tests in watch mode |
-| `npm run test:ui` | Unit tests with browser UI |
-| `npm run test-storybook` | Storybook a11y tests (Vitest) |
-| `npm run test:storybook-visual` | Visual regression tests (see below) |
-| `npm run test:e2e` | End-to-end tests (Playwright) |
-
-### Code Quality
-| Command | Purpose |
-|---------|---------|
-| `npm run lint` | ESLint check |
-| `npm run lint:fix` | ESLint auto-fix |
-| `npm run format` | Prettier auto-format |
-| `npm run format:check` | Prettier check (used in CI) |
-
-### Before merging a PR
-
-All four checks must pass:
-
-```bash
-npm test && npm run format:check && npm run lint && npm run build
-```
-
-## Visual Regression Tests
-
-The visual regression tests (`npm run test:storybook-visual`) start Storybook, render every story in isolation, and compare the output pixel-by-pixel against baseline screenshots stored in `storybook-tests/__snapshots__/`.
-
-**The baseline is the current `main` branch.** Tests fail if any story's visual output differs from its baseline.
-
-### Approving visual changes
-
-When you intentionally change a component's appearance, the PR visual test will fail. Review the diff images uploaded as artifacts in the failing CI run. If the change looks correct, merge the PR — the **Update Visual Baselines** workflow runs automatically on merge and commits updated baselines for the next PR.
-
-### How diffs are reported
-
-When a test fails, Playwright writes three images to `test-results/`:
-
-- `*-expected.png` — the stored baseline
-- `*-actual.png` — what was rendered
-- `*-diff.png` — highlighted pixel differences
-
-Open the diff image to see exactly what changed before deciding whether to approve.
-
-## Deployment
-
-Vercel auto-deploys on push to `main`. No manual steps needed.
+`pnpm exec playwright install chromium` downloads the browser the browser and accessibility tests need.

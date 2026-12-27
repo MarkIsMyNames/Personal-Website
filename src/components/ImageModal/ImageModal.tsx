@@ -1,31 +1,30 @@
-import { useEffect, useRef } from 'react';
+import { Dialog } from '@base-ui/react/dialog';
+import type { TFunction } from 'i18next';
 import {
-  ModalOverlay,
-  ModalImage,
-  CloseButton,
-  NavigationButtonLeft,
-  NavigationButtonRight,
-} from './ImageModal.styles';
-import { AriaRole, DomEvent, KeyboardKey, OverflowValue } from '../../types';
+  useRef,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactElement,
+  type RefObject,
+} from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  SWIPE_THRESHOLD_PX,
-  FIRST_INDEX,
-  NO_MOVEMENT,
-  CLOSE_SYMBOL,
-  PREV_SYMBOL,
-  NEXT_SYMBOL,
-} from '../../config';
+import * as styles from './ImageModal.css';
 
-type ImageModalProps = {
+const SWIPE_THRESHOLD_PX: number = 50;
+const CLOSE_SYMBOL: string = '✕';
+const PREVIOUS_SYMBOL: string = '‹';
+const NEXT_SYMBOL: string = '›';
+
+type ImageModalProps = Readonly<{
   imageUrl: string;
   altText: string;
   onClose: () => void;
-  onPrevious: () => void;
-  onNext: () => void;
-  hasPrevious: boolean;
-  hasNext: boolean;
-};
+  /** Null on the first image. */
+  onPrevious: (() => void) | null;
+  /** Null on the last image. */
+  onNext: (() => void) | null;
+}>;
 
 export function ImageModal({
   imageUrl,
@@ -33,94 +32,86 @@ export function ImageModal({
   onClose,
   onPrevious,
   onNext,
-  hasPrevious,
-  hasNext,
-}: ImageModalProps) {
-  const { t } = useTranslation();
-  const pointerStartXRef = useRef(FIRST_INDEX);
+}: ImageModalProps): ReactElement {
+  const { t }: { t: TFunction } = useTranslation();
+  const swipeStartXRef: RefObject<number> = useRef(0);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === KeyboardKey.Escape) {
-        onClose();
-      } else if (e.key === KeyboardKey.ArrowLeft && hasPrevious) {
-        onPrevious();
-      } else if (e.key === KeyboardKey.ArrowRight && hasNext) {
-        onNext();
-      }
+  function handleKey(event: KeyboardEvent): void {
+    if (event.key === 'ArrowLeft') {
+      onPrevious?.();
+    } else if (event.key === 'ArrowRight') {
+      onNext?.();
+    }
+  }
+
+  function endSwipe(event: PointerEvent): void {
+    const movedX: number = event.clientX - swipeStartXRef.current;
+    if (movedX <= -SWIPE_THRESHOLD_PX) {
+      onNext?.();
+    } else if (movedX >= SWIPE_THRESHOLD_PX) {
+      onPrevious?.();
+    }
+  }
+
+  /** A click anywhere but on a button closes the image. */
+  function clickOnly(action: () => void): (event: MouseEvent) => void {
+    return (event: MouseEvent): void => {
+      event.stopPropagation();
+      action();
     };
-
-    const handlePointerDown = (e: PointerEvent): void => {
-      pointerStartXRef.current = e.clientX;
-    };
-
-    const handlePointerUp = (e: PointerEvent): void => {
-      const deltaX = pointerStartXRef.current - e.clientX;
-      if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX) {
-        return;
-      }
-      if (deltaX > NO_MOVEMENT && hasNext) {
-        onNext();
-      } else if (deltaX < NO_MOVEMENT && hasPrevious) {
-        onPrevious();
-      }
-    };
-
-    document.addEventListener(DomEvent.KeyDown, handleKeyDown);
-    document.addEventListener(DomEvent.PointerDown, handlePointerDown, { passive: true });
-    document.addEventListener(DomEvent.PointerUp, handlePointerUp);
-    document.body.style.overflow = OverflowValue.Locked;
-
-    return () => {
-      document.removeEventListener(DomEvent.KeyDown, handleKeyDown);
-      document.removeEventListener(DomEvent.PointerDown, handlePointerDown);
-      document.removeEventListener(DomEvent.PointerUp, handlePointerUp);
-      document.body.style.overflow = OverflowValue.Restored;
-    };
-  }, [onClose, onPrevious, onNext, hasPrevious, hasNext]);
+  }
 
   return (
-    <ModalOverlay
-      onClick={onClose}
-      role={AriaRole.Dialog}
-      aria-modal
-      aria-label={t('imageModal.ariaLabels.modal')}
+    <Dialog.Root
+      open
+      onOpenChange={onClose}
     >
-      <CloseButton
-        onClick={(e) => {
-          e.stopPropagation();
-          onClose();
-        }}
-        aria-label={t('imageModal.ariaLabels.close')}
-      >
-        {CLOSE_SYMBOL}
-      </CloseButton>
-      {hasPrevious && (
-        <NavigationButtonLeft
-          onClick={(e) => {
-            e.stopPropagation();
-            onPrevious();
+      <Dialog.Portal>
+        <Dialog.Popup
+          className={styles.overlay}
+          aria-label={t('imageModal.ariaLabels.modal')}
+          onClick={onClose}
+          onKeyDown={handleKey}
+          onPointerDown={(event: PointerEvent): void => {
+            swipeStartXRef.current = event.clientX;
           }}
-          aria-label={t('imageModal.ariaLabels.previous')}
+          onPointerUp={endSwipe}
         >
-          {PREV_SYMBOL}
-        </NavigationButtonLeft>
-      )}
-      {hasNext && (
-        <NavigationButtonRight
-          onClick={(e) => {
-            e.stopPropagation();
-            onNext();
-          }}
-          aria-label={t('imageModal.ariaLabels.next')}
-        >
-          {NEXT_SYMBOL}
-        </NavigationButtonRight>
-      )}
-      <ModalImage
-        src={imageUrl}
-        alt={altText}
-      />
-    </ModalOverlay>
+          <button
+            type="button"
+            className={styles.close}
+            aria-label={t('imageModal.ariaLabels.close')}
+            onClick={clickOnly(onClose)}
+          >
+            {CLOSE_SYMBOL}
+          </button>
+          {onPrevious === null ? null : (
+            <button
+              type="button"
+              className={styles.previous}
+              aria-label={t('imageModal.ariaLabels.previous')}
+              onClick={clickOnly(onPrevious)}
+            >
+              {PREVIOUS_SYMBOL}
+            </button>
+          )}
+          {onNext === null ? null : (
+            <button
+              type="button"
+              className={styles.next}
+              aria-label={t('imageModal.ariaLabels.next')}
+              onClick={clickOnly(onNext)}
+            >
+              {NEXT_SYMBOL}
+            </button>
+          )}
+          <img
+            className={styles.image}
+            src={imageUrl}
+            alt={altText}
+          />
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
