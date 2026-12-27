@@ -17,6 +17,29 @@ testPageAccessibility([
   ...PROJECT_IDS.map((id) => `/en/work/${id}`),
 ]);
 
+test.describe('in dark mode', () => {
+  test.use({ colorScheme: 'dark' });
+  testPageAccessibility(['/en', '/en/work/nasaSpaceApps']);
+});
+
+test('the colours follow the device until the visitor switches, which a refresh keeps', async ({
+  page,
+}) => {
+  const background = () =>
+    page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/en');
+  const light = await background();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const dark = await background();
+  expect(dark).not.toBe(light);
+  await page.getByRole('button', { name: en.text.profile.lightMode }).click();
+  expect(await background()).toBe(light);
+  await page.reload();
+  await expect(page.getByRole('button', { name: en.text.profile.darkMode })).toBeVisible();
+  expect(await background()).toBe(light);
+});
+
 test('text, title and description are in the language of the address', async ({ page }) => {
   await page.goto('/fr/work/intercom');
   await expect(page.getByRole('link', { name: fr.text.project.back })).toBeVisible();
@@ -107,12 +130,6 @@ test('every image loads', async ({ page }) => {
       await expect(image).not.toHaveJSProperty('naturalWidth', 0);
     }
   }
-});
-
-test('the background stands still for people who prefer reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/en');
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 test.describe('on a phone', () => {

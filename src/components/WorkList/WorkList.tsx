@@ -89,7 +89,7 @@ export function WorkList(): ReactElement {
               <Toggle
                 key={id}
                 value={id}
-                className={button}
+                className={styles.group}
               >
                 {name}
               </Toggle>
@@ -117,7 +117,7 @@ export function WorkList(): ReactElement {
             {t('work.clear')}
           </button>
         </div>
-      : <ul className={styles.list}>
+      : <ul>
           {shown.map((project: Project): ReactElement => (
             <li key={project.id}>
               <Link

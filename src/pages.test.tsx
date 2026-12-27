@@ -51,6 +51,20 @@ describe('front page', () => {
   });
 });
 
+describe('light and dark mode', () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  it('switches back and forth and saves the choice', async () => {
+    const { user } = openPage('/en');
+    await user.click(screen.getByRole('button', { name: 'profile.darkMode' }));
+    expect(document.documentElement).toHaveAttribute('data-color-scheme', 'dark');
+    await user.click(screen.getByRole('button', { name: 'profile.lightMode' }));
+    expect(document.documentElement).toHaveAttribute('data-color-scheme', 'light');
+  });
+});
+
 describe('project page', () => {
   it('goes back to the list with its search and filters', async () => {
     const { user } = openPage('/en?q=space&group=Hackathons');

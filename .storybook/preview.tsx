@@ -1,4 +1,4 @@
-import '@fontsource-variable/inter';
+import '@fontsource-variable/schibsted-grotesk';
 import '../src/styles/global.css';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import type { i18n as I18next } from 'i18next';

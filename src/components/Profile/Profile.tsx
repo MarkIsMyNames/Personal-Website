@@ -1,7 +1,8 @@
 import type { TFunction } from 'i18next';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaEnvelope, FaGithub } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaMoon, FaSun } from 'react-icons/fa';
+import { ColorScheme, switchColorScheme, useColorScheme } from '../../colorScheme';
 import { PROFILE_IMAGE, profile, type Skill } from '../../content';
 import { button } from '../../styles/shared.css';
 import { useContent } from '../../useContent';
@@ -11,6 +12,7 @@ const GITHUB: string = 'GitHub';
 
 export function Profile(): ReactElement {
   const { t }: { t: TFunction } = useTranslation();
+  const isDark: boolean = useColorScheme() === ColorScheme.Dark;
   const { skills }: { skills: readonly Skill[] } = useContent();
 
   return (
@@ -50,6 +52,16 @@ export function Profile(): ReactElement {
             <FaGithub aria-hidden />
             {GITHUB}
           </a>
+          <button
+            type="button"
+            className={button}
+            onClick={switchColorScheme}
+          >
+            {isDark ?
+              <FaSun aria-hidden />
+            : <FaMoon aria-hidden />}
+            {t(isDark ? 'profile.lightMode' : 'profile.darkMode')}
+          </button>
         </div>
       </div>
       <section className={styles.skills}>
