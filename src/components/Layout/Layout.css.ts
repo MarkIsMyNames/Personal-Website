@@ -5,8 +5,7 @@ import { media } from '../../styles/tokens';
 
 export const layout: string = style({
   display: 'grid',
-  // The column's colour reaches the left edge while both columns stay centred on wide screens.
-  gridTemplateColumns: `minmax(${theme.size.profile}, calc(50vw - ${theme.size.page} / 2 + ${theme.size.profile})) minmax(0, 1fr)`,
+  gridTemplateColumns: `${theme.size.profile} minmax(0, 1fr)`,
   alignItems: 'start',
   minHeight: theme.size.screenHeight,
   '@media': {
@@ -18,7 +17,9 @@ export const layout: string = style({
 });
 
 export const main: string = style({
-  maxWidth: `calc(${theme.size.page} - ${theme.size.profile})`,
+  justifySelf: 'center',
+  width: theme.size.full,
+  maxWidth: theme.size.work,
   padding: theme.space.huge,
   '@media': { [media.narrow]: { padding: theme.space.medium } },
 });

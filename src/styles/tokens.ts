@@ -22,7 +22,7 @@ export type Tokens = Readonly<{
   size: Scale<
     | 'full'
     | 'screenHeight'
-    | 'page'
+    | 'work'
     | 'profile'
     | 'article'
     | 'readingMax'
@@ -80,8 +80,8 @@ export const tokens: Tokens = {
   size: {
     full: '100%',
     screenHeight: '100vh',
-    page: '1200px',
-    profile: '384px',
+    work: '1000px',
+    profile: '352px',
     article: '800px',
     readingMax: '40rem',
     photo: '120px',
