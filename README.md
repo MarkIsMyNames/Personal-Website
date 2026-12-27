@@ -19,6 +19,18 @@ pnpm start
 
 Each language has its own address, such as `/en` or `/ga`; `/` opens the browser's language.
 
+## Adding content
+
+The text is in `src/i18n/locales/`, one file for each language; everything else is in `src/content.ts`. The build fails and names the key if a language misses one.
+
+| To add      | In every language file                        | In `src/content.ts`                           |
+| ----------- | --------------------------------------------- | --------------------------------------------- |
+| A highlight | A line under `highlights` of its `work` entry | Nothing                                       |
+| An image    | Nothing                                       | Its path in `images`, once it is in `public/` |
+| A tag       | A line under `tags`, if it is new             | Its name in the entry's `tags`                |
+| A skill     | A line under `skills.names`                   | A line in `skills` with its icon              |
+| An entry    | A block under `work`                          | A line in `WORK` with its images and tags     |
+
 ## Commands
 
 | Command                      | What it does                                                              |

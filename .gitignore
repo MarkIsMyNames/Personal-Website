@@ -18,5 +18,6 @@ Thumbs.db
 node_modules/
 *.tsbuildinfo
 storybook-static/
+.storybook/storybook.lock
 test-results/
 playwright-report/
