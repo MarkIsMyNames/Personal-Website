@@ -27,13 +27,13 @@ Everything is under `content` in `src/i18n/locales/en.json`, in the order the si
 | ----------- | --------------------------------------------------------------------------------------------------- |
 | A skill     | A line in `skills` with its name and [react-icons](https://react-icons.github.io/react-icons/) icon |
 | A project   | A block in `projects`                                                                               |
-| A highlight | A line in the project's `highlights`, with any short name                                           |
+| A highlight | A line in the project's `highlights`                                                                |
 | A tag       | Its name in the project's `tags`                                                                    |
 | An image    | Its file name in the project's `images`, once it is in `public/`                                    |
 
 An icon the site hasn't used before also needs adding to `src/icons.ts`; the tests name it if it is missing.
 
-The other languages show anything new in English until it is translated: add a project's text to `projects` in their file under the same name, and skills and tags to `terms`. The words around the content, under `text`, must be in every language.
+The other languages show anything new in English until it is translated; for a new highlight, that is all of the project's highlights. To translate, add a project's text to `projects` in their file under the same name, and skills and tags to `terms`. The words around the content, under `text`, must be in every language.
 
 ## Commands
 

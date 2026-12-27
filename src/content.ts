@@ -13,11 +13,11 @@ type ProjectText = Readonly<{
   title: string;
   role: string;
   description: string;
-  highlights: Texts;
+  highlights: readonly string[];
 }>;
 
 type EnglishContent = Readonly<{
-  skills: readonly Readonly<{ name: string; icon: string }>[];
+  skills: readonly Readonly<{ name: string; iconName: string }>[];
   projects: Readonly<
     Record<string, ProjectText & Readonly<{ tags: readonly string[]; images: readonly string[] }>>
   >;
@@ -65,9 +65,9 @@ export function translateContent(english: EnglishContent, translation: Translati
   }
 
   return {
-    skills: english.skills.map(({ name, icon }: EnglishContent['skills'][number]): Skill => ({
+    skills: english.skills.map(({ name, iconName }: EnglishContent['skills'][number]): Skill => ({
       name: toTerm(name),
-      Icon: iconNamed(icon),
+      Icon: iconNamed(iconName),
     })),
     projects: Object.entries(english.projects).map(
       ([id, project]: [string, EnglishContent['projects'][string]]): Project => {
@@ -77,10 +77,11 @@ export function translateContent(english: EnglishContent, translation: Translati
           title: text.title ?? project.title,
           role: text.role ?? project.role,
           description: text.description ?? project.description,
-          highlights: Object.entries(project.highlights).map(
-            ([key, highlight]: [string, string]): string =>
-              valueOf(text.highlights ?? {}, key) ?? highlight,
-          ),
+          // Lists of different lengths can't be matched up, so a new highlight shows them all in English.
+          highlights:
+            text.highlights?.length === project.highlights.length ?
+              text.highlights
+            : project.highlights,
           tags: project.tags.map(toTerm),
           images: project.images.map(toPublicPath),
         };
