@@ -23,10 +23,6 @@ type Story = StoryObj<{ path: string }>;
 
 export const Front: Story = { args: { path: '/en' } };
 
-export const Filtered: Story = { args: { path: '/en?group=Hackathons&tags=Cybersecurity' } };
-
-export const NothingFound: Story = { args: { path: '/en?q=zzzzzz' } };
-
 export const Hovered: Story = { ...Front, parameters: { pseudo: { hover: ['main a', 'button'] } } };
 
 export const SeveralImages: Story = { args: { path: '/en/work/nasaSpaceApps' } };
