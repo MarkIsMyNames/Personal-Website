@@ -4,186 +4,113 @@ type Scale<Name extends string> = Readonly<Record<Name, string>>;
 export type Tokens = Readonly<{
   color: Scale<
     | 'pageBackground'
-    | 'sectionBackground'
-    | 'cardBackground'
-    | 'navBackground'
-    | 'overlay'
+    | 'surface'
+    | 'surfaceRaised'
+    | 'border'
+    | 'controlBorder'
     | 'textDefault'
     | 'textMuted'
     | 'accent'
-    | 'border'
+    | 'accentText'
+    | 'focusRing'
   >;
-  gradient: Scale<'accent'>;
-  shadow: Scale<'small' | 'large'>;
-  font: Scale<'body' | 'symbol'>;
-  fontSize: Scale<
-    | 'profileName'
-    | 'sectionTitle'
-    | 'pageHeading'
-    | 'cardHeading'
-    | 'subheading'
-    | 'cardTitle'
-    | 'lead'
-    | 'navLink'
-    | 'bodyLarge'
-    | 'body'
-    | 'bodySmall'
-    | 'caption'
-    | 'tag'
-  >;
-  fontWeight: Scale<'light' | 'medium' | 'semiBold' | 'bold'>;
-  lineHeight: Scale<'tight' | 'normal' | 'relaxed'>;
-  space: Scale<
-    | 'none'
-    | 'hairline'
-    | 'micro'
-    | 'compact'
-    | 'tight'
-    | 'standard'
-    | 'navLinksMobile'
-    | 'comfortable'
-    | 'navLinksTablet'
-    | 'relaxed'
-    | 'wide'
-    | 'spacious'
-    | 'sectionLarge'
-    | 'section'
-    | 'navOffset'
-    | 'bulletLift'
-  >;
+  gradient: Scale<'glow'>;
+  font: Scale<'body'>;
+  fontSize: Scale<'name' | 'heading' | 'rowTitle' | 'body' | 'small' | 'tiny'>;
+  fontWeight: Scale<'strong'>;
+  lineHeight: Scale<'heading' | 'body'>;
+  space: Scale<'none' | 'tiny' | 'small' | 'medium' | 'large' | 'huge'>;
   size: Scale<
     | 'full'
     | 'screenHeight'
-    | 'appMax'
-    | 'navMax'
-    | 'skillsMax'
-    | 'bioMax'
-    | 'contactMax'
-    | 'contactMaxMobile'
-    | 'profileImage'
-    | 'profileImageTablet'
-    | 'profileImageMobile'
-    | 'navProfileImage'
-    | 'modalImageWidth'
-    | 'modalImageHeight'
-    | 'closeButton'
-    | 'closeButtonMobile'
-    | 'arrowButton'
-    | 'arrowButtonMobile'
-    | 'navUnderline'
-    | 'projectImage'
-    | 'projectImageTablet'
-    | 'projectImageMobile'
-    | 'projectImageMax'
-    | 'projectImageMaxTablet'
-    | 'projectImageMaxMobile'
-    | 'skillIcon'
-    | 'contactIcon'
+    | 'page'
+    | 'profile'
+    | 'article'
+    | 'readingMax'
+    | 'photo'
+    | 'photoNarrow'
+    | 'touchTarget'
+    | 'searchField'
+    | 'thumbnailWidth'
+    | 'thumbnailHeight'
+    | 'rowTags'
+    | 'imageColumn'
+    | 'imageHeight'
+    | 'glowOverhang'
   >;
-  radius: Scale<'circle' | 'card' | 'control' | 'image' | 'pill'>;
-  border: Scale<'thin' | 'standard' | 'thick'>;
-  duration: Scale<'fast' | 'normal' | 'none'>;
-  opacity: Scale<'hover'>;
-  blur: Scale<'nav'>;
+  radius: Scale<'round' | 'card' | 'control'>;
+  border: Scale<'thin' | 'focus'>;
+  duration: Scale<'drift'>;
   colorScheme: Scale<'page'>;
-  zIndex: Scale<'nav' | 'modal'>;
+  imagePosition: Scale<'faces'>;
+  zIndex: Scale<'behind' | 'overlay'>;
 }>;
 
 export const tokens: Tokens = {
   color: {
     pageBackground: '#0a0e27',
-    sectionBackground: '#151934',
-    cardBackground: '#1a1f3a',
-    navBackground: '#0a0e27f0',
-    overlay: 'rgba(0, 0, 0, 0.9)',
+    surface: '#151934b3',
+    surfaceRaised: '#1d2344',
+    border: '#323960',
+    controlBorder: '#6b75ab',
     textDefault: '#e4e6eb',
-    textMuted: '#b0b3b8',
+    textMuted: '#b3b8cc',
     accent: '#00d9ff',
-    border: '#2a2f4a',
+    accentText: '#0a0e27',
+    focusRing: '#00d9ff',
   },
-  gradient: { accent: 'linear-gradient(90deg, #00d9ff 0%, #4895ef 50%, #9d4edd 100%)' },
-  shadow: { small: '0 4px 6px rgba(0, 0, 0, 0.3)', large: '0 10px 40px rgba(0, 0, 0, 0.4)' },
+  gradient: {
+    glow: 'radial-gradient(38% 34% at 24% 28%, #0b4a6e99, transparent), radial-gradient(34% 38% at 78% 68%, #47217a99, transparent)',
+  },
   font: {
-    body: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
-    symbol: 'Arial, sans-serif',
+    body: '"Inter Variable", system-ui, sans-serif',
   },
   fontSize: {
-    profileName: '3rem',
-    sectionTitle: '2.5rem',
-    pageHeading: '2rem',
-    cardHeading: '1.75rem',
-    subheading: '1.5rem',
-    cardTitle: '1.35rem',
-    lead: '1.25rem',
-    navLink: '1.15rem',
-    bodyLarge: '1.125rem',
+    name: '2rem',
+    heading: '1.5rem',
+    rowTitle: '1.05rem',
     body: '1rem',
-    bodySmall: '0.9rem',
-    caption: '0.875rem',
-    tag: '0.8rem',
+    small: '0.95rem',
+    tiny: '0.875rem',
   },
-  fontWeight: { light: '300', medium: '500', semiBold: '600', bold: '700' },
-  lineHeight: { tight: '1.6', normal: '1.7', relaxed: '1.8' },
+  fontWeight: { strong: '600' },
+  lineHeight: { heading: '1.25', body: '1.55' },
   space: {
     none: '0',
-    hairline: '0.25rem',
-    micro: '0.3rem',
-    compact: '0.5rem',
-    tight: '0.75rem',
-    standard: '1rem',
-    navLinksMobile: '1.25rem',
-    comfortable: '1.5rem',
-    navLinksTablet: '1.75rem',
-    relaxed: '2rem',
-    wide: '2.5rem',
-    spacious: '3rem',
-    sectionLarge: '3.5rem',
-    section: '4rem',
-    navOffset: '5rem',
-    bulletLift: '-0.35rem',
+    tiny: '0.25rem',
+    small: '0.5rem',
+    medium: '1rem',
+    large: '1.5rem',
+    huge: '2rem',
   },
   size: {
     full: '100%',
     screenHeight: '100vh',
-    appMax: '1240px',
-    navMax: '1400px',
-    skillsMax: '1000px',
-    bioMax: '800px',
-    contactMax: '350px',
-    contactMaxMobile: '300px',
-    profileImage: '300px',
-    profileImageTablet: '200px',
-    profileImageMobile: '150px',
-    navProfileImage: '2.5rem',
-    modalImageWidth: '75vw',
-    modalImageHeight: '75vh',
-    closeButton: '3rem',
-    closeButtonMobile: '2.5rem',
-    arrowButton: '3.5rem',
-    arrowButtonMobile: '3rem',
-    navUnderline: '2px',
-    projectImage: '300px',
-    projectImageTablet: '250px',
-    projectImageMobile: '200px',
-    projectImageMax: '400px',
-    projectImageMaxTablet: '80vw',
-    projectImageMaxMobile: '85vw',
-    skillIcon: '50px',
-    contactIcon: '24px',
+    page: '1200px',
+    profile: '290px',
+    article: '760px',
+    readingMax: '40rem',
+    photo: '112px',
+    photoNarrow: '72px',
+    touchTarget: '44px',
+    searchField: '16rem',
+    thumbnailWidth: '96px',
+    thumbnailHeight: '56px',
+    rowTags: '15rem',
+    imageColumn: '200px',
+    imageHeight: '240px',
+    glowOverhang: '-20%',
   },
-  radius: { circle: '50%', card: '16px', control: '12px', image: '8px', pill: '20px' },
-  border: { thin: '1px', standard: '2px', thick: '4px' },
-  duration: { fast: '200ms', normal: '300ms', none: '0.01ms' },
-  opacity: { hover: '0.9' },
-  blur: { nav: 'blur(12px)' },
+  radius: { round: '50%', card: '14px', control: '10px' },
+  border: { thin: '1px', focus: '2px' },
+  duration: { drift: '40s' },
   colorScheme: { page: 'dark' },
-  zIndex: { nav: '100', modal: '1000' },
+  imagePosition: { faces: 'center 25%' },
+  zIndex: { behind: '-1', overlay: '1' },
 };
 
 /** Media queries cannot read CSS variables, so these stay outside the theme. */
-export const media: Scale<'tablet' | 'mobile' | 'canHover' | 'reducedMotion'> = {
-  tablet: '(max-width: 768px)',
-  mobile: '(max-width: 480px)',
-  canHover: '(hover: hover)',
+export const media: Scale<'narrow' | 'reducedMotion'> = {
+  narrow: '(max-width: 860px)',
   reducedMotion: '(prefers-reduced-motion: reduce)',
 };

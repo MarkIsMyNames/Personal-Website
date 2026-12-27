@@ -4,67 +4,39 @@
       "noscript": "You need to enable JavaScript to run this app."
     },
     "common": {
-      "ariaLabels": {
-        "section": "{{title}} section"
-      }
-    },
-    "navigation": {
-      "ariaLabels": {
-        "nav": "Main navigation",
-        "link": "Navigate to {{section}} section",
-        "brand": "{{name}}, navigate to {{section}} section",
-        "profileImage": "{{name}} profile picture"
-      },
-      "sections": {
-        "about": "About",
-        "skills": "Skills",
-        "projects": "Projects",
-        "contact": "Contact"
-      }
-    },
-    "bio": {
-      "ariaLabels": {
-        "image": "{{name}} - {{title}}"
-      },
-      "education": "{{university}} • Class of {{year}}"
-    },
-    "skills": {
-      "sectionTitle": "Technical Skills",
-      "ariaLabels": {
-        "list": "List of technical skills"
-      }
-    },
-    "projects": {
-      "sectionTitle": "Projects & Experience",
-      "ariaLabels": {
-        "list": "List of projects",
-        "viewImage": "View full size image {{index}} of {{title}}",
-        "screenshotAlt": "{{title}} screenshot {{index}} of {{total}}"
-      }
-    },
-    "imageModal": {
-      "ariaLabels": {
-        "modal": "Image modal",
-        "close": "Close modal",
-        "previous": "Previous image",
-        "next": "Next image",
-        "image": "Image {{index}}"
-      }
-    },
-    "contact": {
-      "sectionTitle": "Get In Touch",
-      "githubUrl": "github.com/{{username}}",
-      "ariaLabels": {
-        "list": "Contact information",
-        "email": "Email {{email}}",
-        "github": "Visit GitHub profile github.com/{{username}}"
-      }
+      "skipToContent": "Skip to main content"
     },
     "profile": {
       "name": "Mark Drohan",
       "title": "Software Engineer",
       "bio": "Immersive Software Engineering student at the University of Limerick, graduating in 2027. Interested in mathematics, AI, and algorithm design. Outside of coding, I like playing chess, cycling and archery.",
-      "university": "University of Limerick"
+      "university": "University of Limerick",
+      "photo": "{{name}}, {{title}}",
+      "education": "{{university}} • Class of {{year}}",
+      "email": "Email",
+      "skills": "Technical Skills"
+    },
+    "work": {
+      "heading": "Projects & Experience",
+      "search": "Search jobs, projects or skills",
+      "groups": "Filter by type",
+      "all": "All",
+      "shown": "{{shown}} of {{total}} shown",
+      "empty": "Nothing matches. Try fewer words or clear the filters.",
+      "clear": "Clear search and filters"
+    },
+    "project": {
+      "back": "All work",
+      "viewImage": "View image {{index}} of {{total}} full screen"
+    },
+    "viewer": {
+      "label": "{{title}} images",
+      "carousel": "carousel",
+      "slide": "slide",
+      "close": "Close",
+      "previous": "Previous image",
+      "next": "Next image",
+      "position": "{index} of {total}"
     }
   },
   "content": {
@@ -94,6 +66,7 @@
       "susquehanna": {
         "title": "Susquehanna",
         "role": "Software Engineering Intern",
+        "group": "Experience",
         "description": "Interned at Susquehanna International Group, a global quantitative trading firm. Worked across the trading stack in C++, C#, and Python, spanning production exchange connectivity, internal testing tools, and machine learning.",
         "highlights": [
           "Engineered low-latency, high-throughput components for transporting data between internal systems and exchanges, deploying them to production",
@@ -115,6 +88,7 @@
       "intercom": {
         "title": "Intercom",
         "role": "Software Engineer - Messenger Team",
+        "group": "Experience",
         "description": "Worked on the Messenger team at Intercom, maintaining a platform used by thousands of businesses daily. Contributed to both backend and frontend development while winning multiple internal hackathons building innovative AI-powered tools.",
         "highlights": [
           "Implemented custom emoji support across both backend and frontend systems",
@@ -137,6 +111,7 @@
       "ganzy": {
         "title": "Ganzy",
         "role": "Senior Lead Developer",
+        "group": "Experience",
         "description": "Built the frontend for Ganzy, an AI-powered study planner startup for Irish Leaving Cert students. The platform decomposes subjects into microskills and uses AI to create personalised study schedules, helping students focus on the areas that will gain them the most points in the Leaving Cert.",
         "highlights": [
           "Led a team in architecting and building the frontend pages",
@@ -158,6 +133,7 @@
       "nasaSpaceApps": {
         "title": "NASA Space Apps Challenge",
         "role": "Team Lead - 3rd Place Winner",
+        "group": "Hackathons",
         "description": "Led a team to 3rd place in the NASA Space Apps Challenge in Athlone. Developed a solution for displaying and navigating multi-gigabyte/terabyte images online, enabling simplified exploration of Mars surface imagery and deep space photographs.",
         "highlights": [
           "Secured 3rd place out of over 300 participants",
@@ -180,6 +156,7 @@
       "kepler": {
         "title": "Kepler",
         "role": "CEO & Co-Founder - Hult Prize",
+        "group": "Experience",
         "description": "Co-founded Kepler, a climate-tech startup focused on developing autonomous ocean farming systems. Led the design of AI-powered underwater robots for planting and harvesting kelp for food and nutrient supplements, then pitching this venture at the Hult Prize competition.",
         "highlights": [
           "Co-founded and led the business as CEO",
@@ -201,6 +178,7 @@
       "hackJunction": {
         "title": "HackJunction - Finland",
         "role": "AI Hackathon Participant",
+        "group": "Hackathons",
         "description": "Participated in HackJunction, the world's largest AI hackathon, held in Helsinki, Finland. Developed a personal finance management tool that uses machine learning to analyse spending patterns and generate personalised financial recommendations based on individual user behavior.",
         "highlights": [
           "Competed in international AI hackathon with over 1500 participants",
@@ -222,6 +200,7 @@
       "breakingBarriers": {
         "title": "Breaking Barriers Hackathon",
         "role": "Security Research & AI Development",
+        "group": "Hackathons",
         "description": "Developing an AI-powered penetration testing tool at the AWS Telco Hackathon (Breaking Barriers). The system used MCP servers to gather intelligence from LinkedIn, Instagram, and Facebook, then applied AI to generate phishing scenarios.",
         "highlights": [
           "Built automated penetration testing tool to demonstrate AI-powered security assessment techniques",
@@ -244,6 +223,7 @@
       "hackEurope": {
         "title": "Hack Europe",
         "role": "AI Security",
+        "group": "Hackathons",
         "description": "Built a prompt injection detector and sanitiser, targeting AI-integrated applications in domains such as autonomous vehicles, drones, and automated job application screening.",
         "highlights": [
           "Designed a hybrid AI and regex pipeline to identify and neutralise prompt injection payloads",

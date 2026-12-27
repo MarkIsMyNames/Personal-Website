@@ -3,17 +3,22 @@ import { coverageGate } from '@markcom/web-config/vitest';
 import { createVitestProjects } from '@markcom/web-config/vitest-projects';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import react from '@vitejs/plugin-react';
+import { imagetools } from 'vite-imagetools';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { ROOT_ELEMENT_ID, SITE_URL } from './src/config.ts';
-import { PROFILE_IMAGE } from './src/content.ts';
+import { projectPath, ROOT_ELEMENT_ID, SITE_URL } from './src/config.ts';
+import { PROFILE_IMAGE, PROJECT_IDS } from './src/content.ts';
 import { locales, type Lang } from './src/i18n/locales.ts';
 import { tokens } from './src/styles/tokens.ts';
 
-/** Lists each language's front page; the pages link to each other's languages in their head. */
+/** Lists every page in every language; the pages link to each other's languages in their head. */
 function sitemapPlugin(): Plugin {
   const urls: string = locales.langs
-    .map((lang: Lang): string => `<url><loc>${SITE_URL}/${lang}</loc></url>`)
+    .flatMap((lang: Lang): string[] =>
+      ['', ...PROJECT_IDS.map(projectPath)].map(
+        (path: string): string => `<url><loc>${SITE_URL}/${lang}${path}</loc></url>`,
+      ),
+    )
     .join('');
   return {
     name: 'sitemap',
@@ -32,6 +37,8 @@ export default defineConfig({
   plugins: [
     react(),
     vanillaExtractPlugin(),
+    // Only the thumbnails: the full-size files are already compressed, and would grow.
+    imagetools({ include: /\.(?:jpg|png)\?.*format=/ }),
     sitemapPlugin(),
     localeHtmlPlugin({
       locales,

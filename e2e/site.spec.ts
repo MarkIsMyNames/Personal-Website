@@ -1,115 +1,144 @@
 import { testPageAccessibility } from '@markcom/web-config/page-accessibility';
 import { expect, test, type Page } from '@playwright/test';
+import { PROJECT_IDS } from '../src/content';
 import { locales } from '../src/i18n/locales';
 import en from '../src/i18n/locales/en.json' with { type: 'json' };
 import fr from '../src/i18n/locales/fr.json' with { type: 'json' };
 
-const { imageModal, navigation } = en.text;
+const { project, viewer, work } = en.text;
+const { susquehanna, nasaSpaceApps } = en.content.projects;
 
-const bar = (page: Page) => page.getByRole('navigation', { name: navigation.ariaLabels.nav });
-const dialog = (page: Page) => page.getByRole('dialog', { name: imageModal.ariaLabels.modal });
-const shownImage = (page: Page) => dialog(page).getByRole('img');
-const nasaImage = (page: Page, position: number) =>
-  page.getByRole('button', {
-    name: en.text.projects.ariaLabels.viewImage
-      .replace('{{index}}', String(position))
-      .replace('{{title}}', en.content.projects.nasaSpaceApps.title),
-  });
+const rows = (page: Page) => page.getByRole('heading', { level: 3 });
+const searchField = (page: Page) => page.getByRole('searchbox', { name: work.search });
+const filter = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
-testPageAccessibility(locales.langs.map((lang) => `/${lang}`));
+testPageAccessibility([
+  ...locales.langs.map((lang) => `/${lang}`),
+  ...PROJECT_IDS.map((id) => `/en/work/${id}`),
+]);
 
-test('the text and description are in the language of the address', async ({ page }) => {
-  await page.goto('/fr');
-  await expect(page.getByRole('heading', { name: fr.text.skills.sectionTitle })).toBeVisible();
+test('text, title and description are in the language of the address', async ({ page }) => {
+  await page.goto('/fr/work/intercom');
+  await expect(page.getByRole('link', { name: fr.text.project.back })).toBeVisible();
+  await expect(page).toHaveTitle(/Intercom/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    fr.text.profile.bio,
+    fr.content.projects.intercom.description,
+  );
+  await expect(page.locator('link[hreflang="ga"]')).toHaveAttribute(
+    'href',
+    /\/ga\/work\/intercom$/,
   );
 });
 
-test("an unknown page opens its language's front page", async ({ page }) => {
-  await page.goto('/de/unknown/page');
-  await expect(page).toHaveURL('/de');
+test('the first Tab offers a way past the profile', async ({ page }) => {
+  await page.goto('/en');
+  await expect(rows(page).first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: en.text.common.skipToContent })).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
 });
 
-test('the head links to every language', async ({ page }) => {
+test('at least six projects are visible without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/en');
-  const links = page.locator('link[rel="alternate"]');
-  await expect(links).toHaveCount(locales.langs.length + 1);
-  for (const lang of [...locales.langs, 'x-default']) {
-    await expect(page.locator(`link[hreflang="${lang}"]`)).toHaveCount(1);
-  }
+  await expect(rows(page).nth(5)).toBeInViewport({ ratio: 1 });
+});
+
+test('Back undoes a filter, and a refresh keeps it', async ({ page }) => {
+  await page.goto('/en');
+  await filter(page, 'Hackathons').click();
+  await expect(rows(page)).toHaveCount(4);
+  await expect(page).toHaveURL(/group=Hackathons/);
+  await page.reload();
+  await expect(rows(page)).toHaveCount(4);
+  await page.goBack();
+  await expect(rows(page)).toHaveCount(PROJECT_IDS.length);
+});
+
+test('the search is kept when a project is opened and left with Back', async ({ page }) => {
+  await page.goto('/en');
+  await searchField(page).pressSequentially('susq');
+  await expect(page).toHaveURL(/q=susq$/);
+  await expect(rows(page)).toHaveCount(1);
+  await page.getByRole('link', { name: susquehanna.title }).click();
+  await expect(page.getByRole('link', { name: project.back })).toBeVisible();
+  await page.goBack();
+  await expect(searchField(page)).toHaveValue('susq');
+  await expect(rows(page)).toHaveCount(1);
+});
+
+test('Back returns to the same place in the list', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto('/en');
+  await rows(page).last().scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  expect(before).toBeGreaterThan(0);
+  await rows(page).last().click();
+  await expect(page.getByRole('link', { name: project.back })).toBeInViewport();
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
+});
+
+test('images open full screen in the clicked order', async ({ page }) => {
+  await page.goto('/en/work/nasaSpaceApps');
+  const open = page.getByRole('button', {
+    name: project.viewImage
+      .replace('{{index}}', '2')
+      .replace('{{total}}', String(nasaSpaceApps.images.length)),
+  });
+  await open.click();
+  const dialog = page.getByRole('dialog', {
+    name: viewer.label.replace('{{title}}', nasaSpaceApps.title),
+  });
+  await expect(dialog.getByRole('group', { name: '2 of 3' })).toBeInViewport();
+  await page.keyboard.press('ArrowRight');
+  await expect(dialog.getByRole('group', { name: '3 of 3' })).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
 });
 
 test('every image loads', async ({ page }) => {
-  await page.goto('/en');
-  for (const image of await page.getByRole('img').all()) {
-    await expect(image).not.toHaveJSProperty('naturalWidth', 0);
+  for (const path of ['/en', ...PROJECT_IDS.map((id) => `/en/work/${id}`)]) {
+    await page.goto(path);
+    await page.getByRole('main').locator('img').first().waitFor();
+    for (const image of await page.locator('img').all()) {
+      await expect(image).not.toHaveJSProperty('naturalWidth', 0);
+    }
   }
 });
 
-test.describe('navigation', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/en');
-  });
-
-  test('the bar hides on scrolling down and shows again on scrolling up', async ({ page }) => {
-    await expect(bar(page)).toBeInViewport();
-    await page.mouse.wheel(0, 1500);
-    await expect(bar(page)).not.toBeInViewport();
-    await page.mouse.wheel(0, -300);
-    await expect(bar(page)).toBeInViewport();
-  });
-
-  for (const [section, label] of [
-    ['skills', navigation.sections.skills],
-    ['projects', navigation.sections.projects],
-    ['contact', navigation.sections.contact],
-  ] as const) {
-    test(`the ${section} link scrolls to its section`, async ({ page }) => {
-      await bar(page).getByText(label, { exact: true }).click();
-      await expect(page.locator(`#${section}`)).toBeInViewport({ ratio: 0.05 });
-    });
-  }
-
-  test('the brand scrolls back to the top', async ({ page }) => {
-    await bar(page).getByText(navigation.sections.contact, { exact: true }).click();
-    await expect(page.locator('#contact')).toBeInViewport({ ratio: 0.5 });
-    await bar(page).getByText(en.text.profile.name).click();
-    await expect(page.getByRole('heading', { name: en.text.profile.name })).toBeInViewport();
-  });
-});
-
-test('the arrow keys still work after a button disappears at the last image', async ({ page }) => {
+test('the background stands still for people who prefer reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en');
-  await nasaImage(page, 2).click();
-  await page.getByRole('button', { name: imageModal.ariaLabels.next }).click();
-  await expect(shownImage(page)).toHaveAttribute('src', '/NASA3.jpg');
-  await page.keyboard.press('ArrowLeft');
-  await expect(shownImage(page)).toHaveAttribute('src', '/NASA2.jpg');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test.beforeEach(async ({ page }) => {
+  for (const path of ['/en', '/de', '/en/work/nasaSpaceApps']) {
+    test(`${path} never scrolls sideways and its controls are large enough to tap`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+      for (const control of await page.locator('a, button, input').all()) {
+        const box = await control.boundingBox();
+        expect(box?.height ?? 44).toBeGreaterThanOrEqual(44);
+      }
+    });
+  }
+
+  test('the skills are below the work, and hidden on a project page', async ({ page }) => {
     await page.goto('/en');
-  });
-
-  test('the bar shows only the links', async ({ page }) => {
-    await expect(bar(page)).toBeVisible();
-    await expect(bar(page).getByText(en.text.profile.name)).toBeHidden();
-  });
-
-  test('the page itself never scrolls sideways', async ({ page }) => {
-    await expect(nasaImage(page, 3)).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  });
-
-  test('the contact links are large enough to tap', async ({ page }) => {
-    for (const link of await page.locator('#contact').getByRole('link').all()) {
-      const box = await link.boundingBox();
-      expect(box?.height).toBeGreaterThanOrEqual(44);
-    }
+    const skills = page.getByRole('heading', { name: en.text.profile.skills });
+    const list = page.getByRole('main');
+    const [skillsBox, listBox] = [await skills.boundingBox(), await list.boundingBox()];
+    expect(skillsBox?.y).toBeGreaterThan((listBox?.y ?? 0) + (listBox?.height ?? 0) - 1);
+    await rows(page).first().click();
+    await expect(skills).toBeHidden();
   });
 });

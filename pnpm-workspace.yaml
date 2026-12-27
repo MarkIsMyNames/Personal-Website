@@ -6,6 +6,7 @@ overrides:
 # esbuild's postinstall only re-checks the binary its platform package ships.
 allowBuilds:
   esbuild: false
+  sharp: false
 # Own packages from markcom: a fresh release is usable at once.
 minimumReleaseAgeExclude:
   - '@markcom/*'

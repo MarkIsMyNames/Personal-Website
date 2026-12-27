@@ -4,67 +4,39 @@
       "noscript": "Sie müssen JavaScript aktivieren, um diese Website zu nutzen."
     },
     "common": {
-      "ariaLabels": {
-        "section": "{{title}} Abschnitt"
-      }
-    },
-    "navigation": {
-      "ariaLabels": {
-        "nav": "Hauptnavigation",
-        "link": "Zum Abschnitt {{section}} navigieren",
-        "brand": "{{name}}, zum Abschnitt {{section}} navigieren",
-        "profileImage": "Profilbild von {{name}}"
-      },
-      "sections": {
-        "about": "Über mich",
-        "skills": "Fähigkeiten",
-        "projects": "Projekte",
-        "contact": "Kontakt"
-      }
-    },
-    "bio": {
-      "ariaLabels": {
-        "image": "{{name}} - {{title}}"
-      },
-      "education": "{{university}} • Abschlussjahrgang {{year}}"
-    },
-    "skills": {
-      "sectionTitle": "Technische Fähigkeiten",
-      "ariaLabels": {
-        "list": "Liste der technischen Fähigkeiten"
-      }
-    },
-    "projects": {
-      "sectionTitle": "Projekte & Erfahrung",
-      "ariaLabels": {
-        "list": "Liste der Projekte",
-        "viewImage": "Bild {{index}} von {{title}} in voller Größe anzeigen",
-        "screenshotAlt": "{{title}} Screenshot {{index}} von {{total}}"
-      }
-    },
-    "imageModal": {
-      "ariaLabels": {
-        "modal": "Bild-Modal",
-        "close": "Modal schließen",
-        "previous": "Vorheriges Bild",
-        "next": "Nächstes Bild",
-        "image": "Bild {{index}}"
-      }
-    },
-    "contact": {
-      "sectionTitle": "Kontakt aufnehmen",
-      "githubUrl": "github.com/{{username}}",
-      "ariaLabels": {
-        "list": "Kontaktinformationen",
-        "email": "E-Mail an {{email}}",
-        "github": "GitHub-Profil github.com/{{username}} besuchen"
-      }
+      "skipToContent": "Zum Hauptinhalt springen"
     },
     "profile": {
       "name": "Mark Drohan",
       "title": "Softwareentwickler",
       "bio": "Student für immersive Softwareentwicklung an der University of Limerick, Abschluss 2027. Interessiert an Mathematik, KI und Algorithmendesign. Außerhalb des Programmierens mag ich Schach, Radfahren und Bogenschießen.",
-      "university": "Universität Limerick"
+      "university": "Universität Limerick",
+      "photo": "{{name}}, {{title}}",
+      "education": "{{university}} • Abschlussjahrgang {{year}}",
+      "email": "E-Mail",
+      "skills": "Technische Fähigkeiten"
+    },
+    "work": {
+      "heading": "Projekte & Erfahrung",
+      "search": "Stellen, Projekte oder Fähigkeiten suchen",
+      "groups": "Nach Art filtern",
+      "all": "Alle",
+      "shown": "{{shown}} von {{total}} angezeigt",
+      "empty": "Keine Treffer. Versuchen Sie es mit weniger Wörtern oder löschen Sie die Filter.",
+      "clear": "Suche und Filter löschen"
+    },
+    "project": {
+      "back": "Alle Arbeiten",
+      "viewImage": "Bild {{index}} von {{total}} im Vollbild anzeigen"
+    },
+    "viewer": {
+      "label": "Bilder von {{title}}",
+      "carousel": "Karussell",
+      "slide": "Folie",
+      "close": "Schließen",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "position": "{index} von {total}"
     }
   },
   "content": {
@@ -182,7 +154,8 @@
       "Object-Oriented Programming": "Objektorientierte Programmierung",
       "Data Structures": "Datenstrukturen",
       "Algorithmic Design": "Algorithmendesign",
-      "Mobile Development": "Mobile Entwicklung"
+      "Mobile Development": "Mobile Entwicklung",
+      "Experience": "Erfahrung"
     }
   }
 }

@@ -26,15 +26,20 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/inter": "^5.3.2",
     "@markcom/i18n": "^0.4.0",
     "@unhead/react": "^3.5.5",
     "@vanilla-extract/css": "^1.21.3",
+    "es-toolkit": "^1.54.0",
     "i18next": "^27.1.0",
+    "minisearch": "^7.2.0",
+    "nuqs": "^2.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.1",
     "react-icons": "^5.7.0",
-    "react-router": "^8.5.1"
+    "react-router": "^8.5.1",
+    "yet-another-react-lightbox": "^3.33.2"
   },
   "devDependencies": {
     "@markcom/web-config": "^0.3.1",
@@ -55,6 +60,7 @@
     "@vitest/browser-playwright": "^5.1.0",
     "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.14.0",
+    "fast-check": "^5.0.1",
     "jiti": "^2.7.0",
     "jsdom": "^31.0.0",
     "knip": "^6.56.2",
@@ -64,6 +70,7 @@
     "storybook-addon-pseudo-states": "^11.0.0",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",
+    "vite-imagetools": "^12.0.2",
     "vitest": "^5.1.0"
   },
   "prettier": "@markcom/web-config/prettier",
