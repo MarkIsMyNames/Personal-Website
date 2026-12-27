@@ -5,8 +5,13 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  # Started by storybook-visual-update.yml, whose GITHUB_TOKEN push triggers no workflow.
+  # Also started by visual-baselines, whose GITHUB_TOKEN push triggers no workflow.
   workflow_dispatch:
+    inputs:
+      update-baselines:
+        description: Retake the visual baselines after an intended visual change
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,6 +50,20 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+
+  visual-baselines:
+    if: inputs.update-baselines
+    # one run per branch at a time: never two racing to push
+    concurrency:
+      group: visual-baselines-${{ github.ref }}
+      cancel-in-progress: false
+    uses: MarkIsMyNames/markcom/.github/workflows/visual-baselines.yml@67578455503ff387687bd9da55a2bd4acd1766d1
+    permissions:
+      contents: write
+      actions: write
+    with:
+      node-version: '26'
+      workflows: ci.yml
 
   # the one check from this file for branch protection to require; list every checking job in needs
   ci-required:
